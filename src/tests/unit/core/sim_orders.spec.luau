@@ -34,7 +34,8 @@ return {
 			Expect.eq(order.kind, kind)
 			Expect.eq(order.extension, nil)
 		end
-		local raw = change("waypoints", table.create(8, { x = 1, z = 2 }))
+		local point = { x = 1, z = 2 }
+		local raw = change("waypoints", table.create(8, point))
 		local parsed: any = Schema.parse(raw)
 		raw.waypoints[1].x = 0
 		Expect.eq(parsed.waypoints[1].x, 1)

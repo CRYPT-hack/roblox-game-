@@ -1,7 +1,7 @@
 --!strict
 local Types = require("../Contracts/Types")
 type Vec2 = Types.Vec2
-type Map = { islands: { { center: Vec2, radius: number } } }
+type Map = { read islands: { read [number]: { read center: Vec2, read radius: number } } }
 local RouteMath = {}
 
 local function distance(a: Vec2, b: Vec2): number

@@ -7,7 +7,9 @@ local function finite(n: any): boolean
 	return type(n) == "number" and math.abs(n) < math.huge
 end
 local function validId(id: any): boolean
-	return type(id) == "string" and #id <= 32 and (id:match("^AI%-%d+$") ~= nil or id:match("^%-?%d+%-%d+$") ~= nil)
+	return type(id) == "string"
+		and #id <= 32
+		and (string.match(id, "^AI%-%d+$") ~= nil or string.match(id, "^%-?%d+%-%d+$") ~= nil)
 end
 
 -- Copy the known fields and drop unknown extensions. Bounds, class, team and
@@ -18,7 +20,7 @@ function OrderSchema.parse(raw: any): (Types.Order?, Types.ErrorCode)
 		or type(raw.v) ~= "string"
 		or not validId(raw.orderId)
 		or type(raw.shipId) ~= "string"
-		or not raw.shipId:match("^[A-Z]%d%d$")
+		or not string.match(raw.shipId, "^[A-Z]%d%d$")
 		or not finite(raw.issuedAt)
 	then
 		return nil, "E_BAD_FORMAT"

@@ -149,9 +149,12 @@ return {
 			local state = table.clone(Sample.shipState)
 			state.heading_deg = heading or 0
 			state.yawRate_dps = 0
-			return store:pushSnapshot({ v = d.version, seq = seq, serverTime = seq / 10, ships = if heading
-				then { state }
-				else {} })
+			return store:pushSnapshot({
+				v = d.version,
+				seq = seq,
+				serverTime = seq / 10,
+				ships = if heading then { state } else {},
+			})
 		end
 		Expect.truthy(frame(1, 359))
 		Expect.truthy(frame(2, 1))

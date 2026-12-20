@@ -40,10 +40,10 @@ return {
 	["class speeds and hull scale"] = function()
 		Expect.near(Ships.SupportM.length, 300, 1e-9)
 		Expect.eq(Ships.SupportM.speeds_sps.Flank, nil)
-		for name, speed in { Stop = 0, Slow = 4, Half = 6, Cruise = 8 } do
+		for name, speed in { Stop = 0, Slow = 4, Half = 6, Cruise = 8 } :: { [string]: number } do
 			Expect.near(Ships.SupportM.speeds_sps[name], speed / 0.28, 1e-10)
 		end
-		for name, speed in { Stop = 0, Slow = 6, Half = 12, Cruise = 18, Flank = 22 } do
+		for name, speed in { Stop = 0, Slow = 6, Half = 12, Cruise = 18, Flank = 22 } :: { [string]: number } do
 			Expect.near(Ships.Courier.speeds_sps[name], speed / 0.28, 1e-10)
 		end
 	end,

@@ -88,8 +88,15 @@ export type WaveParams = {
 	exposureScale: (number, number) -> number,
 }
 export type SeaEnv = { speedLossFactor: number, exposure: number, waveFrom_deg: number, intensity: number }
-export type PlanarState =
-	{ x: number, z: number, heading_deg: number, u_sps: number, r_dps: number, throttle: number, rudder: number }
+export type PlanarState = {
+	x: number,
+	z: number,
+	heading_deg: number,
+	u_sps: number,
+	r_dps: number,
+	throttle: number,
+	rudder: number,
+}
 export type Control = { throttleTarget: number, rudderTarget: number }
 export type PoseState = {
 	heave: number,

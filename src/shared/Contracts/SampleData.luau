@@ -2,15 +2,15 @@
 local Types = require("./Types")
 local v = require("./Version").CONTRACT_VERSION
 local epoch = 1765712400
-local port = { x = 0, z = -3214.3 }
-local lee = { { x = -1931.5, z = 0 }, port }
+local port: Types.Vec2 = { x = 0, z = -3214.3 }
+local lee: { Types.Vec2 } = { { x = -1931.5, z = 0 }, port }
 local order: Types.Order = {
 	v = v,
 	orderId = "1234567-7",
 	shipId = "M08",
 	kind = "SetRoute",
 	waypoints = lee,
-	speed = "Cruise",
+	speed = "Cruise" :: Types.SpeedSetting,
 	issuedAt = epoch + 4.012,
 }
 local result: Types.OrderResult = {
@@ -100,7 +100,7 @@ local loaded: Types.MissionEvent = {
 		},
 		routes = { NARROWS = { port }, LEE = lee },
 		straitClosesAt = epoch + 300,
-	},
+	} :: Types.MissionLoaded,
 }
 return table.freeze({
 	order = order,

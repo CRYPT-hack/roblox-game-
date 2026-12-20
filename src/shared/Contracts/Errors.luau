@@ -14,7 +14,7 @@ local text = table.freeze({
 	E_INTERNAL = "Could not apply the order. Try again.",
 })
 local Errors = { text = text }
-for code in text do
+for code in text :: { [string]: string } do
 	(Errors :: any)[code] = code
 end
 

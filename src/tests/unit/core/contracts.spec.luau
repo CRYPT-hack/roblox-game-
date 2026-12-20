@@ -36,14 +36,14 @@ return {
 		Expect.eq(Remotes.StateSnapshot, "UnreliableRemoteEvent")
 		Expect.eq(Remotes.GetFullState, "RemoteFunction")
 		local count = 0
-		for _, class in Remotes do
+		for _, class in Remotes :: { [string]: string } do
 			if class == "RemoteEvent" then
 				count += 1
 			end
 		end
 		Expect.eq(count, 5)
 		count = 0
-		for _, msg in Errors.text do
+		for _, msg in Errors.text :: { [string]: string } do
 			Expect.truthy(#msg > 0)
 			count += 1
 		end

@@ -1,0 +1,136 @@
+TIDEWATCH   /   CODEX 3   /   M0 REVIEW REQUEST
+Interface 0.1.0   |   Visuals, world and player experience
+
+STATUS
+M0-C3-01 through M0-C3-03 are implemented locally and ready for Claude's
+review. Roblox Studio runtime is UNVERIFIED. Nothing was pushed. M1 has
+not started.
+
+SOURCE AND REVISION
+Input       roblox-game--c2-M0-C2-02.zip
+Archive     cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+Local base  0363eb2   Empty change set for tracking C3 additions only
+M0-C3-01    6e2f292   c3/M0-C3-01   Cameras, selection, lab, hulls and world
+M0-C3-02    c3c0c00   c3/M0-C3-02   Read-only chart, projection and tests
+M0-C3-03    15b5a78   c3/M0-C3-03   Frame logger, camera tracking and lab test
+
+The input is a snapshot without Git history. The three local task branches
+are stacked. Their commits track only C3 files. For later integration, use
+the C3 patch on a checkout of the source revision, or extract the C3 source
+ZIP at the project root. Both contain the same additions. Avoid pushing
+the isolated local history as the game's branch. The built VisualLab.rbxl
+is a separate local artifact and is excluded from Git.
+
+WHAT CHANGED
+M0-C3-01
+  ClientApp.start(deps) consumes the existing Main.client and Net feed.
+  M08 opens in a bow camera with orbit and zoom. Tab cycles views. The
+  selection signal uses stable IDs. The number keys use getShipIds() order.
+  Model poses combine store:renderTime() for planar movement and
+  workspace:GetServerTimeNow() for Codex 2's Seakeeping.step. The existing
+  M0 profile returns the keel height. The primary pivot sits on the keel.
+  The lab creates a flat translucent sea at Y = 0 and two configured islands.
+  It includes no server entry, copied feed, new wave function or Terrain water.
+
+M0-C3-02
+  A north-up chart shows bounds, islands, buoy, Lee, port, relays, remaining
+  route legs, ID labels and selected ship. Position data comes from the store
+  even if no ship model is visible. All views use the same progress readout.
+  The chart fits above the controls, supports drag and cursor-centered zoom,
+  and resets with Home. It issues no orders.
+
+M0-C3-03
+  Recording begins at startup. F8 pauses and reports the last 10,000
+  RenderStepped samples at most. The next F8 starts a new empty window.
+  The output includes median, p95, p99 in milliseconds, count and saved
+  graphics quality. Automatic is a setting, not a measured quality level.
+
+VERIFICATION
+The exact local output is in reports/codex3/M0-checks.txt.
+Run these commands at the project root with the versions in rokit.toml.
+Create the build directory first if absent.
+
+  lune run tools/test
+    PASS   12 spec files, 0 failures, 0 shared purity violations.
+    All 9 visual cases passed across 4 specs. Round trips were within
+    1e-6 studs at 0.05, 0.2 and 1 px/stud. Halden Port was above Fork.
+    The p95 of 1..100 was 95. The 10,000-entry ring evicted oldest first.
+    The existing physics recovery test intentionally triggers a reset warning.
+
+  selene src/client/App
+  selene src/tests/unit/visual lab/visual
+  stylua --check src/client/App src/tests/unit/visual lab/visual
+    PASS   No lint errors or warnings. Formatting checks exited 0.
+
+  rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+    PASS   The lab maps all of src/client and src/shared. UseFakeFeed is
+    true on the Client folder. Main is the only executable entry script.
+
+  lune run lab/visual/check_visual
+    PASS   The built place ran through 60 simulated seconds in Lune with
+    service doubles, injected input and a captured PivotTo request. It used
+    the supplied FakeStateFeed and physics stubs. M08 moved from X/Z
+    (0, 3214.3) to about (-880.0, 1749.8). C02's lowest center was at
+    pixel 649 in the 720p check, above the controls starting at pixel 676.
+    Selection survived removal of ClientShips from the scene. The logger
+    reported 3,601 injected samples, then 15 after reset. These timings
+    test the math only. Studio rendering, input and real FPS remain untested.
+
+  lune run tools/check_ownership 0363eb2 15b5a78 --as c3
+    BLOCKED   The supplied archive lacks ownership.json. The checker fails
+    at line 5 before evaluating any file. Re-run with the actual base and
+    head on the integration checkout once the policy file is available.
+    A separate source comparison found all 91 supplied files unchanged.
+    Every addition is within an assigned C3 path. No integrated place,
+    C1 or C2 file was edited.
+
+MANUAL ROBLOX STUDIO PROCEDURE   /   UNVERIFIED
+1. Open the standalone VisualLab.rbxl in Studio. Open Explorer and Output.
+   Clear Output, then choose Play (F5), not server-only Run. Focus the
+   game viewport. Expect the client v0.1.0 FakeStateFeed startup message,
+   a low camera, M08 selected, the sea and a grey ship with bridge and red bow.
+   The scene is generated on the client during Play, so edit view may be empty.
+
+2. In client Explorer, inspect Workspace.ClientShips. M08 and C02 have
+   anchored, noncolliding hulls of X/Y/Z 50/30/300 and 24/14/143 studs.
+   M08 starts near X/Z (0, 3214) and travels toward (-1931.5, 0). C02
+   circles Fork Buoy. Right-drag to orbit and scroll to change distance.
+   Expect the camera to stay on M08 while route progress increases.
+
+3. Press Tab once. Expect north-up Overhead with M08 still selected.
+   Press Tab again. Expect a full-screen Chart with Halden Port above Fork
+   Buoy, both islands, both relay zones, and M08 highlighted in amber on the
+   Lee line. The remaining route turns at Lee toward the port.
+
+4. Scroll over the chart to zoom. Left-drag to pan. Home fits the chart.
+   Press 1 twice. C02 should stay highlighted, including on the second press.
+   M08 remains on the Lee line. Press 2 to highlight M08 again. Tab returns
+   to Ship view without resetting its progress. Press Tab twice for Chart.
+
+5. Optional model-independence check in this standalone lab. In Play mode,
+   use the client Command Bar to temporarily remove the models for 5 seconds.
+   Run this single line and keep the chart visible while the folder is out.
+
+   local f = workspace.ClientShips f.Parent = nil task.delay(5, function() f.Parent = workspace end)
+
+   Expect both icons to keep moving and M08 to stay highlighted. The folder
+   should return automatically. Do not save play-mode changes.
+
+6. With the viewport focused, press F8. Expect a [FrameLogger] paused line
+   with count, median, p95, p99 and graphics quality. Press F8 again to
+   start a new window. Wait several seconds and press F8 for a fresh line.
+
+7. Run for at least 60 continuous seconds. Expect no Output errors or
+   ClientApp startup warnings. Save the Output log, a three-view recording
+   and the F8 line with hardware and quality settings for independent review.
+
+HANDOFF
+The written proof example refers to pressing 1 on the Lee route. In this
+snapshot ClientStateStore sorts IDs, so 1 is C02 and 2 is M08. The initial
+ship is M08. The implementation follows the specified store order. No
+contract change is requested.
+
+README.md, docs/01, 02, 03, 05 and 07 including the report template, and
+ownership.json were absent. This report uses the pasted assignment and the
+shipped interface definitions. Claude should check the outstanding Studio
+evidence and ownership policy before approving M0. Work stops here.

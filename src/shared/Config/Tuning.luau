@@ -1,0 +1,15 @@
+--!strict
+local SIM_HZ = 20
+return table.freeze({
+	SIM_HZ = SIM_HZ,
+	SIM_DT_S = 1 / SIM_HZ,
+	SNAPSHOT_HZ = 10,
+	WEATHER_INTERVAL_S = 5,
+	SEAKEEPING_DT_S = 1 / 60,
+	INTERP_DELAY_S = 0.20,
+	BUFFER_S = 1,
+	GAP_THRESHOLD_S = 0.4,
+	MAX_EXTRAPOLATION_S = 1,
+	MISSING_SNAPSHOTS = 2,
+	ORDERS_PER_S = 5,
+})

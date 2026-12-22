@@ -6,6 +6,7 @@ local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local root = script.Parent
 local CameraController = require(root.Camera.CameraController)
 local ChartController = require(root.Chart.ChartController)
+local FrameLogger = require(root.Perf.FrameLogger)
 local Selection = require(root.Selection.Selection)
 local ShipRenderer = require(root.Ships.ShipRenderer)
 local PlaceholderWorld = require(root.World.PlaceholderWorld)
@@ -51,6 +52,7 @@ function ClientApp.start(deps)
 	local playerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 	local chart = ChartController.new(playerGui, store, map)
 	local camera = CameraController.new()
+	local stopLogger = FrameLogger.start()
 
 	local function key(_, state, event)
 		if input:GetFocusedTextBox() then
@@ -91,6 +93,7 @@ function ClientApp.start(deps)
 		active = nil
 		run:UnbindFromRenderStep(renderName)
 		actions:UnbindAction(actionName)
+		stopLogger()
 		chart:destroy()
 		camera:destroy()
 		ships:destroy()

@@ -57,7 +57,8 @@ end
 
 local function targetFrame(self, ship)
 	local cf = ship.transform
-	if self.mode == "Overhead" then
+	-- Keep tracking the selection behind the chart so returning never starts miles away.
+	if self.mode ~= "Ship" then
 		local center = cf.Position
 		return CFrame.lookAt(center + Vector3.new(0, 1700, 0), center, Vector3.new(0, 0, -1)), center
 	end
@@ -76,7 +77,7 @@ end
 
 function CameraController:update(ship, dt)
 	local camera = workspace.CurrentCamera
-	if not camera or not ship or self.mode == "Chart" then
+	if not camera or not ship then
 		return
 	end
 	if camera ~= self.camera then

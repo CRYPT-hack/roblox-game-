@@ -41,4 +41,5 @@ function PlaceholderHull.create(id, profile)
 	return model, length
 end
 
+PlaceholderHull.block = block
 return PlaceholderHull

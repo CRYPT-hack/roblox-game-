@@ -74,6 +74,13 @@ local starterGui = {
 	end,
 }
 local services = {
+	Lighting = rb.Instance.new("Lighting"),
+	SoundService = rb.Instance.new("SoundService"),
+	TweenService = {
+		GetValue = function(_, k)
+			return 0.5 - 0.5 * math.cos(k * math.pi)
+		end,
+	},
 	StarterGui = starterGui,
 	Players = players,
 	ReplicatedStorage = dm.ReplicatedStorage,
@@ -88,12 +95,14 @@ local services = {
 		end,
 	},
 }
+services.Lighting.ClockTime = 12
 local game = {
 	GetService = function(_, k)
 		return assert(services[k], k)
 	end,
 }
 local camera = rb.Instance.new("Camera")
+camera.FieldOfView = 70
 camera.Parent = ws
 ws.CurrentCamera = camera
 rb.implementMethod("Instance", "WaitForChild", function(obj, name)
@@ -145,7 +154,22 @@ local function loadModule(module)
 			return loadModule(target)
 		end,
 	}
-	for _, name in { "Instance", "Color3", "UDim2", "UDim", "Vector3", "Vector2", "CFrame", "Enum" } do
+	for _, name in
+		{
+			"NumberSequence",
+			"NumberSequenceKeypoint",
+			"ColorSequence",
+			"NumberRange",
+			"Instance",
+			"Color3",
+			"UDim2",
+			"UDim",
+			"Vector3",
+			"Vector2",
+			"CFrame",
+			"Enum",
+		}
+	do
 		env[name] = rb[name]
 	end
 	local chunk = luau.load(module.Source, { debugName = path, environment = env })
@@ -243,6 +267,12 @@ for i = 0, 3600 do
 	render(1 / 60)
 	run.RenderStepped.fire(1 / 60)
 	if i == 0 then
+		assert(services.Lighting:FindFirstChildOfClass("Atmosphere"))
+		assert(ws.ClientShips.M08.Hull:FindFirstChildOfClass("Trail").Enabled)
+		assert(ws.ClientShips.M08:FindFirstChild("Exhaust", true).Rate > 0)
+		assert(ws.ClientShips.M08:FindFirstChild("Spray", true).Rate > 0)
+		assert(ws.ClientShips.M08:FindFirstChild("Pennant"))
+		assert(#ws.SurfaceLight:GetChildren() > 128)
 		assert(ws.ClientShips.M08.Hull.Size == rb.Vector3.new(50, 30, 300), "M08 hull dimensions")
 		assert(ws.ClientShips.C02.Hull.Size == rb.Vector3.new(24, 14, 143), "C02 hull dimensions")
 		assert(#ws.World:GetChildren() == 32, "Expected 30 sea tiles and two islands")
@@ -300,7 +330,7 @@ assert(
 )
 press("F8")
 assert(
-	logs[#logs]:find("samples=3601") and logs[#logs]:find("p95=16.67 ms"),
+	logs[#logs]:find("tier=High") and logs[#logs]:find("samples=3601") and logs[#logs]:find("p95=16.67 ms"),
 	"First F8 snapshot does not match injected deltas"
 )
 press("F8")

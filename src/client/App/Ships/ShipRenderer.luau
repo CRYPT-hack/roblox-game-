@@ -7,6 +7,8 @@ local weatherWaves = require(shared:WaitForChild("Ocean"):WaitForChild("WeatherW
 local regions = require(config:WaitForChild("MapRegions"))
 local classes = require(config:WaitForChild("ShipClasses"))
 local PlaceholderHull = require(script.Parent.PlaceholderHull)
+local Rig = require(script.Parent.Parent.VFX.Rig)
+local Look = require(script.Parent.Parent.VFX.Look)
 local ShipRenderer = {}
 ShipRenderer.__index = ShipRenderer
 
@@ -22,6 +24,7 @@ function ShipRenderer:_create(id, hullId)
 	local model, length = PlaceholderHull.create(id, profile)
 	local entry = {
 		model = model,
+		rig = Rig.build(model, profile, PlaceholderHull.block),
 		length = length,
 		profile = profile,
 		pose = seakeeping.new(profile),
@@ -30,7 +33,7 @@ function ShipRenderer:_create(id, hullId)
 	return entry
 end
 
-function ShipRenderer:update(ids, planarTime, now, dt)
+function ShipRenderer:update(ids, planarTime, now, dt, q, overhead)
 	local weather = self.store:getWeather()
 	if self.weather ~= weather then
 		self.waves = weatherWaves.paramsFor(weather, regions)
@@ -63,6 +66,15 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 				ship.model.Parent = self.folder
 			end
 			ship.transform = cf
+			ship.roll, ship.pitch, ship.throttle = pose.roll_deg, pose.pitch_deg, planar.throttle
+			ship.rig(
+				cf,
+				Look.power(planar.u_sps, ship.profile.maxSpeed_sps),
+				weather.windFrom_deg,
+				now,
+				q or 2,
+				overhead
+			)
 			ship.visible = true
 		end
 	end

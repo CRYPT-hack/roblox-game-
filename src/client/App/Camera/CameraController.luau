@@ -1,3 +1,4 @@
+local tween = game:GetService("TweenService")
 local input = game:GetService("UserInputService")
 local CameraController = {}
 CameraController.__index = CameraController
@@ -59,7 +60,7 @@ local function targetFrame(self, ship)
 	local cf = ship.transform
 	-- Keep tracking the selection behind the chart so returning never starts miles away.
 	if self.mode ~= "Ship" then
-		local center = cf.Position
+		local center = cf.Position + Vector3.new(11 * math.sin(self.time * 0.18), 0, 8 * math.cos(self.time * 0.17))
 		return CFrame.lookAt(center + Vector3.new(0, 1700, 0), center, Vector3.new(0, 0, -1)), center
 	end
 	-- Orbit the bow with the horizon level. Starboard is the positive local X axis.
@@ -72,7 +73,8 @@ local function targetFrame(self, ship)
 	local elevation = math.max(self.elevation, aft * math.rad(15))
 	local orbit = CFrame.Angles(0, heading + self.yaw, 0) * CFrame.Angles(elevation, 0, 0)
 	local eye = bow + orbit:VectorToWorldSpace(Vector3.new(0, 0, -length * self.distance))
-	return CFrame.lookAt(eye, bow), bow
+	return CFrame.lookAt(eye, bow) * CFrame.Angles(math.rad(ship.pitch or 0) * 0.07, 0, math.rad(ship.roll or 0) * 0.11),
+		bow
 end
 
 function CameraController:update(ship, dt)
@@ -82,14 +84,19 @@ function CameraController:update(ship, dt)
 	end
 	if camera ~= self.camera then
 		self.camera = camera
+		self.previousFov = camera.FieldOfView
 		self.previousType = camera.CameraType
 		self.previousCFrame = camera.CFrame
 		self.previousFocus = camera.Focus
 		self.lastMode = nil
 	end
 	camera.CameraType = Enum.CameraType.Scriptable
+	self.time = (self.time or 0) + dt
+	local fov = self.previousFov + (if self.mode == "Ship" then math.clamp(ship.throttle or 0, 0, 1) * 6 else 0)
+	camera.FieldOfView += (fov - camera.FieldOfView) * math.min(1, dt * 3)
 	local goal, focus = targetFrame(self, ship)
 	if self.lastMode and (self.lastMode ~= self.mode or self.lastShip ~= ship) then
+		self.fromChart = self.lastMode == "Chart"
 		self.transition = camera.CFrame
 		self.elapsed = 0
 	end
@@ -97,7 +104,7 @@ function CameraController:update(ship, dt)
 	if self.transition then
 		self.elapsed += dt
 		local k = math.min(self.elapsed / 0.45, 1)
-		goal = self.transition:Lerp(goal, k * k * (3 - 2 * k))
+		goal = self.transition:Lerp(goal, tween:GetValue(k, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut))
 		if k == 1 then
 			self.transition = nil
 		end
@@ -114,6 +121,7 @@ function CameraController:destroy()
 	if self.camera and self.camera == workspace.CurrentCamera then
 		self.camera.CFrame = self.previousCFrame
 		self.camera.Focus = self.previousFocus
+		self.camera.FieldOfView = self.previousFov
 		self.camera.CameraType = self.previousType
 	end
 end

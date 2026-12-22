@@ -3,6 +3,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local FrameStats = require(script.Parent.FrameStats)
 
+local Look = require(script.Parent.Parent.VFX.Look)
 local FrameLogger = {}
 
 local function qualityLevel(): string
@@ -17,10 +18,21 @@ local function milliseconds(seconds: number?): string
 end
 
 -- Start recording on launch so the first F8 already has a useful sample.
+local tier = Look.limit(qualityLevel())
+function FrameLogger.tier()
+	return tier
+end
 function FrameLogger.start(): () -> ()
+	local elapsed, count = 0, 0
 	local window = FrameStats.new()
 	local recording = true
 	local renderConnection = RunService.RenderStepped:Connect(function(dt)
+		elapsed += dt
+		count += 1
+		if elapsed >= 4 then
+			tier = Look.adapt(tier, Look.limit(qualityLevel()), elapsed / count)
+			elapsed, count = 0, 0
+		end
 		if recording then
 			FrameStats.add(window, dt)
 		end
@@ -37,13 +49,14 @@ function FrameLogger.start(): () -> ()
 		local stats = FrameStats.snapshot(window)
 		print(
 			string.format(
-				"[FrameLogger] %s samples=%d median=%s p95=%s p99=%s graphics=%s",
+				"[FrameLogger] %s samples=%d median=%s p95=%s p99=%s graphics=%s tier=%s",
 				if recording then "recording" else "paused",
 				stats.count,
 				milliseconds(stats.median),
 				milliseconds(stats.p95),
 				milliseconds(stats.p99),
-				qualityLevel()
+				qualityLevel(),
+				Look.names[tier]
 			)
 		)
 	end)

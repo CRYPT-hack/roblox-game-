@@ -13,7 +13,7 @@ local controlsHeight = 44
 local pixels = UDim2.fromOffset
 
 local function frame(parent, name, color, layer)
-	local f = Instance.new("Frame")
+	local f = Instance.new(if name == "FleetChart" then "CanvasGroup" else "Frame")
 	f.Name, f.AnchorPoint = name, center
 	f.BackgroundColor3, f.BorderSizePixel = color, 0
 	f.ZIndex, f.Parent = layer, parent
@@ -138,8 +138,15 @@ local function icon(canvas, id)
 	bridge.Size, bridge.Position = pixels(6, 4), UDim2.fromScale(0.5, 0.62)
 	local tag = frame(canvas, id .. " ID", ink, 7)
 	tag.Size = pixels(50, 21)
+	local glow = Instance.new("UIStroke")
+	glow.Color = accent
+	glow.Thickness = 3
+	glow.Parent = tag
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 4)
+	corner.Parent = tag
 	local name = label(tag, id, 13, paper)
-	return { body = body, bow = bow, tag = tag, name = name, segments = {} }
+	return { glow = glow, body = body, bow = bow, tag = tag, name = name, segments = {} }
 end
 
 local function drawRoute(self, marker, route, state, x, y, selected)
@@ -189,6 +196,7 @@ local function drawShip(self, id, state, planar, selected)
 		left = true
 	end
 	marker.tag.Position = pixels(x + (if left then -44 else 44), y)
+	marker.glow.Transparency = if selected then 0.52 + 0.29 * math.sin(self.clock * 3) else 1
 	marker.tag.BackgroundColor3 = if selected then accent else ink
 	marker.name.TextColor3 = if selected then ink else paper
 	marker.body.ZIndex, marker.tag.ZIndex = if selected then 8 else 6, if selected then 9 else 7
@@ -222,6 +230,26 @@ function ChartController.new(playerGui, store, map)
 	detail.Position = UDim2.fromScale(0.5, 0.72)
 	local bar = frame(gui, "Controls", ink, 10)
 	bar.Position, bar.Size = UDim2.new(0.5, 0, 1, -controlsHeight / 2), UDim2.new(1, 0, 0, controlsHeight)
+	for _, panel in { water, info, bar } do
+		local grad = Instance.new("UIGradient")
+		grad.Rotation = 67
+		grad.Color = ColorSequence.new(rgb(255, 255, 255), rgb(147, 194, 215))
+		grad.Parent = panel
+	end
+	for i = 1, 90 do
+		local fiber = frame(water, "Paper", paper, 1)
+		fiber.BackgroundTransparency = 0.968
+		fiber.Size = UDim2.new(0.03 + (i % 6) * 0.01, 0, 0, 1)
+		fiber.Position = UDim2.fromScale(0.07 + (i * 37 % 89) / 104, (i * 23 % 91) / 91)
+	end
+	local edge = Instance.new("UIStroke")
+	edge.Color = waterline
+	edge.Parent = info
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = info
+	status.Font = Enum.Font.GothamBold
+	detail.Font = Enum.Font.Code
 	local controls = label(bar, "", 13, muted)
 	controls.TextWrapped = true
 	local self = setmetatable({
@@ -254,7 +282,13 @@ local hints = {
 	Chart = "North up     /     Drag  Pan     /     Wheel  Zoom     /     Home  Fit",
 }
 
-function ChartController:update(mode, ids, selected, planarTime)
+function ChartController:update(mode, ids, selected, planarTime, dt)
+	self.clock = (self.clock or 0) + (dt or 0)
+	local target = if mode == "Chart" then 0 else 1
+	self.canvas.GroupTransparency =
+		math.clamp((self.opacity or 1) + (if target == 0 then -1 else 1) * (dt or 1) * 4, 0, 1)
+	self.opacity = self.canvas.GroupTransparency
+	self.canvas.Visible = self.opacity < 1
 	local state = selected and self.store:getLatest(selected)
 	self.status.Text = "TIDEWATCH   /   " .. string.upper(mode)
 	local route = state and self.store:getRoute(selected)
@@ -266,7 +300,7 @@ function ChartController:update(mode, ids, selected, planarTime)
 	self.detail.Text = if state then selected .. "     /     " .. progress else "Waiting for ships"
 	if self.mode ~= mode then
 		self.mode = mode
-		self.canvas.Visible = mode == "Chart"
+
 		self.cancelDrag()
 		self.controls.Text = "Tab  View     /     1-9  Ship     /     " .. hints[mode]
 	end

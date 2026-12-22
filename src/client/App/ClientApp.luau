@@ -11,6 +11,8 @@ local Selection = require(root.Selection.Selection)
 local ShipRenderer = require(root.Ships.ShipRenderer)
 local PlaceholderWorld = require(root.World.PlaceholderWorld)
 local VisualMap = require(root.World.VisualMap)
+local Environment = require(root.VFX.Environment)
+local Surface = require(root.VFX.Surface)
 local ClientApp = {}
 local digits = {
 	Enum.KeyCode.One,
@@ -48,6 +50,9 @@ function ClientApp.start(deps)
 			end
 		end
 	end
+	local env = Environment.new()
+	local surface = Surface.new(map, world, deps.contracts.Units.SEA_LEVEL_Y)
+	local quality = FrameLogger.tier()
 	local ships = ShipRenderer.new(store)
 	local playerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 	local chart = ChartController.new(playerGui, store, map)
@@ -82,9 +87,13 @@ function ClientApp.start(deps)
 		local ids = store:getShipIds()
 		selection:refresh(ids)
 		local planarTime = store:renderTime()
-		ships:update(ids, planarTime, workspace:GetServerTimeNow(), dt)
+		local now = workspace:GetServerTimeNow()
+		quality += (FrameLogger.tier() - quality) * math.min(1, dt * 1.8)
+		ships:update(ids, planarTime, now, dt, quality, camera.mode == "Overhead")
 		camera:update(ships.ships[selection.selectedShipId], dt)
-		chart:update(camera.mode, ids, selection.selectedShipId, planarTime)
+		env:update(camera, ships.ships[selection.selectedShipId], store:getWeather(), quality, dt)
+		surface:update(ships.waves, now, quality, dt)
+		chart:update(camera.mode, ids, selection.selectedShipId, planarTime, dt)
 	end)
 	local function stop()
 		if active ~= stop then
@@ -97,6 +106,8 @@ function ClientApp.start(deps)
 		chart:destroy()
 		camera:destroy()
 		ships:destroy()
+		surface:destroy()
+		env:destroy()
 		if restorePlayerList then
 			restorePlayerList()
 		end

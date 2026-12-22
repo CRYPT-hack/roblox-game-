@@ -5,6 +5,7 @@ local run = game:GetService("RunService")
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local root = script.Parent
 local CameraController = require(root.Camera.CameraController)
+local ChartController = require(root.Chart.ChartController)
 local Selection = require(root.Selection.Selection)
 local ShipRenderer = require(root.Ships.ShipRenderer)
 local PlaceholderWorld = require(root.World.PlaceholderWorld)
@@ -33,10 +34,22 @@ function ClientApp.start(deps)
 	local map = VisualMap(require(shared.Config.MapRegions), require(shared.Config.Missions.STRAIT_01))
 	local selection = Selection.new(store)
 	local world
+	local restorePlayerList
 	if workspace:GetAttribute("VisualLab") == true then
 		world = PlaceholderWorld.create(map, deps.contracts.Units.SEA_LEVEL_Y)
+		-- The standard player list also binds Tab. Free the key only in this lab.
+		local gui = game:GetService("StarterGui")
+		local list = Enum.CoreGuiType.PlayerList
+		if gui:GetCoreGuiEnabled(list) then
+			gui:SetCoreGuiEnabled(list, false)
+			restorePlayerList = function()
+				gui:SetCoreGuiEnabled(list, true)
+			end
+		end
 	end
 	local ships = ShipRenderer.new(store)
+	local playerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+	local chart = ChartController.new(playerGui, store, map)
 	local camera = CameraController.new()
 
 	local function key(_, state, event)
@@ -69,6 +82,7 @@ function ClientApp.start(deps)
 		local planarTime = store:renderTime()
 		ships:update(ids, planarTime, workspace:GetServerTimeNow(), dt)
 		camera:update(ships.ships[selection.selectedShipId], dt)
+		chart:update(camera.mode, ids, selection.selectedShipId, planarTime)
 	end)
 	local function stop()
 		if active ~= stop then
@@ -77,8 +91,12 @@ function ClientApp.start(deps)
 		active = nil
 		run:UnbindFromRenderStep(renderName)
 		actions:UnbindAction(actionName)
+		chart:destroy()
 		camera:destroy()
 		ships:destroy()
+		if restorePlayerList then
+			restorePlayerList()
+		end
 		if world then
 			world:Destroy()
 		end

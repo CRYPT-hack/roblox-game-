@@ -66,7 +66,10 @@ local function targetFrame(self, ship)
 	local bow = cf:PointToWorldSpace(Vector3.new(0, length * 0.10, -length * 0.30))
 	local direction = cf.LookVector
 	local heading = math.atan2(-direction.X, -direction.Z)
-	local orbit = CFrame.Angles(0, heading + self.yaw, 0) * CFrame.Angles(self.elevation, 0, 0)
+	-- Keep the lens above the bridge when orbiting around the stern at close range.
+	local aft = math.clamp((-math.cos(self.yaw) - 0.85) / 0.15, 0, 1)
+	local elevation = math.max(self.elevation, aft * math.rad(15))
+	local orbit = CFrame.Angles(0, heading + self.yaw, 0) * CFrame.Angles(elevation, 0, 0)
 	local eye = bow + orbit:VectorToWorldSpace(Vector3.new(0, 0, -length * self.distance))
 	return CFrame.lookAt(eye, bow), bow
 end

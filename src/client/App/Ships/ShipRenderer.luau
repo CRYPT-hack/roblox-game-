@@ -1,9 +1,11 @@
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
-local profiles = require(shared.ShipPhysics.HullProfiles)
-local seakeeping = require(shared.ShipPhysics.Seakeeping)
-local weatherWaves = require(shared.Ocean.WeatherWaves)
-local regions = require(shared.Config.MapRegions)
-local classes = require(shared.Config.ShipClasses)
+local physics = shared:WaitForChild("ShipPhysics")
+local config = shared:WaitForChild("Config")
+local profiles = require(physics:WaitForChild("HullProfiles"))
+local seakeeping = require(physics:WaitForChild("Seakeeping"))
+local weatherWaves = require(shared:WaitForChild("Ocean"):WaitForChild("WeatherWaves"))
+local regions = require(config:WaitForChild("MapRegions"))
+local classes = require(config:WaitForChild("ShipClasses"))
 local PlaceholderHull = require(script.Parent.PlaceholderHull)
 local ShipRenderer = {}
 ShipRenderer.__index = ShipRenderer

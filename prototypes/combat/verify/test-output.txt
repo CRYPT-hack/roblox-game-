@@ -1,0 +1,67 @@
+PASS src/shared purity (28 files)
+PASS src/tests/unit/combat/ballistics.spec.luau drag solution lands within one stud of the target
+PASS src/tests/unit/combat/ballistics.spec.luau lead puts the shell on a crossing target
+PASS src/tests/unit/combat/ballistics.spec.luau no-drag solver matches the closed form within 0.1 percent
+PASS src/tests/unit/combat/ballistics.spec.luau same seed gives a bit-identical shell path
+PASS src/tests/unit/combat/ballistics.spec.luau step size changes the impact point by under 0.5 percent
+PASS src/tests/unit/combat/ballistics.spec.luau worked example: 4000 studs needs 11.25 deg and 7.10 s
+PASS src/tests/unit/combat/damage.spec.luau fires burn for 40 s and damage control resets with a cooldown
+PASS src/tests/unit/combat/damage.spec.luau module hits disable and restore after repair
+PASS src/tests/unit/combat/damage.spec.luau penetration, shatter and ricochet
+PASS src/tests/unit/combat/damage.spec.luau starboard flooding lists to starboard, bow flooding trims by the bow
+PASS src/tests/unit/combat/damage.spec.luau too much flood water sinks the ship
+PASS src/tests/unit/combat/damage.spec.luau zones and armour keys
+PASS src/tests/unit/combat/dispersion.spec.luau hit probability table matches the design
+PASS src/tests/unit/combat/dispersion.spec.luau modifiers widen moving fire and tighten ranging
+PASS src/tests/unit/combat/dispersion.spec.luau perturbation is deterministic per seed
+PASS src/tests/unit/combat/dispersion.spec.luau rng streams repeat and look uniform
+PASS src/tests/unit/combat/dispersion.spec.luau sample sigma is within 5 percent over 20k shells
+PASS src/tests/unit/combat/guidance.spec.luau missile flight is deterministic
+PASS src/tests/unit/combat/guidance.spec.luau point defence survival matches the hazard integral
+PASS src/tests/unit/combat/guidance.spec.luau proportional navigation hits a moving target in time
+PASS src/tests/unit/combat/guidance.spec.luau torpedo arms at 150 studs and stops at max run
+PASS src/tests/unit/combat/guidance.spec.luau torpedo intercept heading meets a crossing ship
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+PASS src/tests/unit/visual/ChartProjection.spec.luau Halden Port is above Fork Buoy and east points right
+PASS src/tests/unit/visual/ChartProjection.spec.luau a zero-size viewport can resize and invalid updates leave the view unchanged
+PASS src/tests/unit/visual/ChartProjection.spec.luau drag, anchored zoom, center zoom and resize preserve the intended point
+PASS src/tests/unit/visual/ChartProjection.spec.luau map corners, landmarks and Lee route round-trip within 1e-6 studs
+PASS src/tests/unit/visual/FeedChart.spec.luau 60 s of feed positions stay on Fork to Lee at render time across model-free selection changes
+PASS src/tests/unit/visual/FrameStats.spec.luau empty window and first frame
+PASS src/tests/unit/visual/FrameStats.spec.luau nearest-rank p95 of 1..100 is 95
+PASS src/tests/unit/visual/FrameStats.spec.luau snapshot preserves the oldest-first eviction order at 10000 frames
+PASS src/tests/unit/visual/Selection.spec.luau store order selects C02 then M08 independently of models
+16 spec files, 0 failed, 0 purity violations

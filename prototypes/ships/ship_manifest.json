@@ -1,0 +1,2522 @@
+{
+ "units": "studs",
+ "axes": "+X starboard, +Y up, -Z forward; waterline y=0",
+ "classes": [
+  {
+   "id": "DD_HARROW",
+   "name": "DD Harrow class",
+   "role": "Destroyer",
+   "hull": "HULL_118",
+   "length_m": 118,
+   "beam_m": 13.0,
+   "draft_m": 4.2,
+   "freeboard_m": 5.0,
+   "length": 421.43,
+   "beam": 46.43,
+   "draft": 15.0,
+   "disp_t": 4600,
+   "cruise_mps": 9,
+   "flank_mps": 15,
+   "turnDiameter_m": 413.0,
+   "turnDiameter": 1475.0,
+   "hp": 3200,
+   "armour": {
+    "belt": 15,
+    "deck": 10,
+    "citadel": 25,
+    "turrets": 20
+   },
+   "mounts": [
+    {
+     "id": "G1",
+     "kind": "gun_medium",
+     "pos": {
+      "starboard": 0.0,
+      "up": 21.4,
+      "forward": 130.64
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      -150,
+      150
+     ],
+     "elev_deg": [
+      -5,
+      60
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 26.36,
+      "forward": 139.46
+     }
+    },
+    {
+     "id": "G2",
+     "kind": "gun_medium",
+     "pos": {
+      "starboard": 0.0,
+      "up": 18.16,
+      "forward": -139.07
+     },
+     "restYaw_deg": 180,
+     "arc_deg": [
+      30,
+      330
+     ],
+     "elev_deg": [
+      -5,
+      60
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 23.12,
+      "forward": -147.89
+     }
+    },
+    {
+     "id": "T1",
+     "kind": "torpedo",
+     "pos": {
+      "starboard": 9.75,
+      "up": 18.16,
+      "forward": -54.79
+     },
+     "restYaw_deg": 90,
+     "arc_deg": [
+      45,
+      135
+     ],
+     "elev_deg": [
+      0,
+      0
+     ],
+     "pitchPivot": {
+      "starboard": 9.75,
+      "up": 20.36,
+      "forward": -54.79
+     }
+    },
+    {
+     "id": "T2",
+     "kind": "torpedo",
+     "pos": {
+      "starboard": -9.75,
+      "up": 18.16,
+      "forward": -54.79
+     },
+     "restYaw_deg": 270,
+     "arc_deg": [
+      225,
+      315
+     ],
+     "elev_deg": [
+      0,
+      0
+     ],
+     "pitchPivot": {
+      "starboard": -9.75,
+      "up": 20.36,
+      "forward": -54.79
+     }
+    },
+    {
+     "id": "M1",
+     "kind": "missile_box",
+     "pos": {
+      "starboard": 0.0,
+      "up": 18.16,
+      "forward": -107.46
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      -170,
+      170
+     ],
+     "elev_deg": [
+      30,
+      30
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 21.23,
+      "forward": -107.46
+     }
+    },
+    {
+     "id": "P1",
+     "kind": "pd",
+     "pos": {
+      "starboard": 0.0,
+      "up": 44.25,
+      "forward": 71.14
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      -160,
+      160
+     ],
+     "elev_deg": [
+      -10,
+      85
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 47.37,
+      "forward": 72.58
+     }
+    },
+    {
+     "id": "P2",
+     "kind": "pd",
+     "pos": {
+      "starboard": 0.0,
+      "up": 28.87,
+      "forward": -84.29
+     },
+     "restYaw_deg": 180,
+     "arc_deg": [
+      20,
+      340
+     ],
+     "elev_deg": [
+      -10,
+      85
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 31.99,
+      "forward": -85.73
+     }
+    }
+   ],
+   "pieces": [
+    {
+     "name": "Hull",
+     "role": "hull",
+     "tris": 1320,
+     "bboxCentre": [
+      0.0,
+      6.339,
+      -10.536
+     ],
+     "size": [
+      46.429,
+      42.679,
+      442.5
+     ]
+    },
+    {
+     "name": "Deck",
+     "role": "deck",
+     "tris": 332,
+     "bboxCentre": [
+      0.0,
+      22.482,
+      -4.373
+     ],
+     "size": [
+      45.029,
+      9.35,
+      430.175
+     ]
+    },
+    {
+     "name": "Superstructure",
+     "role": "super",
+     "tris": 48,
+     "bboxCentre": [
+      0.0,
+      31.206,
+      1.857
+     ],
+     "size": [
+      32.5,
+      26.097,
+      204.143
+     ]
+    },
+    {
+     "name": "BridgeGlass",
+     "role": "glass",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      30.54,
+      -94.507
+     ],
+     "size": [
+      27.95,
+      2.4,
+      0.6
+     ]
+    },
+    {
+     "name": "Funnel",
+     "role": "metal",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      41.729,
+      14.518
+     ],
+     "size": [
+      16.714,
+      21.429,
+      28.75
+     ]
+    },
+    {
+     "name": "FunnelCap",
+     "role": "funnelcap",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      52.943,
+      18.893
+     ],
+     "size": [
+      15.043,
+      1.0,
+      21.25
+     ]
+    },
+    {
+     "name": "Mast",
+     "role": "trim",
+     "tris": 112,
+     "bboxCentre": [
+      0.0,
+      72.806,
+      -54.236
+     ],
+     "size": [
+      16.0,
+      57.182,
+      4.699
+     ]
+    },
+    {
+     "name": "TeamMarker",
+     "role": "team",
+     "tris": 36,
+     "bboxCentre": [
+      0.0,
+      34.403,
+      -122.2
+     ],
+     "size": [
+      18.767,
+      20.202,
+      100.329
+     ]
+    },
+    {
+     "name": "Mount_G1_Base",
+     "role": "super",
+     "tris": 76,
+     "bboxCentre": [
+      0.0,
+      25.397,
+      -129.383
+     ],
+     "size": [
+      17.0,
+      8.0,
+      21.0
+     ],
+     "mount": "G1",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      21.397,
+      -130.643
+     ],
+     "pivotOffset": [
+      0.0,
+      -4.0,
+      -1.26
+     ]
+    },
+    {
+     "name": "Mount_G1_Barrels",
+     "role": "barrel",
+     "tris": 52,
+     "bboxCentre": [
+      0.0,
+      26.357,
+      -154.613
+     ],
+     "size": [
+      9.35,
+      3.52,
+      30.9
+     ],
+     "mount": "G1",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      26.357,
+      -139.463
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      15.15
+     ]
+    },
+    {
+     "name": "Mount_G2_Base",
+     "role": "super",
+     "tris": 76,
+     "bboxCentre": [
+      0.0,
+      22.157,
+      137.811
+     ],
+     "size": [
+      17.0,
+      8.0,
+      21.0
+     ],
+     "mount": "G2",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      18.157,
+      139.071
+     ],
+     "pivotOffset": [
+      0.0,
+      -4.0,
+      1.26
+     ]
+    },
+    {
+     "name": "Mount_G2_Barrels",
+     "role": "barrel",
+     "tris": 52,
+     "bboxCentre": [
+      0.0,
+      23.117,
+      163.041
+     ],
+     "size": [
+      9.35,
+      3.52,
+      30.9
+     ],
+     "mount": "G2",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      23.117,
+      147.891
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      -15.15
+     ]
+    },
+    {
+     "name": "Mount_T1_Base",
+     "role": "super",
+     "tris": 56,
+     "bboxCentre": [
+      9.75,
+      18.757,
+      54.786
+     ],
+     "size": [
+      6.4,
+      1.2,
+      6.24
+     ],
+     "mount": "T1",
+     "axis": "yaw",
+     "pivot": [
+      9.75,
+      18.157,
+      54.786
+     ],
+     "pivotOffset": [
+      0.0,
+      -0.6,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_T1_Barrels",
+     "role": "barrel",
+     "tris": 132,
+     "bboxCentre": [
+      10.95,
+      20.285,
+      54.786
+     ],
+     "size": [
+      12.0,
+      1.856,
+      7.5
+     ],
+     "mount": "T1",
+     "axis": "pitch",
+     "pivot": [
+      9.75,
+      20.357,
+      54.786
+     ],
+     "pivotOffset": [
+      -1.2,
+      0.072,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_T2_Base",
+     "role": "super",
+     "tris": 56,
+     "bboxCentre": [
+      -9.75,
+      18.757,
+      54.786
+     ],
+     "size": [
+      6.4,
+      1.2,
+      6.24
+     ],
+     "mount": "T2",
+     "axis": "yaw",
+     "pivot": [
+      -9.75,
+      18.157,
+      54.786
+     ],
+     "pivotOffset": [
+      0.0,
+      -0.6,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_T2_Barrels",
+     "role": "barrel",
+     "tris": 132,
+     "bboxCentre": [
+      -10.95,
+      20.285,
+      54.786
+     ],
+     "size": [
+      12.0,
+      1.856,
+      7.5
+     ],
+     "mount": "T2",
+     "axis": "pitch",
+     "pivot": [
+      -9.75,
+      20.357,
+      54.786
+     ],
+     "pivotOffset": [
+      1.2,
+      0.072,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_M1_Base",
+     "role": "super",
+     "tris": 68,
+     "bboxCentre": [
+      0.0,
+      19.695,
+      107.464
+     ],
+     "size": [
+      6.824,
+      3.075,
+      7.0
+     ],
+     "mount": "M1",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      18.157,
+      107.464
+     ],
+     "pivotOffset": [
+      -0.0,
+      -1.537,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_M1_Barrels",
+     "role": "barrel",
+     "tris": 36,
+     "bboxCentre": [
+      0.0,
+      21.232,
+      107.454
+     ],
+     "size": [
+      10.0,
+      13.377,
+      19.292
+     ],
+     "mount": "M1",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      21.232,
+      107.464
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      0.011
+     ]
+    },
+    {
+     "name": "Mount_P1_Base",
+     "role": "super",
+     "tris": 112,
+     "bboxCentre": [
+      0.0,
+      46.414,
+      -71.143
+     ],
+     "size": [
+      4.914,
+      4.32,
+      5.04
+     ],
+     "mount": "P1",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      44.254,
+      -71.143
+     ],
+     "pivotOffset": [
+      -0.0,
+      -2.16,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P1_Barrels",
+     "role": "barrel",
+     "tris": 44,
+     "bboxCentre": [
+      0.0,
+      47.374,
+      -74.923
+     ],
+     "size": [
+      1.2,
+      1.2,
+      5.88
+     ],
+     "mount": "P1",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      47.374,
+      -72.583
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      2.34
+     ]
+    },
+    {
+     "name": "Mount_P2_Base",
+     "role": "super",
+     "tris": 112,
+     "bboxCentre": [
+      -0.0,
+      31.031,
+      84.286
+     ],
+     "size": [
+      4.914,
+      4.32,
+      5.04
+     ],
+     "mount": "P2",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      28.871,
+      84.286
+     ],
+     "pivotOffset": [
+      0.0,
+      -2.16,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P2_Barrels",
+     "role": "barrel",
+     "tris": 44,
+     "bboxCentre": [
+      0.0,
+      31.991,
+      88.066
+     ],
+     "size": [
+      1.2,
+      1.2,
+      5.88
+     ],
+     "mount": "P2",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      31.991,
+      85.726
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      -2.34
+     ]
+    }
+   ],
+   "tris_total": 2932
+  },
+  {
+   "id": "FF_WREN",
+   "name": "FF Wren class",
+   "role": "Frigate",
+   "hull": "HULL_96",
+   "length_m": 96,
+   "beam_m": 12.0,
+   "draft_m": 3.8,
+   "freeboard_m": 4.6,
+   "length": 342.86,
+   "beam": 42.86,
+   "draft": 13.57,
+   "disp_t": 3300,
+   "cruise_mps": 9,
+   "flank_mps": 14.5,
+   "turnDiameter_m": 364.8,
+   "turnDiameter": 1302.9,
+   "hp": 2500,
+   "armour": {
+    "belt": 10,
+    "deck": 8,
+    "citadel": 18,
+    "turrets": 12
+   },
+   "mounts": [
+    {
+     "id": "G1",
+     "kind": "gun_small",
+     "pos": {
+      "starboard": 0.0,
+      "up": 20.15,
+      "forward": 116.57
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      -150,
+      150
+     ],
+     "elev_deg": [
+      -5,
+      70
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 23.87,
+      "forward": 122.45
+     }
+    },
+    {
+     "id": "V1",
+     "kind": "vls",
+     "pos": {
+      "starboard": 0.0,
+      "up": 17.94,
+      "forward": 80.57
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      0,
+      360
+     ],
+     "elev_deg": [
+      90,
+      90
+     ],
+     "pitchPivot": null
+    },
+    {
+     "id": "P1",
+     "kind": "pd",
+     "pos": {
+      "starboard": 0.0,
+      "up": 35.3,
+      "forward": -51.43
+     },
+     "restYaw_deg": 180,
+     "arc_deg": [
+      20,
+      340
+     ],
+     "elev_deg": [
+      -10,
+      85
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 38.42,
+      "forward": -52.87
+     }
+    }
+   ],
+   "pieces": [
+    {
+     "name": "Hull",
+     "role": "hull",
+     "tris": 1320,
+     "bboxCentre": [
+      0.0,
+      5.536,
+      -8.571
+     ],
+     "size": [
+      42.857,
+      38.214,
+      360.0
+     ]
+    },
+    {
+     "name": "Deck",
+     "role": "deck",
+     "tris": 332,
+     "bboxCentre": [
+      0.0,
+      20.321,
+      -3.558
+     ],
+     "size": [
+      41.457,
+      7.886,
+      349.973
+     ]
+    },
+    {
+     "name": "Superstructure",
+     "role": "super",
+     "tris": 36,
+     "bboxCentre": [
+      0.0,
+      29.598,
+      4.464
+     ],
+     "size": [
+      36.857,
+      25.739,
+      151.643
+     ]
+    },
+    {
+     "name": "BridgeGlass",
+     "role": "glass",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      29.324,
+      -64.918
+     ],
+     "size": [
+      28.749,
+      2.514,
+      0.6
+     ]
+    },
+    {
+     "name": "Funnel",
+     "role": "metal",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      25.657,
+      8.464
+     ],
+     "size": [
+      17.143,
+      17.857,
+      24.643
+     ]
+    },
+    {
+     "name": "FunnelCap",
+     "role": "funnelcap",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      35.086,
+      12.214
+     ],
+     "size": [
+      15.429,
+      1.0,
+      18.214
+     ]
+    },
+    {
+     "name": "Mast",
+     "role": "trim",
+     "tris": 112,
+     "bboxCentre": [
+      0.0,
+      64.593,
+      -26.879
+     ],
+     "size": [
+      16.0,
+      64.32,
+      4.699
+     ]
+    },
+    {
+     "name": "Helipad",
+     "role": "helipad",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      16.879,
+      123.429
+     ],
+     "size": [
+      39.857,
+      0.3,
+      78.571
+     ]
+    },
+    {
+     "name": "TeamMarker",
+     "role": "team",
+     "tris": 108,
+     "bboxCentre": [
+      0.0,
+      29.898,
+      43.857
+     ],
+     "size": [
+      27.429,
+      25.639,
+      186.571
+     ]
+    },
+    {
+     "name": "Mount_G1_Base",
+     "role": "super",
+     "tris": 76,
+     "bboxCentre": [
+      0.0,
+      23.155,
+      -115.731
+     ],
+     "size": [
+      12.0,
+      6.0,
+      14.0
+     ],
+     "mount": "G1",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      20.155,
+      -116.571
+     ],
+     "pivotOffset": [
+      0.0,
+      -3.0,
+      -0.84
+     ]
+    },
+    {
+     "name": "Mount_G1_Barrels",
+     "role": "barrel",
+     "tris": 52,
+     "bboxCentre": [
+      0.0,
+      23.875,
+      -132.601
+     ],
+     "size": [
+      6.6,
+      2.64,
+      20.9
+     ],
+     "mount": "G1",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      23.875,
+      -122.451
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      10.15
+     ]
+    },
+    {
+     "name": "Mount_V1_Base",
+     "role": "metal",
+     "tris": 108,
+     "bboxCentre": [
+      0.0,
+      18.567,
+      -80.571
+     ],
+     "size": [
+      11.4,
+      1.25,
+      6.2
+     ],
+     "mount": "V1",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      17.942,
+      -80.571
+     ],
+     "pivotOffset": [
+      0.0,
+      -0.625,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P1_Base",
+     "role": "super",
+     "tris": 112,
+     "bboxCentre": [
+      -0.0,
+      37.46,
+      51.429
+     ],
+     "size": [
+      4.914,
+      4.32,
+      5.04
+     ],
+     "mount": "P1",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      35.3,
+      51.429
+     ],
+     "pivotOffset": [
+      0.0,
+      -2.16,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P1_Barrels",
+     "role": "barrel",
+     "tris": 44,
+     "bboxCentre": [
+      0.0,
+      38.42,
+      55.209
+     ],
+     "size": [
+      1.2,
+      1.2,
+      5.88
+     ],
+     "mount": "P1",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      38.42,
+      52.869
+     ],
+     "pivotOffset": [
+      0.0,
+      -0.0,
+      -2.34
+     ]
+    }
+   ],
+   "tris_total": 2348
+  },
+  {
+   "id": "PC_SKERRY",
+   "name": "PC Skerry class",
+   "role": "Corvette",
+   "hull": "HULL_58",
+   "length_m": 58,
+   "beam_m": 8.5,
+   "draft_m": 2.6,
+   "freeboard_m": 3.4,
+   "length": 207.14,
+   "beam": 30.36,
+   "draft": 9.29,
+   "disp_t": 650,
+   "cruise_mps": 12,
+   "flank_mps": 20,
+   "turnDiameter_m": 174.0,
+   "turnDiameter": 621.4,
+   "hp": 1100,
+   "armour": {
+    "belt": 4,
+    "deck": 4,
+    "citadel": 8,
+    "turrets": 6
+   },
+   "mounts": [
+    {
+     "id": "G1",
+     "kind": "gun_small",
+     "pos": {
+      "starboard": 0.0,
+      "up": 14.65,
+      "forward": 62.14
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      -145,
+      145
+     ],
+     "elev_deg": [
+      -5,
+      70
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 18.37,
+      "forward": 68.02
+     }
+    },
+    {
+     "id": "T1",
+     "kind": "torpedo2",
+     "pos": {
+      "starboard": 5.77,
+      "up": 12.44,
+      "forward": -58.0
+     },
+     "restYaw_deg": 120,
+     "arc_deg": [
+      60,
+      150
+     ],
+     "elev_deg": [
+      0,
+      0
+     ],
+     "pitchPivot": {
+      "starboard": 5.77,
+      "up": 14.64,
+      "forward": -58.0
+     }
+    },
+    {
+     "id": "T2",
+     "kind": "torpedo2",
+     "pos": {
+      "starboard": -5.77,
+      "up": 12.44,
+      "forward": -58.0
+     },
+     "restYaw_deg": 240,
+     "arc_deg": [
+      210,
+      300
+     ],
+     "elev_deg": [
+      0,
+      0
+     ],
+     "pitchPivot": {
+      "starboard": -5.77,
+      "up": 14.64,
+      "forward": -58.0
+     }
+    }
+   ],
+   "pieces": [
+    {
+     "name": "Hull",
+     "role": "hull",
+     "tris": 1320,
+     "bboxCentre": [
+      0.0,
+      5.071,
+      -5.179
+     ],
+     "size": [
+      30.357,
+      28.714,
+      217.5
+     ]
+    },
+    {
+     "name": "Deck",
+     "role": "deck",
+     "tris": 332,
+     "bboxCentre": [
+      0.0,
+      15.613,
+      -2.15
+     ],
+     "size": [
+      28.957,
+      7.04,
+      211.442
+     ]
+    },
+    {
+     "name": "Superstructure",
+     "role": "super",
+     "tris": 24,
+     "bboxCentre": [
+      0.0,
+      22.443,
+      -10.357
+     ],
+     "size": [
+      22.464,
+      20.0,
+      46.429
+     ]
+    },
+    {
+     "name": "BridgeGlass",
+     "role": "glass",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      22.157,
+      -27.059
+     ],
+     "size": [
+      19.319,
+      1.943,
+      0.6
+     ]
+    },
+    {
+     "name": "Mast",
+     "role": "trim",
+     "tris": 112,
+     "bboxCentre": [
+      0.0,
+      50.269,
+      -5.665
+     ],
+     "size": [
+      16.0,
+      35.776,
+      4.698
+     ]
+    },
+    {
+     "name": "TeamMarker",
+     "role": "team",
+     "tris": 36,
+     "bboxCentre": [
+      0.0,
+      24.863,
+      -45.964
+     ],
+     "size": [
+      11.119,
+      15.66,
+      77.786
+     ]
+    },
+    {
+     "name": "Mount_G1_Base",
+     "role": "super",
+     "tris": 76,
+     "bboxCentre": [
+      0.0,
+      17.647,
+      -61.303
+     ],
+     "size": [
+      12.0,
+      6.0,
+      14.0
+     ],
+     "mount": "G1",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      14.647,
+      -62.143
+     ],
+     "pivotOffset": [
+      0.0,
+      -3.0,
+      -0.84
+     ]
+    },
+    {
+     "name": "Mount_G1_Barrels",
+     "role": "barrel",
+     "tris": 52,
+     "bboxCentre": [
+      0.0,
+      18.367,
+      -78.173
+     ],
+     "size": [
+      6.6,
+      2.64,
+      20.9
+     ],
+     "mount": "G1",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      18.367,
+      -68.023
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      10.15
+     ]
+    },
+    {
+     "name": "Mount_T1_Base",
+     "role": "super",
+     "tris": 56,
+     "bboxCentre": [
+      5.768,
+      13.043,
+      58.0
+     ],
+     "size": [
+      6.382,
+      1.2,
+      6.329
+     ],
+     "mount": "T1",
+     "axis": "yaw",
+     "pivot": [
+      5.768,
+      12.443,
+      58.0
+     ],
+     "pivotOffset": [
+      0.0,
+      -0.6,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_T1_Barrels",
+     "role": "barrel",
+     "tris": 92,
+     "bboxCentre": [
+      6.634,
+      14.571,
+      58.5
+     ],
+     "size": [
+      10.71,
+      1.856,
+      8.551
+     ],
+     "mount": "T1",
+     "axis": "pitch",
+     "pivot": [
+      5.768,
+      14.643,
+      58.0
+     ],
+     "pivotOffset": [
+      -0.866,
+      0.072,
+      -0.5
+     ]
+    },
+    {
+     "name": "Mount_T2_Base",
+     "role": "super",
+     "tris": 56,
+     "bboxCentre": [
+      -5.768,
+      13.043,
+      58.0
+     ],
+     "size": [
+      6.382,
+      1.2,
+      6.329
+     ],
+     "mount": "T2",
+     "axis": "yaw",
+     "pivot": [
+      -5.768,
+      12.443,
+      58.0
+     ],
+     "pivotOffset": [
+      -0.0,
+      -0.6,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_T2_Barrels",
+     "role": "barrel",
+     "tris": 92,
+     "bboxCentre": [
+      -6.634,
+      14.571,
+      58.5
+     ],
+     "size": [
+      10.71,
+      1.856,
+      8.551
+     ],
+     "mount": "T2",
+     "axis": "pitch",
+     "pivot": [
+      -5.768,
+      14.643,
+      58.0
+     ],
+     "pivotOffset": [
+      0.866,
+      0.072,
+      -0.5
+     ]
+    }
+   ],
+   "tris_total": 2260
+  },
+  {
+   "id": "CG_BASTION",
+   "name": "CG Bastion class",
+   "role": "Cruiser",
+   "hull": "HULL_172",
+   "length_m": 172,
+   "beam_m": 19.0,
+   "draft_m": 6.5,
+   "freeboard_m": 6.8,
+   "length": 614.29,
+   "beam": 67.86,
+   "draft": 23.21,
+   "disp_t": 11500,
+   "cruise_mps": 8,
+   "flank_mps": 13,
+   "turnDiameter_m": 722.4,
+   "turnDiameter": 2580.0,
+   "hp": 7800,
+   "armour": {
+    "belt": 60,
+    "deck": 30,
+    "citadel": 90,
+    "turrets": 80
+   },
+   "mounts": [
+    {
+     "id": "A",
+     "kind": "gun_heavy",
+     "pos": {
+      "starboard": 0.0,
+      "up": 29.14,
+      "forward": 208.86
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      -150,
+      150
+     ],
+     "elev_deg": [
+      -5,
+      45
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 35.96,
+      "forward": 223.14
+     }
+    },
+    {
+     "id": "B",
+     "kind": "gun_heavy",
+     "pos": {
+      "starboard": 0.0,
+      "up": 38.1,
+      "forward": 156.64
+     },
+     "restYaw_deg": 0,
+     "arc_deg": [
+      -140,
+      140
+     ],
+     "elev_deg": [
+      -5,
+      45
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 44.92,
+      "forward": 170.92
+     }
+    },
+    {
+     "id": "Y",
+     "kind": "gun_heavy",
+     "pos": {
+      "starboard": 0.0,
+      "up": 24.59,
+      "forward": -205.79
+     },
+     "restYaw_deg": 180,
+     "arc_deg": [
+      30,
+      330
+     ],
+     "elev_deg": [
+      -5,
+      45
+     ],
+     "pitchPivot": {
+      "starboard": 0.0,
+      "up": 31.41,
+      "forward": -220.07
+     }
+    },
+    {
+     "id": "M1",
+     "kind": "missile_box",
+     "pos": {
+      "starboard": 22.39,
+      "up": 24.59,
+      "forward": -18.43
+     },
+     "restYaw_deg": 60,
+     "arc_deg": [
+      10,
+      170
+     ],
+     "elev_deg": [
+      30,
+      30
+     ],
+     "pitchPivot": {
+      "starboard": 22.39,
+      "up": 28.19,
+      "forward": -18.43
+     }
+    },
+    {
+     "id": "M2",
+     "kind": "missile_box",
+     "pos": {
+      "starboard": -22.39,
+      "up": 24.59,
+      "forward": -18.43
+     },
+     "restYaw_deg": 300,
+     "arc_deg": [
+      190,
+      350
+     ],
+     "elev_deg": [
+      30,
+      30
+     ],
+     "pitchPivot": {
+      "starboard": -22.39,
+      "up": 28.19,
+      "forward": -18.43
+     }
+    },
+    {
+     "id": "P1",
+     "kind": "pd",
+     "pos": {
+      "starboard": 21.04,
+      "up": 24.59,
+      "forward": 36.86
+     },
+     "restYaw_deg": 90,
+     "arc_deg": [
+      0,
+      180
+     ],
+     "elev_deg": [
+      -10,
+      85
+     ],
+     "pitchPivot": {
+      "starboard": 22.48,
+      "up": 27.71,
+      "forward": 36.86
+     }
+    },
+    {
+     "id": "P2",
+     "kind": "pd",
+     "pos": {
+      "starboard": -21.04,
+      "up": 24.59,
+      "forward": 36.86
+     },
+     "restYaw_deg": 270,
+     "arc_deg": [
+      180,
+      360
+     ],
+     "elev_deg": [
+      -10,
+      85
+     ],
+     "pitchPivot": {
+      "starboard": -22.48,
+      "up": 27.71,
+      "forward": 36.86
+     }
+    },
+    {
+     "id": "P3",
+     "kind": "pd",
+     "pos": {
+      "starboard": 21.04,
+      "up": 24.59,
+      "forward": -92.14
+     },
+     "restYaw_deg": 90,
+     "arc_deg": [
+      0,
+      180
+     ],
+     "elev_deg": [
+      -10,
+      85
+     ],
+     "pitchPivot": {
+      "starboard": 22.48,
+      "up": 27.71,
+      "forward": -92.14
+     }
+    },
+    {
+     "id": "P4",
+     "kind": "pd",
+     "pos": {
+      "starboard": -21.04,
+      "up": 24.59,
+      "forward": -92.14
+     },
+     "restYaw_deg": 270,
+     "arc_deg": [
+      180,
+      360
+     ],
+     "elev_deg": [
+      -10,
+      85
+     ],
+     "pitchPivot": {
+      "starboard": -22.48,
+      "up": 27.71,
+      "forward": -92.14
+     }
+    }
+   ],
+   "pieces": [
+    {
+     "name": "Hull",
+     "role": "hull",
+     "tris": 1320,
+     "bboxCentre": [
+      0.0,
+      6.0,
+      -15.357
+     ],
+     "size": [
+      67.857,
+      58.429,
+      645.0
+     ]
+    },
+    {
+     "name": "Deck",
+     "role": "deck",
+     "tris": 332,
+     "bboxCentre": [
+      0.0,
+      29.415,
+      -6.375
+     ],
+     "size": [
+      66.457,
+      10.359,
+      627.035
+     ]
+    },
+    {
+     "name": "Superstructure",
+     "role": "super",
+     "tris": 60,
+     "bboxCentre": [
+      0.0,
+      50.479,
+      10.786
+     ],
+     "size": [
+      42.071,
+      51.786,
+      261.857
+     ]
+    },
+    {
+     "name": "BridgeGlass",
+     "role": "glass",
+     "tris": 24,
+     "bboxCentre": [
+      0.0,
+      49.3,
+      -106.352
+     ],
+     "size": [
+      36.181,
+      18.571,
+      9.446
+     ]
+    },
+    {
+     "name": "Funnel",
+     "role": "metal",
+     "tris": 24,
+     "bboxCentre": [
+      0.0,
+      53.693,
+      26.982
+     ],
+     "size": [
+      20.357,
+      26.786,
+      86.107
+     ]
+    },
+    {
+     "name": "FunnelCap",
+     "role": "funnelcap",
+     "tris": 24,
+     "bboxCentre": [
+      0.0,
+      66.693,
+      32.607
+     ],
+     "size": [
+      18.321,
+      2.786,
+      76.464
+     ]
+    },
+    {
+     "name": "Mast",
+     "role": "trim",
+     "tris": 112,
+     "bboxCentre": [
+      0.0,
+      70.997,
+      111.121
+     ],
+     "size": [
+      16.0,
+      64.32,
+      4.699
+     ]
+    },
+    {
+     "name": "TeamMarker",
+     "role": "team",
+     "tris": 36,
+     "bboxCentre": [
+      0.0,
+      54.609,
+      -174.196
+     ],
+     "size": [
+      24.154,
+      44.026,
+      188.893
+     ]
+    },
+    {
+     "name": "Mount_A_Base",
+     "role": "super",
+     "tris": 76,
+     "bboxCentre": [
+      0.0,
+      34.644,
+      -206.817
+     ],
+     "size": [
+      30.0,
+      11.0,
+      34.0
+     ],
+     "mount": "A",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      29.144,
+      -208.857
+     ],
+     "pivotOffset": [
+      0.0,
+      -5.5,
+      -2.04
+     ]
+    },
+    {
+     "name": "Mount_A_Barrels",
+     "role": "barrel",
+     "tris": 132,
+     "bboxCentre": [
+      0.0,
+      35.964,
+      -247.287
+     ],
+     "size": [
+      17.275,
+      4.84,
+      48.9
+     ],
+     "mount": "A",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      35.964,
+      -223.137
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      24.15
+     ]
+    },
+    {
+     "name": "Mount_B_Base",
+     "role": "super",
+     "tris": 140,
+     "bboxCentre": [
+      0.0,
+      37.887,
+      -154.603
+     ],
+     "size": [
+      30.0,
+      22.429,
+      34.0
+     ],
+     "mount": "B",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      38.101,
+      -156.643
+     ],
+     "pivotOffset": [
+      0.0,
+      0.214,
+      -2.04
+     ]
+    },
+    {
+     "name": "Mount_B_Barrels",
+     "role": "barrel",
+     "tris": 132,
+     "bboxCentre": [
+      0.0,
+      44.921,
+      -195.073
+     ],
+     "size": [
+      17.275,
+      4.84,
+      48.9
+     ],
+     "mount": "B",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      44.921,
+      -170.923
+     ],
+     "pivotOffset": [
+      0.0,
+      0.0,
+      24.15
+     ]
+    },
+    {
+     "name": "Mount_Y_Base",
+     "role": "super",
+     "tris": 76,
+     "bboxCentre": [
+      0.0,
+      30.086,
+      203.746
+     ],
+     "size": [
+      30.0,
+      11.0,
+      34.0
+     ],
+     "mount": "Y",
+     "axis": "yaw",
+     "pivot": [
+      0.0,
+      24.586,
+      205.786
+     ],
+     "pivotOffset": [
+      0.0,
+      -5.5,
+      2.04
+     ]
+    },
+    {
+     "name": "Mount_Y_Barrels",
+     "role": "barrel",
+     "tris": 132,
+     "bboxCentre": [
+      0.0,
+      31.406,
+      244.216
+     ],
+     "size": [
+      17.275,
+      4.84,
+      48.9
+     ],
+     "mount": "Y",
+     "axis": "pitch",
+     "pivot": [
+      0.0,
+      31.406,
+      220.066
+     ],
+     "pivotOffset": [
+      -0.0,
+      0.0,
+      -24.15
+     ]
+    },
+    {
+     "name": "Mount_M1_Base",
+     "role": "super",
+     "tris": 68,
+     "bboxCentre": [
+      22.393,
+      26.386,
+      18.429
+     ],
+     "size": [
+      9.773,
+      3.6,
+      9.691
+     ],
+     "mount": "M1",
+     "axis": "yaw",
+     "pivot": [
+      22.393,
+      24.586,
+      18.429
+     ],
+     "pivotOffset": [
+      0.0,
+      -1.8,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_M1_Barrels",
+     "role": "barrel",
+     "tris": 36,
+     "bboxCentre": [
+      22.393,
+      28.186,
+      18.429
+     ],
+     "size": [
+      28.578,
+      17.157,
+      24.583
+     ],
+     "mount": "M1",
+     "axis": "pitch",
+     "pivot": [
+      22.393,
+      28.186,
+      18.429
+     ],
+     "pivotOffset": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_M2_Base",
+     "role": "super",
+     "tris": 68,
+     "bboxCentre": [
+      -22.393,
+      26.386,
+      18.429
+     ],
+     "size": [
+      9.773,
+      3.6,
+      9.691
+     ],
+     "mount": "M2",
+     "axis": "yaw",
+     "pivot": [
+      -22.393,
+      24.586,
+      18.429
+     ],
+     "pivotOffset": [
+      0.0,
+      -1.8,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_M2_Barrels",
+     "role": "barrel",
+     "tris": 36,
+     "bboxCentre": [
+      -22.393,
+      28.186,
+      18.429
+     ],
+     "size": [
+      28.578,
+      17.157,
+      24.583
+     ],
+     "mount": "M2",
+     "axis": "pitch",
+     "pivot": [
+      -22.393,
+      28.186,
+      18.429
+     ],
+     "pivotOffset": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P1_Base",
+     "role": "super",
+     "tris": 112,
+     "bboxCentre": [
+      21.036,
+      26.746,
+      -36.857
+     ],
+     "size": [
+      5.04,
+      4.32,
+      4.914
+     ],
+     "mount": "P1",
+     "axis": "yaw",
+     "pivot": [
+      21.036,
+      24.586,
+      -36.857
+     ],
+     "pivotOffset": [
+      0.0,
+      -2.16,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P1_Barrels",
+     "role": "barrel",
+     "tris": 44,
+     "bboxCentre": [
+      24.816,
+      27.706,
+      -36.857
+     ],
+     "size": [
+      5.88,
+      1.2,
+      1.2
+     ],
+     "mount": "P1",
+     "axis": "pitch",
+     "pivot": [
+      22.476,
+      27.706,
+      -36.857
+     ],
+     "pivotOffset": [
+      -2.34,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P2_Base",
+     "role": "super",
+     "tris": 112,
+     "bboxCentre": [
+      -21.036,
+      26.746,
+      -36.857
+     ],
+     "size": [
+      5.04,
+      4.32,
+      4.914
+     ],
+     "mount": "P2",
+     "axis": "yaw",
+     "pivot": [
+      -21.036,
+      24.586,
+      -36.857
+     ],
+     "pivotOffset": [
+      0.0,
+      -2.16,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P2_Barrels",
+     "role": "barrel",
+     "tris": 44,
+     "bboxCentre": [
+      -24.816,
+      27.706,
+      -36.857
+     ],
+     "size": [
+      5.88,
+      1.2,
+      1.2
+     ],
+     "mount": "P2",
+     "axis": "pitch",
+     "pivot": [
+      -22.476,
+      27.706,
+      -36.857
+     ],
+     "pivotOffset": [
+      2.34,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P3_Base",
+     "role": "super",
+     "tris": 112,
+     "bboxCentre": [
+      21.036,
+      26.746,
+      92.143
+     ],
+     "size": [
+      5.04,
+      4.32,
+      4.914
+     ],
+     "mount": "P3",
+     "axis": "yaw",
+     "pivot": [
+      21.036,
+      24.586,
+      92.143
+     ],
+     "pivotOffset": [
+      0.0,
+      -2.16,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P3_Barrels",
+     "role": "barrel",
+     "tris": 44,
+     "bboxCentre": [
+      24.816,
+      27.706,
+      92.143
+     ],
+     "size": [
+      5.88,
+      1.2,
+      1.2
+     ],
+     "mount": "P3",
+     "axis": "pitch",
+     "pivot": [
+      22.476,
+      27.706,
+      92.143
+     ],
+     "pivotOffset": [
+      -2.34,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P4_Base",
+     "role": "super",
+     "tris": 112,
+     "bboxCentre": [
+      -21.036,
+      26.746,
+      92.143
+     ],
+     "size": [
+      5.04,
+      4.32,
+      4.914
+     ],
+     "mount": "P4",
+     "axis": "yaw",
+     "pivot": [
+      -21.036,
+      24.586,
+      92.143
+     ],
+     "pivotOffset": [
+      0.0,
+      -2.16,
+      0.0
+     ]
+    },
+    {
+     "name": "Mount_P4_Barrels",
+     "role": "barrel",
+     "tris": 44,
+     "bboxCentre": [
+      -24.816,
+      27.706,
+      92.143
+     ],
+     "size": [
+      5.88,
+      1.2,
+      1.2
+     ],
+     "mount": "P4",
+     "axis": "pitch",
+     "pivot": [
+      -22.476,
+      27.706,
+      92.143
+     ],
+     "pivotOffset": [
+      2.34,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tris_total": 3452
+  },
+  {
+   "id": "AX_LANTERN",
+   "name": "AX Lantern class",
+   "role": "Support ship",
+   "hull": "HULL_84",
+   "length_m": 84,
+   "beam_m": 14.0,
+   "draft_m": 4.5,
+   "freeboard_m": 4.2,
+   "length": 300.0,
+   "beam": 50.0,
+   "draft": 16.07,
+   "disp_t": 3000,
+   "cruise_mps": 8,
+   "flank_mps": 8,
+   "turnDiameter_m": 336.0,
+   "turnDiameter": 1200.0,
+   "hp": 2200,
+   "armour": {
+    "belt": 0,
+    "deck": 0,
+    "citadel": 5,
+    "turrets": 0
+   },
+   "mounts": [],
+   "pieces": [
+    {
+     "name": "Hull",
+     "role": "hull",
+     "tris": 1320,
+     "bboxCentre": [
+      0.0,
+      2.089,
+      -7.5
+     ],
+     "size": [
+      50.0,
+      36.321,
+      315.0
+     ]
+    },
+    {
+     "name": "Deck",
+     "role": "deck",
+     "tris": 332,
+     "bboxCentre": [
+      0.0,
+      17.542,
+      -3.113
+     ],
+     "size": [
+      48.6,
+      5.184,
+      306.226
+     ]
+    },
+    {
+     "name": "Superstructure",
+     "role": "super",
+     "tris": 48,
+     "bboxCentre": [
+      0.0,
+      32.443,
+      8.071
+     ],
+     "size": [
+      43.0,
+      34.286,
+      213.857
+     ]
+    },
+    {
+     "name": "BridgeGlass",
+     "role": "glass",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      35.3,
+      67.925
+     ],
+     "size": [
+      36.98,
+      4.0,
+      0.6
+     ]
+    },
+    {
+     "name": "Funnel",
+     "role": "metal",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      48.336,
+      115.071
+     ],
+     "size": [
+      16.0,
+      16.071,
+      16.429
+     ]
+    },
+    {
+     "name": "FunnelCap",
+     "role": "funnelcap",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      56.871,
+      117.571
+     ],
+     "size": [
+      14.4,
+      1.0,
+      12.143
+     ]
+    },
+    {
+     "name": "Mast",
+     "role": "trim",
+     "tris": 280,
+     "bboxCentre": [
+      0.0,
+      33.17,
+      -43.585
+     ],
+     "size": [
+      28.4,
+      35.74,
+      168.431
+     ]
+    },
+    {
+     "name": "TeamMarker",
+     "role": "team",
+     "tris": 36,
+     "bboxCentre": [
+      0.0,
+      34.238,
+      -11.279
+     ],
+     "size": [
+      24.551,
+      31.195,
+      222.843
+     ]
+    }
+   ],
+   "tris_total": 2052
+  },
+  {
+   "id": "AX_COURIER",
+   "name": "AX Tern class",
+   "role": "Courier",
+   "hull": "HULL_40",
+   "length_m": 40,
+   "beam_m": 6.72,
+   "draft_m": 2.14,
+   "freeboard_m": 2.4,
+   "length": 142.86,
+   "beam": 24.0,
+   "draft": 7.64,
+   "disp_t": 260,
+   "cruise_mps": 18,
+   "flank_mps": 22,
+   "turnDiameter_m": 160.0,
+   "turnDiameter": 571.4,
+   "hp": 600,
+   "armour": {
+    "belt": 0,
+    "deck": 0,
+    "citadel": 2,
+    "turrets": 0
+   },
+   "mounts": [],
+   "pieces": [
+    {
+     "name": "Hull",
+     "role": "hull",
+     "tris": 1320,
+     "bboxCentre": [
+      0.0,
+      2.607,
+      -3.571
+     ],
+     "size": [
+      24.0,
+      20.5,
+      150.0
+     ]
+    },
+    {
+     "name": "Deck",
+     "role": "deck",
+     "tris": 332,
+     "bboxCentre": [
+      0.0,
+      10.674,
+      -1.482
+     ],
+     "size": [
+      22.6,
+      4.306,
+      145.822
+     ]
+    },
+    {
+     "name": "Superstructure",
+     "role": "super",
+     "tris": 24,
+     "bboxCentre": [
+      0.0,
+      16.371,
+      -2.857
+     ],
+     "size": [
+      18.72,
+      15.0,
+      35.714
+     ]
+    },
+    {
+     "name": "BridgeGlass",
+     "role": "glass",
+     "tris": 12,
+     "bboxCentre": [
+      0.0,
+      16.871,
+      -14.275
+     ],
+     "size": [
+      16.099,
+      1.6,
+      0.6
+     ]
+    },
+    {
+     "name": "Mast",
+     "role": "trim",
+     "tris": 112,
+     "bboxCentre": [
+      0.0,
+      34.535,
+      7.69
+     ],
+     "size": [
+      16.0,
+      21.529,
+      4.694
+     ]
+    },
+    {
+     "name": "TeamMarker",
+     "role": "team",
+     "tris": 36,
+     "bboxCentre": [
+      0.0,
+      17.324,
+      -21.625
+     ],
+     "size": [
+      12.624,
+      13.595,
+      52.179
+     ]
+    }
+   ],
+   "tris_total": 1836
+  }
+ ]
+}

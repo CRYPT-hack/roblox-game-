@@ -1,0 +1,9 @@
+c1-phase-2-integration | PASS headless | f5f921d971a9f8fdcacf0178d85c84f42f88b00f
+Codex B reviewed source and test diffs and ran checks independently on a detached checkout against main 4faeb91.
+lune run tools/test -> 77 passing cases, 22 specs, 0 failures, 0 purity violations
+stylua --check src tools lab integration and selene src tools lab integration -> clean
+rojo build <project> -o build/<place>.rbxl -> default, tests, lab/visual/visual and lab/physics/physics .project.json builds succeeded
+lune run tools/check_ownership 4faeb91 HEAD --as c1 -> 12 paths, 0 violations
+git diff --check 4faeb91 HEAD, lune run integration/check_i0 and lune run lab/physics/check_course -> passed
+G-01 after restoring mission and adding wave and cargo effects to ETA, Lee 258.45 / 278.45 s and Narrows 219.85 / 259.85 s. Forecast and observed times agree exactly. M08 launches underway aligned on its first leg. Recheck with the real surge model.
+Studio networking, live rendering, performance and playthroughs at this SHA UNVERIFIED.

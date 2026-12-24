@@ -1,0 +1,75 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX 1 (A)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0
+Task IDs: M1-C1-01 through M1-C1-06
+Branch: c1/phase-1 (IN REVIEW, Codex B)
+Start revision (base SHA or snapshot name): 1934dd4c2919ba9502cc2b7bec1bb85bf055d420
+Result revision (head SHA or snapshot name): 018fd1d4ae4962f68ceda076c27844369e2a4151 (code, followed by evidence)
+Changed paths (one per line, A/M/D):
+M default.project.json
+M integration/check_i0.luau
+M src/client/Main.client.luau
+M src/client/Net/ClientStateStore.luau
+A src/server/Core/Navigation.luau
+A src/server/Core/OrderService.luau
+A src/server/Core/ReplicationService.luau
+A src/server/Core/Server.luau
+A src/server/Core/ShipRegistry.luau
+A src/server/Core/SimulationService.luau
+A src/server/Core/WeatherService.luau
+M src/server/Main.server.luau
+A src/shared/Sim/OrderRules.luau
+A src/shared/Sim/Runtime.luau
+M src/shared/Sim/Snapshot.luau
+A src/tests/studio/core/Probe.client.luau
+A src/tests/studio/core/clock_skew.server.luau
+A src/tests/studio/core/route_trace.server.luau
+A src/tests/unit/core/sim_service_live.spec.luau
+M tests.project.json
+A reports/codex1/phase-1.txt
+A reports/codex1/phase-1-checks.txt
+
+Ownership check: lune run tools/check_ownership 1934dd4c2919ba9502cc2b7bec1bb85bf055d420 018fd1d4ae4962f68ceda076c27844369e2a4151 --as c1 returned zero violations.
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/tree/c1/phase-1
+Checks run (exact commands, in order):
+  git rev-parse HEAD
+  lune run tools/test
+  stylua --check src tools lab integration
+  selene src tools lab integration
+  rojo build default.project.json -o build/TideWatch.rbxl
+  rojo build tests.project.json -o build/TideWatchTests.rbxl
+  rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+  rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl
+  lune run tools/check_ownership main HEAD --as c1
+  git diff --check main HEAD
+  lune run lab/physics/check_course
+  lune run integration/check_i0
+Results (expected vs actual, one line per check):
+  - No test failures | 64 cases passed, zero purity violations
+  - Formatting and lint clean | StyLua and Selene passed
+  - All four projects build | all four built
+  - Ownership and whitespace clean | both passed
+  - Course and I0 regression | both passed under Lune
+  - 120 seconds at 30 Hz, 60 Hz and irregular frames gave identical packets. G-02 rejected 1,000/1,000 malformed inputs with expected codes. With 20% loss and ±30 ms jitter, p95 was 0.01222 studs.
+Logs (relevant excerpts only, ≤ 40 lines):
+  Full console output in reports/codex1/phase-1-checks.txt
+
+Studio / runtime evidence:
+  - Ran in Studio: no. All live behavior UNVERIFIED.
+  - Recording(s): none
+  - Screenshots: none
+  - Two-client observations (networking tasks): UNVERIFIED
+  - Profiler output (performance tasks): no live profiler measurements
+Manual Studio procedure for anything not run (numbered steps + expected observation per step):
+1. Open TideWatchTests.rbxl and press Play. Check Output for T-01 after five seconds (median ≤20 ms).
+2. Press F6 for Narrows or F7 for Lee. Expect an OK acknowledgement within 0.5 seconds, changing M08 heading on Lee and rising RouteTrace progress. Tab twice opens the chart.
+
+3. Keep Play active for 120 seconds. Read [T-01] median absolute offset and absolute regression slope (<=20 ms and <5 ms/min). Repeat with 100 ms simulated latency for 120 seconds. Both runs are required.
+
+Untested items: Studio T-01, click editor and true device latency. Uses current C2 navigation stubs until their reviewed replacements land.
+Blockers (what, who can unblock, smallest next step): Codex B must independently review this branch against current main and record the exact tip per docs/15. Refresh before review if main advances.
+Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): none beyond docs/15.
+Handoff notes for other sessions: Stacked development branch. Runtime checks use the test place, with Studio probes excluded from the production project.
+Next task I would take (do not start until the planner says so): Follow docs/15. No self-approval.
+=== END REPORT ===

@@ -1,3 +1,5 @@
+--!optimize 2
+--!native
 --!strict
 local Shared = require("./Dependencies")
 local Units = Shared.Units
@@ -38,8 +40,45 @@ local function fallback(level: number): number
 	return level
 end
 
--- All paths, including the synthetic benchmark, use this one height function.
--- Phase increases along the travel direction. No per-sample tables or closures.
+local function validWave(wave: WaveComponent): boolean
+	return type(wave) == "table"
+		and finite(wave.wavelength)
+		and wave.wavelength > 0
+		and finite(wave.amp)
+		and finite(wave.dir_deg)
+		and finite(wave.phase)
+end
+
+-- Keep the exact arithmetic order, even for large server timestamps.
+-- Splitting the product or folding phase into omega*t changes the low bits.
+local function constants(wave: WaveComponent, t: number): (number, number, number, number)
+	local k = 2 * math.pi / wave.wavelength
+	local dx, dz = Units.headingToDir(wave.dir_deg)
+	return k, dx, dz, math.sqrt(Units.G_STUDS * k) * t
+end
+
+local function contribution(amp: number, k: number, xDir: number, zDir: number, wt: number, phase: number): number
+	return amp * math.sin(k * (xDir + zDir) - wt + phase)
+end
+
+local function exposedHeight(
+	x: number,
+	z: number,
+	level: number,
+	offset: number,
+	exposure: (number, number) -> number
+): number
+	local ok, scale = pcall(exposure, x, z)
+	if not ok or not finite(scale) then
+		return fallback(level)
+	end
+	local height = level + offset * scale
+	if not finite(height) then
+		return fallback(level)
+	end
+	return height
+end
+
 function WaveField.heightAt(x: number, z: number, t: number, p: WaveParams): number
 	if type(p) ~= "table" or not finite(p.seaLevelY) then
 		return fallback(Units.SEA_LEVEL_Y)
@@ -55,30 +94,13 @@ function WaveField.heightAt(x: number, z: number, t: number, p: WaveParams): num
 	local offset = 0
 	for i = 1, #p.components do
 		local wave = p.components[i]
-		if
-			type(wave) ~= "table"
-			or not finite(wave.wavelength)
-			or wave.wavelength <= 0
-			or not finite(wave.amp)
-			or not finite(wave.dir_deg)
-			or not finite(wave.phase)
-		then
+		if not validWave(wave) then
 			return fallback(level)
 		end
-		local k = 2 * math.pi / wave.wavelength
-		local dx, dz = Units.headingToDir(wave.dir_deg)
-		local omega = math.sqrt(Units.G_STUDS * k)
-		offset += wave.amp * math.sin(k * (x * dx + z * dz) - omega * t + wave.phase)
+		local k, dx, dz, wt = constants(wave, t)
+		offset += contribution(wave.amp, k, x * dx, z * dz, wt, wave.phase)
 	end
-	local ok, scale = pcall(p.exposureScale, x, z)
-	if not ok or not finite(scale) then
-		return fallback(level)
-	end
-	local height = level + offset * scale
-	if not finite(height) then
-		return fallback(level)
-	end
-	return height
+	return exposedHeight(x, z, level, offset, p.exposureScale)
 end
 
 function WaveField.sample(x: number, z: number, t: number, p: WaveParams): (number, number, number, number)
@@ -109,6 +131,44 @@ function WaveField.sampleGrid(
 	out: { number }
 ): ()
 	local index = 1
+	-- The production grid shares validation, dispersion and direction across
+	-- thousands of samples. Keep scalars local so mutable params never go stale.
+	if
+		type(p) == "table"
+		and type(p.components) == "table"
+		and #p.components == 3
+		and finite(p.seaLevelY)
+		and finite(x0)
+		and finite(z0)
+		and finite(step)
+		and finite(t)
+		and validWave(p.components[1])
+		and validWave(p.components[2])
+		and validWave(p.components[3])
+	then
+		local a, b, c = p.components[1], p.components[2], p.components[3]
+		local ka, ax, az, at = constants(a, t)
+		local kb, bx, bz, bt = constants(b, t)
+		local kc, cx, cz, ct = constants(c, t)
+		local aa, ba, ca = a.amp, b.amp, c.amp
+		local ap, bp, cp = a.phase, b.phase, c.phase
+		local level, exposure = p.seaLevelY, p.exposureScale
+		for row = 0, nz - 1 do
+			local z = z0 + row * step
+			local za, zb, zc = z * az, z * bz, z * cz
+			for col = 0, nx - 1 do
+				local x = x0 + col * step
+				local offset = contribution(aa, ka, x * ax, za, at, ap)
+					+ contribution(ba, kb, x * bx, zb, bt, bp)
+					+ contribution(ca, kc, x * cx, zc, ct, cp)
+				out[index] = exposedHeight(x, z, level, offset, exposure)
+				index += 1
+			end
+		end
+		return
+	end
+
+	-- Custom wave counts, FLAT, and invalid input keep scalar semantics.
 	for row = 0, nz - 1 do
 		local z = z0 + row * step
 		for col = 0, nx - 1 do

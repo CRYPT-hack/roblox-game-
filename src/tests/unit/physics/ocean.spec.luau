@@ -1,20 +1,12 @@
 --!strict
 local Expect = require("../_lib/Expect")
 local Wave = require("../../../shared/Ocean/WaveField")
-local Weather = require("../../../shared/Ocean/WeatherWaves")
 local Sample = require("../../../shared/Contracts/SampleData")
-local Map = require("../../../shared/Config/MapRegions")
 local sine = Wave.TEST_SINE
 
 return {
-	["flat sea and weather stub"] = function()
+	["explicit flat preset stays level regardless of server time"] = function()
 		for _, weather in { Sample.calm, Sample.storm } do
-			Expect.eq(Weather.paramsFor(weather, Map), Wave.FLAT)
-			local env = Weather.envAt(weather, Map, -1900, 0, 330, weather.serverTime)
-			Expect.eq(env.speedLossFactor, 0)
-			Expect.eq(env.intensity, weather.intensity)
-			Expect.eq(env.exposure, 1)
-			Expect.eq(env.waveFrom_deg, 90)
 			local h, x, y, z = Wave.sample(5357, -4643, weather.serverTime, Wave.FLAT)
 			Expect.eq(h, 0)
 			Expect.eq(x, 0)

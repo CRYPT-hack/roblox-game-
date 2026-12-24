@@ -1,0 +1,780 @@
+TIDEWATCH P-003 | CODEX C (C4) | 2026-12-24
+All timings in simulated logs use injected deltas. No Studio recording or hardware measurements.
+The repo ownership CLI rejects C4 before comparison. The independent check uses ownership.json. All other recorded checks exited 0.
+
+
+=== G-01 206d634403c84d1b2a3a84894a4f81a7af1690c9..732f80fb078d53c8ed19cd31418ba074e924415a ===
+
+$ git diff --name-status 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a
+A	src/client/App/Render/LookController.luau
+A	src/client/App/Render/Presets.luau
+M	src/client/App/Ships/ShipRenderer.luau
+A	src/tests/unit/render/LookController.spec.luau
+[exit 0]
+
+$ git diff --check 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a
+(no output)
+[exit 0]
+
+$ lune run tools/check_ownership 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a --as c4
+.\tools/check_ownership:7: usage: lune run tools/check_ownership <base> <head|--cached> --as c1|c2|c3
+[Stack Begin]
+    Script '[C]' - function 'assert'
+    Script '.\tools/check_ownership', Line 7
+[Stack End]
+[exit 1]
+
+$ python ../c4owners.py 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a
+OK c4 src/client/App/Render/LookController.luau
+OK c4 src/client/App/Render/Presets.luau
+OK c4 src/client/App/Ships/ShipRenderer.luau
+OK c4 src/tests/unit/render/LookController.spec.luau
+4 changed paths, 0 violations as c4 (P-003, independent longest-prefix check)
+[exit 0]
+
+$ stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/tests/unit/render
+(no output)
+[exit 0]
+
+$ selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/tests/unit/render
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+
+$ lune run tools/test
+PASS src/shared purity (21 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+PASS src/tests/unit/visual/ChartProjection.spec.luau Halden Port is above Fork Buoy and east points right
+PASS src/tests/unit/visual/ChartProjection.spec.luau a zero-size viewport can resize and invalid updates leave the view unchanged
+PASS src/tests/unit/visual/ChartProjection.spec.luau drag, anchored zoom, center zoom and resize preserve the intended point
+PASS src/tests/unit/visual/ChartProjection.spec.luau map corners, landmarks and Lee route round-trip within 1e-6 studs
+PASS src/tests/unit/visual/FeedChart.spec.luau 60 s of feed positions stay on Fork to Lee at render time across model-free selection changes
+PASS src/tests/unit/visual/FrameStats.spec.luau empty window and first frame
+PASS src/tests/unit/visual/FrameStats.spec.luau nearest-rank p95 of 1..100 is 95
+PASS src/tests/unit/visual/FrameStats.spec.luau snapshot preserves the oldest-first eviction order at 10000 frames
+PASS src/tests/unit/visual/Selection.spec.luau store order selects C02 then M08 independently of models
+13 spec files, 0 failed, 0 purity violations
+[exit 0]
+
+$ rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+[exit 0]
+
+$ lune run lab/visual/check_visual
+TideWatch client v0.1.0 (FakeStateFeed)
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+[exit 0]
+
+$ python ../client_check.py G-01
+TideWatch client v0.1.0 (FakeStateFeed)
+C4 lighting present, bloom gated, tilt-shift off
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+[exit 0]
+
+
+=== G-02 732f80fb078d53c8ed19cd31418ba074e924415a..91990977c5afc89462d7ab8dbbd12fddf401219a ===
+
+$ git diff --name-status 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a
+A	src/client/App/Render/Budget.luau
+M	src/client/App/Render/LookController.luau
+A	src/client/App/Render/Pool.luau
+A	src/client/App/Render/Quality.luau
+M	src/client/App/Ships/ShipRenderer.luau
+A	src/client/App/VFX/Adaptive.luau
+A	src/client/App/VFX/Look.luau
+A	src/tests/unit/render/Quality.spec.luau
+[exit 0]
+
+$ git diff --check 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a
+(no output)
+[exit 0]
+
+$ lune run tools/check_ownership 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a --as c4
+.\tools/check_ownership:7: usage: lune run tools/check_ownership <base> <head|--cached> --as c1|c2|c3
+[Stack Begin]
+    Script '[C]' - function 'assert'
+    Script '.\tools/check_ownership', Line 7
+[Stack End]
+[exit 1]
+
+$ python ../c4owners.py 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a
+OK c4 src/client/App/Render/Budget.luau
+OK c4 src/client/App/Render/LookController.luau
+OK c4 src/client/App/Render/Pool.luau
+OK c4 src/client/App/Render/Quality.luau
+OK c4 src/client/App/Ships/ShipRenderer.luau
+OK c4 src/client/App/VFX/Adaptive.luau
+OK c4 src/client/App/VFX/Look.luau
+OK c4 src/tests/unit/render/Quality.spec.luau
+8 changed paths, 0 violations as c4 (P-003, independent longest-prefix check)
+[exit 0]
+
+$ stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render
+(no output)
+[exit 0]
+
+$ selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+
+$ lune run tools/test
+PASS src/shared purity (21 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/visual/ChartProjection.spec.luau Halden Port is above Fork Buoy and east points right
+PASS src/tests/unit/visual/ChartProjection.spec.luau a zero-size viewport can resize and invalid updates leave the view unchanged
+PASS src/tests/unit/visual/ChartProjection.spec.luau drag, anchored zoom, center zoom and resize preserve the intended point
+PASS src/tests/unit/visual/ChartProjection.spec.luau map corners, landmarks and Lee route round-trip within 1e-6 studs
+PASS src/tests/unit/visual/FeedChart.spec.luau 60 s of feed positions stay on Fork to Lee at render time across model-free selection changes
+PASS src/tests/unit/visual/FrameStats.spec.luau empty window and first frame
+PASS src/tests/unit/visual/FrameStats.spec.luau nearest-rank p95 of 1..100 is 95
+PASS src/tests/unit/visual/FrameStats.spec.luau snapshot preserves the oldest-first eviction order at 10000 frames
+PASS src/tests/unit/visual/Selection.spec.luau store order selects C02 then M08 independently of models
+14 spec files, 0 failed, 0 purity violations
+[exit 0]
+
+$ rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+[exit 0]
+
+$ lune run lab/visual/check_visual
+TideWatch client v0.1.0 (FakeStateFeed)
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+[exit 0]
+
+$ python ../client_check.py G-02
+TideWatch client v0.1.0 (FakeStateFeed)
+C4 lighting present, bloom gated, tilt-shift off
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+[exit 0]
+
+
+=== G-03 91990977c5afc89462d7ab8dbbd12fddf401219a..8a8e5efd00e37204d184cbecaaf25ee93e5d891c ===
+
+$ git diff --name-status 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+A	assets/visual/Ships/AX_COURIER_CORVANE.glb
+A	assets/visual/Ships/AX_COURIER_TIDEWATCH.glb
+A	assets/visual/Ships/AX_LANTERN_CORVANE.glb
+A	assets/visual/Ships/AX_LANTERN_TIDEWATCH.glb
+A	assets/visual/Ships/CG_BASTION_CORVANE.glb
+A	assets/visual/Ships/CG_BASTION_TIDEWATCH.glb
+A	assets/visual/Ships/DD_HARROW_CORVANE.glb
+A	assets/visual/Ships/DD_HARROW_TIDEWATCH.glb
+A	assets/visual/Ships/FF_WREN_CORVANE.glb
+A	assets/visual/Ships/FF_WREN_TIDEWATCH.glb
+A	assets/visual/Ships/IMPORT.md
+A	assets/visual/Ships/PC_SKERRY_CORVANE.glb
+A	assets/visual/Ships/PC_SKERRY_TIDEWATCH.glb
+A	assets/visual/Ships/pack.py
+A	assets/visual/Textures/PaintMetalness.png
+A	assets/visual/Textures/PaintRoughness.png
+A	assets/visual/Textures/Rust.png
+A	assets/visual/Textures/Scorch.png
+A	assets/visual/Textures/WetRoughness.png
+A	assets/visual/Textures/build_maps.py
+A	src/client/App/Ships/Fleet.luau
+A	src/client/App/Ships/Geometry/AX_COURIER.luau
+A	src/client/App/Ships/Geometry/AX_LANTERN.luau
+A	src/client/App/Ships/Geometry/CG_BASTION.luau
+A	src/client/App/Ships/Geometry/DD_HARROW.luau
+A	src/client/App/Ships/Geometry/FF_WREN.luau
+A	src/client/App/Ships/Geometry/PC_SKERRY.luau
+A	src/client/App/Ships/MeshLibrary.luau
+A	src/client/App/Ships/Palette.luau
+A	src/client/App/Ships/SelectionGlow.luau
+A	src/client/App/Ships/ShipAssets.luau
+M	src/client/App/Ships/ShipRenderer.luau
+A	src/client/App/Ships/StateAdapter.luau
+A	src/client/App/Ships/VisualPolicy.luau
+A	src/client/App/VFX/Rig.luau
+A	src/tests/studio/render/FleetReview.luau
+A	src/tests/unit/render/ShipGraphics.spec.luau
+[exit 0]
+
+$ git diff --check 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+(no output)
+[exit 0]
+
+$ lune run tools/check_ownership 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c --as c4
+.\tools/check_ownership:7: usage: lune run tools/check_ownership <base> <head|--cached> --as c1|c2|c3
+[Stack Begin]
+    Script '[C]' - function 'assert'
+    Script '.\tools/check_ownership', Line 7
+[Stack End]
+[exit 1]
+
+$ python ../c4owners.py 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+OK c4 assets/visual/Ships/AX_COURIER_CORVANE.glb
+OK c4 assets/visual/Ships/AX_COURIER_TIDEWATCH.glb
+OK c4 assets/visual/Ships/AX_LANTERN_CORVANE.glb
+OK c4 assets/visual/Ships/AX_LANTERN_TIDEWATCH.glb
+OK c4 assets/visual/Ships/CG_BASTION_CORVANE.glb
+OK c4 assets/visual/Ships/CG_BASTION_TIDEWATCH.glb
+OK c4 assets/visual/Ships/DD_HARROW_CORVANE.glb
+OK c4 assets/visual/Ships/DD_HARROW_TIDEWATCH.glb
+OK c4 assets/visual/Ships/FF_WREN_CORVANE.glb
+OK c4 assets/visual/Ships/FF_WREN_TIDEWATCH.glb
+OK c4 assets/visual/Ships/IMPORT.md
+OK c4 assets/visual/Ships/PC_SKERRY_CORVANE.glb
+OK c4 assets/visual/Ships/PC_SKERRY_TIDEWATCH.glb
+OK c4 assets/visual/Ships/pack.py
+OK c4 assets/visual/Textures/PaintMetalness.png
+OK c4 assets/visual/Textures/PaintRoughness.png
+OK c4 assets/visual/Textures/Rust.png
+OK c4 assets/visual/Textures/Scorch.png
+OK c4 assets/visual/Textures/WetRoughness.png
+OK c4 assets/visual/Textures/build_maps.py
+OK c4 src/client/App/Ships/Fleet.luau
+OK c4 src/client/App/Ships/Geometry/AX_COURIER.luau
+OK c4 src/client/App/Ships/Geometry/AX_LANTERN.luau
+OK c4 src/client/App/Ships/Geometry/CG_BASTION.luau
+OK c4 src/client/App/Ships/Geometry/DD_HARROW.luau
+OK c4 src/client/App/Ships/Geometry/FF_WREN.luau
+OK c4 src/client/App/Ships/Geometry/PC_SKERRY.luau
+OK c4 src/client/App/Ships/MeshLibrary.luau
+OK c4 src/client/App/Ships/Palette.luau
+OK c4 src/client/App/Ships/SelectionGlow.luau
+OK c4 src/client/App/Ships/ShipAssets.luau
+OK c4 src/client/App/Ships/ShipRenderer.luau
+OK c4 src/client/App/Ships/StateAdapter.luau
+OK c4 src/client/App/Ships/VisualPolicy.luau
+OK c4 src/client/App/VFX/Rig.luau
+OK c4 src/tests/studio/render/FleetReview.luau
+OK c4 src/tests/unit/render/ShipGraphics.spec.luau
+37 changed paths, 0 violations as c4 (P-003, independent longest-prefix check)
+[exit 0]
+
+$ stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+(no output)
+[exit 0]
+
+$ selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+
+$ lune run tools/test
+PASS src/shared purity (21 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/render/ShipGraphics.spec.luau all 22 mounts fall back to P-003 rest angles and no damage
+PASS src/tests/unit/render/ShipGraphics.spec.luau arc wrapping, invalid aims and faction paint
+PASS src/tests/unit/render/ShipGraphics.spec.luau distance bands resist threshold chatter
+PASS src/tests/unit/render/ShipGraphics.spec.luau optional hp and fires remain separate from ship pose
+PASS src/tests/unit/visual/ChartProjection.spec.luau Halden Port is above Fork Buoy and east points right
+PASS src/tests/unit/visual/ChartProjection.spec.luau a zero-size viewport can resize and invalid updates leave the view unchanged
+PASS src/tests/unit/visual/ChartProjection.spec.luau drag, anchored zoom, center zoom and resize preserve the intended point
+PASS src/tests/unit/visual/ChartProjection.spec.luau map corners, landmarks and Lee route round-trip within 1e-6 studs
+PASS src/tests/unit/visual/FeedChart.spec.luau 60 s of feed positions stay on Fork to Lee at render time across model-free selection changes
+PASS src/tests/unit/visual/FrameStats.spec.luau empty window and first frame
+PASS src/tests/unit/visual/FrameStats.spec.luau nearest-rank p95 of 1..100 is 95
+PASS src/tests/unit/visual/FrameStats.spec.luau snapshot preserves the oldest-first eviction order at 10000 frames
+PASS src/tests/unit/visual/Selection.spec.luau store order selects C02 then M08 independently of models
+15 spec files, 0 failed, 0 purity violations
+[exit 0]
+
+$ rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+[exit 0]
+
+$ lune run lab/visual/check_visual
+TideWatch client v0.1.0 (FakeStateFeed)
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+[exit 0]
+
+$ python ../client_check.py G-03
+TideWatch client v0.1.0 (FakeStateFeed)
+C4 lighting present, bloom gated, tilt-shift off
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+TideWatch client v0.1.0 (FakeStateFeed)
+PASS mock fleet 6 classes 22 mounts 36 muzzles 14880 triangles, all 3 LODs and both palettes
+[exit 0]
+
+$ python assets/visual/Ships/pack.py --check
+DD_HARROW 2932 triangles, 7 mounts, matching faction geometry
+FF_WREN 2348 triangles, 3 mounts, matching faction geometry
+PC_SKERRY 2260 triangles, 3 mounts, matching faction geometry
+CG_BASTION 3452 triangles, 9 mounts, matching faction geometry
+AX_LANTERN 2052 triangles, 0 mounts, matching faction geometry
+AX_COURIER 1836 triangles, 0 mounts, matching faction geometry
+Verified 12 P-003 GLBs, 6 visual classes, mesh bounds, hierarchy and pivot positions
+[exit 0]
+
+$ node ../c4validation/verify.js
+AX_COURIER_CORVANE.glb 0 errors 0 warnings 1836 triangles 1 UV set
+AX_COURIER_TIDEWATCH.glb 0 errors 0 warnings 1836 triangles 1 UV set
+AX_LANTERN_CORVANE.glb 0 errors 0 warnings 2052 triangles 1 UV set
+AX_LANTERN_TIDEWATCH.glb 0 errors 0 warnings 2052 triangles 1 UV set
+CG_BASTION_CORVANE.glb 0 errors 0 warnings 3452 triangles 1 UV set
+CG_BASTION_TIDEWATCH.glb 0 errors 0 warnings 3452 triangles 1 UV set
+DD_HARROW_CORVANE.glb 0 errors 0 warnings 2932 triangles 1 UV set
+DD_HARROW_TIDEWATCH.glb 0 errors 0 warnings 2932 triangles 1 UV set
+FF_WREN_CORVANE.glb 0 errors 0 warnings 2348 triangles 1 UV set
+FF_WREN_TIDEWATCH.glb 0 errors 0 warnings 2348 triangles 1 UV set
+PC_SKERRY_CORVANE.glb 0 errors 0 warnings 2260 triangles 1 UV set
+PC_SKERRY_TIDEWATCH.glb 0 errors 0 warnings 2260 triangles 1 UV set
+[exit 0]
+
+
+=== G-04 8a8e5efd00e37204d184cbecaaf25ee93e5d891c..ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8 ===
+
+$ git diff --name-status 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+A	assets/visual/Textures/SeaNormal0.png
+A	assets/visual/Textures/SeaNormal1.png
+A	assets/visual/Textures/SeaNormal2.png
+A	assets/visual/Textures/SeaNormal3.png
+A	assets/visual/Textures/SeaNormal4.png
+A	assets/visual/Textures/SeaNormal5.png
+A	assets/visual/Textures/SeaNormal6.png
+A	assets/visual/Textures/SeaNormal7.png
+A	assets/visual/Textures/build_sea.py
+A	src/client/App/Ocean/Detail.luau
+A	src/client/App/Ocean/OceanRenderer.luau
+A	src/client/App/Ocean/Plane.luau
+A	src/client/App/Ocean/Rings.luau
+M	src/client/App/Ships/ShipRenderer.luau
+A	src/client/App/VFX/Surface.luau
+A	src/tests/studio/render/ReviewViews.luau
+A	src/tests/studio/render/WaterlineProbe.luau
+A	src/tests/unit/render/Ocean.spec.luau
+[exit 0]
+
+$ git diff --check 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+(no output)
+[exit 0]
+
+$ lune run tools/check_ownership 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8 --as c4
+.\tools/check_ownership:7: usage: lune run tools/check_ownership <base> <head|--cached> --as c1|c2|c3
+[Stack Begin]
+    Script '[C]' - function 'assert'
+    Script '.\tools/check_ownership', Line 7
+[Stack End]
+[exit 1]
+
+$ python ../c4owners.py 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+OK c4 assets/visual/Textures/SeaNormal0.png
+OK c4 assets/visual/Textures/SeaNormal1.png
+OK c4 assets/visual/Textures/SeaNormal2.png
+OK c4 assets/visual/Textures/SeaNormal3.png
+OK c4 assets/visual/Textures/SeaNormal4.png
+OK c4 assets/visual/Textures/SeaNormal5.png
+OK c4 assets/visual/Textures/SeaNormal6.png
+OK c4 assets/visual/Textures/SeaNormal7.png
+OK c4 assets/visual/Textures/build_sea.py
+OK c4 src/client/App/Ocean/Detail.luau
+OK c4 src/client/App/Ocean/OceanRenderer.luau
+OK c4 src/client/App/Ocean/Plane.luau
+OK c4 src/client/App/Ocean/Rings.luau
+OK c4 src/client/App/Ships/ShipRenderer.luau
+OK c4 src/client/App/VFX/Surface.luau
+OK c4 src/tests/studio/render/ReviewViews.luau
+OK c4 src/tests/studio/render/WaterlineProbe.luau
+OK c4 src/tests/unit/render/Ocean.spec.luau
+18 changed paths, 0 violations as c4 (P-003, independent longest-prefix check)
+[exit 0]
+
+$ stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+(no output)
+[exit 0]
+
+$ selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+
+$ lune run tools/test
+PASS src/shared purity (21 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+Mesh vs wave only: 21600 samples, p95 0.028221, max 0.042994 studs
+PASS src/tests/unit/render/Ocean.spec.luau 60 s synthetic sea interpolation at six moving samples
+PASS src/tests/unit/render/Ocean.spec.luau normal scroll preserves bytes and wraps without drift
+PASS src/tests/unit/render/Ocean.spec.luau normal tile repeats without changing geometry
+Ocean 5953 vertices, 11712 faces, 192 outer edges
+PASS src/tests/unit/render/Ocean.spec.luau ring winding, area and seam incidence
+PASS src/tests/unit/render/Ocean.spec.luau sampleGrid matches scalar vertices and fine probe
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/render/ShipGraphics.spec.luau all 22 mounts fall back to P-003 rest angles and no damage
+PASS src/tests/unit/render/ShipGraphics.spec.luau arc wrapping, invalid aims and faction paint
+PASS src/tests/unit/render/ShipGraphics.spec.luau distance bands resist threshold chatter
+PASS src/tests/unit/render/ShipGraphics.spec.luau optional hp and fires remain separate from ship pose
+PASS src/tests/unit/visual/ChartProjection.spec.luau Halden Port is above Fork Buoy and east points right
+PASS src/tests/unit/visual/ChartProjection.spec.luau a zero-size viewport can resize and invalid updates leave the view unchanged
+PASS src/tests/unit/visual/ChartProjection.spec.luau drag, anchored zoom, center zoom and resize preserve the intended point
+PASS src/tests/unit/visual/ChartProjection.spec.luau map corners, landmarks and Lee route round-trip within 1e-6 studs
+PASS src/tests/unit/visual/FeedChart.spec.luau 60 s of feed positions stay on Fork to Lee at render time across model-free selection changes
+PASS src/tests/unit/visual/FrameStats.spec.luau empty window and first frame
+PASS src/tests/unit/visual/FrameStats.spec.luau nearest-rank p95 of 1..100 is 95
+PASS src/tests/unit/visual/FrameStats.spec.luau snapshot preserves the oldest-first eviction order at 10000 frames
+PASS src/tests/unit/visual/Selection.spec.luau store order selects C02 then M08 independently of models
+16 spec files, 0 failed, 0 purity violations
+[exit 0]
+
+$ rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+[exit 0]
+
+$ lune run lab/visual/check_visual
+TideWatch client v0.1.0 (FakeStateFeed)
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+[exit 0]
+
+$ python ../client_check.py G-04
+TideWatch client v0.1.0 (FakeStateFeed)
+C4 lighting present, bloom gated, tilt-shift off
+M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
+Chart, M08 <UDim2(0, 637, 0, 565)>
+C02 southernmost pixel at 1280 x 720 649
+[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
+[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
+[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+TideWatch client v0.1.0 (FakeStateFeed)
+PASS mock fleet 6 classes 22 mounts 36 muzzles 14880 triangles, all 3 LODs and both palettes
+PASS mock ocean, 5953 vertices, 11712 faces, 128x128 normal map
+[exit 0]
+
+$ python assets/visual/Ships/pack.py --check
+DD_HARROW 2932 triangles, 7 mounts, matching faction geometry
+FF_WREN 2348 triangles, 3 mounts, matching faction geometry
+PC_SKERRY 2260 triangles, 3 mounts, matching faction geometry
+CG_BASTION 3452 triangles, 9 mounts, matching faction geometry
+AX_LANTERN 2052 triangles, 0 mounts, matching faction geometry
+AX_COURIER 1836 triangles, 0 mounts, matching faction geometry
+Verified 12 P-003 GLBs, 6 visual classes, mesh bounds, hierarchy and pivot positions
+[exit 0]
+
+$ node ../c4validation/verify.js
+AX_COURIER_CORVANE.glb 0 errors 0 warnings 1836 triangles 1 UV set
+AX_COURIER_TIDEWATCH.glb 0 errors 0 warnings 1836 triangles 1 UV set
+AX_LANTERN_CORVANE.glb 0 errors 0 warnings 2052 triangles 1 UV set
+AX_LANTERN_TIDEWATCH.glb 0 errors 0 warnings 2052 triangles 1 UV set
+CG_BASTION_CORVANE.glb 0 errors 0 warnings 3452 triangles 1 UV set
+CG_BASTION_TIDEWATCH.glb 0 errors 0 warnings 3452 triangles 1 UV set
+DD_HARROW_CORVANE.glb 0 errors 0 warnings 2932 triangles 1 UV set
+DD_HARROW_TIDEWATCH.glb 0 errors 0 warnings 2932 triangles 1 UV set
+FF_WREN_CORVANE.glb 0 errors 0 warnings 2348 triangles 1 UV set
+FF_WREN_TIDEWATCH.glb 0 errors 0 warnings 2348 triangles 1 UV set
+PC_SKERRY_CORVANE.glb 0 errors 0 warnings 2260 triangles 1 UV set
+PC_SKERRY_TIDEWATCH.glb 0 errors 0 warnings 2260 triangles 1 UV set
+[exit 0]
+
+$ python ../denied.py
+(no output)
+[exit 0]
+
+$ lune run build/denial_check
+TideWatch client v0.1.0 (FakeStateFeed)
+PASS injected mesh denial, both proxies, static plane, selected and hovered rims, teardown, reuse and restart
+[exit 0]
+
+
+=== Full diff and lease-protected atomic branch publication ===
+
+$ git status --porcelain
+(no output)
+[exit 0]
+
+$ git rev-list --reverse 206d634403c84d1b2a3a84894a4f81a7af1690c9..HEAD
+732f80fb078d53c8ed19cd31418ba074e924415a
+91990977c5afc89462d7ab8dbbd12fddf401219a
+8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+[exit 0]
+
+$ git diff --check 206d634403c84d1b2a3a84894a4f81a7af1690c9 HEAD
+(no output)
+[exit 0]
+
+$ python ../c4owners.py 206d634403c84d1b2a3a84894a4f81a7af1690c9 HEAD
+OK c4 assets/visual/Ships/AX_COURIER_CORVANE.glb
+OK c4 assets/visual/Ships/AX_COURIER_TIDEWATCH.glb
+OK c4 assets/visual/Ships/AX_LANTERN_CORVANE.glb
+OK c4 assets/visual/Ships/AX_LANTERN_TIDEWATCH.glb
+OK c4 assets/visual/Ships/CG_BASTION_CORVANE.glb
+OK c4 assets/visual/Ships/CG_BASTION_TIDEWATCH.glb
+OK c4 assets/visual/Ships/DD_HARROW_CORVANE.glb
+OK c4 assets/visual/Ships/DD_HARROW_TIDEWATCH.glb
+OK c4 assets/visual/Ships/FF_WREN_CORVANE.glb
+OK c4 assets/visual/Ships/FF_WREN_TIDEWATCH.glb
+OK c4 assets/visual/Ships/IMPORT.md
+OK c4 assets/visual/Ships/PC_SKERRY_CORVANE.glb
+OK c4 assets/visual/Ships/PC_SKERRY_TIDEWATCH.glb
+OK c4 assets/visual/Ships/pack.py
+OK c4 assets/visual/Textures/PaintMetalness.png
+OK c4 assets/visual/Textures/PaintRoughness.png
+OK c4 assets/visual/Textures/Rust.png
+OK c4 assets/visual/Textures/Scorch.png
+OK c4 assets/visual/Textures/SeaNormal0.png
+OK c4 assets/visual/Textures/SeaNormal1.png
+OK c4 assets/visual/Textures/SeaNormal2.png
+OK c4 assets/visual/Textures/SeaNormal3.png
+OK c4 assets/visual/Textures/SeaNormal4.png
+OK c4 assets/visual/Textures/SeaNormal5.png
+OK c4 assets/visual/Textures/SeaNormal6.png
+OK c4 assets/visual/Textures/SeaNormal7.png
+OK c4 assets/visual/Textures/WetRoughness.png
+OK c4 assets/visual/Textures/build_maps.py
+OK c4 assets/visual/Textures/build_sea.py
+OK c4 src/client/App/Ocean/Detail.luau
+OK c4 src/client/App/Ocean/OceanRenderer.luau
+OK c4 src/client/App/Ocean/Plane.luau
+OK c4 src/client/App/Ocean/Rings.luau
+OK c4 src/client/App/Render/Budget.luau
+OK c4 src/client/App/Render/LookController.luau
+OK c4 src/client/App/Render/Pool.luau
+OK c4 src/client/App/Render/Presets.luau
+OK c4 src/client/App/Render/Quality.luau
+OK c4 src/client/App/Ships/Fleet.luau
+OK c4 src/client/App/Ships/Geometry/AX_COURIER.luau
+OK c4 src/client/App/Ships/Geometry/AX_LANTERN.luau
+OK c4 src/client/App/Ships/Geometry/CG_BASTION.luau
+OK c4 src/client/App/Ships/Geometry/DD_HARROW.luau
+OK c4 src/client/App/Ships/Geometry/FF_WREN.luau
+OK c4 src/client/App/Ships/Geometry/PC_SKERRY.luau
+OK c4 src/client/App/Ships/MeshLibrary.luau
+OK c4 src/client/App/Ships/Palette.luau
+OK c4 src/client/App/Ships/SelectionGlow.luau
+OK c4 src/client/App/Ships/ShipAssets.luau
+OK c4 src/client/App/Ships/ShipRenderer.luau
+OK c4 src/client/App/Ships/StateAdapter.luau
+OK c4 src/client/App/Ships/VisualPolicy.luau
+OK c4 src/client/App/VFX/Adaptive.luau
+OK c4 src/client/App/VFX/Look.luau
+OK c4 src/client/App/VFX/Rig.luau
+OK c4 src/client/App/VFX/Surface.luau
+OK c4 src/tests/studio/render/FleetReview.luau
+OK c4 src/tests/studio/render/ReviewViews.luau
+OK c4 src/tests/studio/render/WaterlineProbe.luau
+OK c4 src/tests/unit/render/LookController.spec.luau
+OK c4 src/tests/unit/render/Ocean.spec.luau
+OK c4 src/tests/unit/render/Quality.spec.luau
+OK c4 src/tests/unit/render/ShipGraphics.spec.luau
+63 changed paths, 0 violations as c4 (P-003, independent longest-prefix check)
+[exit 0]
+
+$ git ls-remote origin refs/heads/main refs/heads/c4/*
+c85e52cb36c83908766f8ff687a0817950360e34	refs/heads/c4/G-01
+d1194cd169d3ed39b0b9d740f8c92a8bd1cf2439	refs/heads/c4/G-02
+9bfe3f050acc6bd11d4897dd35df72a764f2b93c	refs/heads/c4/G-03
+afa680f8d788d989e4838ac5a915fa0385880acd	refs/heads/c4/G-04
+206d634403c84d1b2a3a84894a4f81a7af1690c9	refs/heads/main
+[exit 0]
+
+$ git push --atomic --force-with-lease=refs/heads/c4/G-01:c85e52cb36c83908766f8ff687a0817950360e34 --force-with-lease=refs/heads/c4/G-02:d1194cd169d3ed39b0b9d740f8c92a8bd1cf2439 --force-with-lease=refs/heads/c4/G-03:9bfe3f050acc6bd11d4897dd35df72a764f2b93c --force-with-lease=refs/heads/c4/G-04:afa680f8d788d989e4838ac5a915fa0385880acd origin refs/heads/c4/G-01:refs/heads/c4/G-01 refs/heads/c4/G-02:refs/heads/c4/G-02 refs/heads/c4/G-03:refs/heads/c4/G-03 refs/heads/c4/G-04:refs/heads/c4/G-04
+To https://github.com/CRYPT-hack/roblox-game-.git
+ + c85e52c...732f80f c4/G-01 -> c4/G-01 (forced update)
+ + d1194cd...9199097 c4/G-02 -> c4/G-02 (forced update)
+ + 9bfe3f0...8a8e5ef c4/G-03 -> c4/G-03 (forced update)
+ + afa680f...ca21c85 c4/G-04 -> c4/G-04 (forced update)
+[exit 0]
+
+$ git ls-remote origin refs/heads/main refs/heads/c4/*
+732f80fb078d53c8ed19cd31418ba074e924415a	refs/heads/c4/G-01
+91990977c5afc89462d7ab8dbbd12fddf401219a	refs/heads/c4/G-02
+8a8e5efd00e37204d184cbecaaf25ee93e5d891c	refs/heads/c4/G-03
+ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8	refs/heads/c4/G-04
+206d634403c84d1b2a3a84894a4f81a7af1690c9	refs/heads/main
+[exit 0]

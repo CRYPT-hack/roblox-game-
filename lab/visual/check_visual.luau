@@ -245,6 +245,15 @@ for i = 0, 3600 do
 	if i == 0 then
 		assert(ws.ClientShips.M08.Hull.Size == rb.Vector3.new(50, 30, 300), "M08 hull dimensions")
 		assert(ws.ClientShips.C02.Hull.Size == rb.Vector3.new(24, 14, 143), "C02 hull dimensions")
+		assert(ws.ClientShips.M08.Hull.Color == rb.Color3.fromRGB(30, 47, 74), "M08 hull must be Tidewatch navy")
+		assert(ws.ClientShips.M08.Bridge.Color == rb.Color3.fromRGB(255, 255, 255), "M08 bridge must be white")
+		assert(ws.ClientShips.M08.Bow.Color == rb.Color3.fromRGB(245, 166, 35), "M08 bow must be amber")
+		local shipRenderer = loadModule(client.App.Ships.ShipRenderer)
+		local poseCf, poseState = shipRenderer.getVisualPose("M08")
+		assert(poseCf == frames.M08 and poseState and poseState.heave == 0, "getVisualPose must match M08 pose")
+		poseState.heave = 999
+		local _, poseAgain = shipRenderer.getVisualPose("M08")
+		assert(poseAgain and poseAgain.heave == 0, "getVisualPose must not expose mutable internal state")
 		assert(#ws.World:GetChildren() == 32, "Expected 30 sea tiles and two islands")
 		for _, part in ws.ClientShips:GetDescendants() do
 			if part:IsA("BasePart") then

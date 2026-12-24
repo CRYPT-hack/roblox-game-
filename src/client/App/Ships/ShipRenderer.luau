@@ -1,3 +1,4 @@
+local Adaptive = require("../VFX/Adaptive")
 local LookController = require("../Render/LookController")
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local physics = shared:WaitForChild("ShipPhysics")
@@ -15,7 +16,10 @@ function ShipRenderer.new(store)
 	local folder = Instance.new("Folder")
 	folder.Name = "ClientShips"
 	folder.Parent = workspace
-	return setmetatable({ store = store, folder = folder, ships = {}, look = LookController.new() }, ShipRenderer)
+	return setmetatable(
+		{ store = store, folder = folder, ships = {}, look = LookController.new(), adapt = Adaptive.new() },
+		ShipRenderer
+	)
 end
 
 function ShipRenderer:_create(id, hullId)
@@ -32,10 +36,11 @@ function ShipRenderer:_create(id, hullId)
 end
 
 function ShipRenderer:update(ids, planarTime, now, dt)
+	local q = self.adapt(dt, self.folder)
 	local weather = self.store:getWeather()
 	local camera = workspace.CurrentCamera
 	if self.look and camera then
-		self.look:update(weather, (camera.CFrame.Position - camera.Focus.Position).Magnitude, 3, dt)
+		self.look:update(weather, (camera.CFrame.Position - camera.Focus.Position).Magnitude, q, dt)
 	end
 	if self.weather ~= weather then
 		self.waves = weatherWaves.paramsFor(weather, regions)

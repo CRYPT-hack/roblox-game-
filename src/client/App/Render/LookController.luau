@@ -1,3 +1,4 @@
+local Pool = require("./Pool")
 local Presets = require("./Presets")
 local available, lighting = pcall(game.GetService, game, "Lighting")
 local LookController = {}
@@ -31,10 +32,10 @@ function LookController.new()
 	})
 	local created = {}
 	local function add(class)
-		local effect = Instance.new(class)
+		local effect, pool = Pool.instance(class, "lighting")
 		effect.Name = "Tidewatch" .. class
 		effect.Parent = lighting
-		table.insert(created, effect)
+		table.insert(created, { effect, pool })
 		return effect
 	end
 	local air = lighting:FindFirstChildOfClass("Atmosphere") or add("Atmosphere")
@@ -99,7 +100,7 @@ function LookController.new()
 		restoreAir()
 		restore()
 		for _, effect in created do
-			effect:Destroy()
+			effect[2]:release(effect[1])
 		end
 	end
 	return controller

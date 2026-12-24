@@ -23,7 +23,10 @@
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "Server": {
-        "$path": "src/server"
+        "$path": "src/server",
+        "$attributes": {
+          "RunSimulation": true
+        }
       },
       "Tests": {
         "$path": "src/tests/studio"
@@ -34,7 +37,13 @@
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
         "Client": {
-          "$path": "src/client"
+          "$path": "src/client",
+          "$attributes": {
+            "UseFakeFeed": false
+          }
+        },
+        "StudioProbe": {
+          "$path": "src/tests/studio/core/Probe.client.luau"
         }
       }
     }

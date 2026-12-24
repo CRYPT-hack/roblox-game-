@@ -1,0 +1,106 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX C (C4)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0, docs/15 F-01 through F-06
+Task IDs: G-07
+Branch: c4/phase-2
+Start revision (base SHA or snapshot name): 4faeb91612fa7baccfc747d4d905270480e3321b
+Result revision (head SHA or snapshot name): f94d62bfa849b3a8314ef99e97ba683ef0d1da91 (code, followed by this evidence commit)
+Changed paths (one per line, A/M/D):
+A	reports/codexC/G-05.txt
+A	src/client/App/Fx/Combat/Painter.luau
+A	src/client/App/Fx/Combat/Recipes.luau
+A	src/client/App/Fx/Combat/Shake.luau
+A	src/client/App/Fx/Combat/Timeline.luau
+A	src/client/App/Fx/Textures.luau
+A	src/client/App/Fx/Wake.luau
+A	src/client/App/Fx/Weather.luau
+A	src/client/App/Fx/WeatherPattern.luau
+M	src/client/App/Ocean/OceanRenderer.luau
+M	src/client/App/Ocean/Rings.luau
+A	src/client/App/Ocean/SeaClock.luau
+M	src/client/App/Render/Budget.luau
+M	src/client/App/Render/LookController.luau
+M	src/client/App/Render/Quality.luau
+M	src/client/App/Ships/ShipRenderer.luau
+M	src/client/App/VFX/Adaptive.luau
+M	src/client/App/VFX/Rig.luau
+M	src/client/App/VFX/Surface.luau
+M	src/tests/studio/render/StormReview.luau
+A	src/tests/unit/render/CombatFx.spec.luau
+A	src/tests/unit/render/Salvo.luau
+A	src/tests/unit/render/SeaCost.spec.luau
+A	src/tests/unit/render/WeatherWake.spec.luau
+A	reports\codexC\G-07.txt
+Ownership check: lune run tools/check_ownership 4faeb91612fa7baccfc747d4d905270480e3321b f94d62bfa849b3a8314ef99e97ba683ef0d1da91 --as c4, 0 violations.
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/tree/c4/phase-2
+Checks run (exact commands, in order):
+1. git rev-parse HEAD
+2. lune run tools/test
+3. stylua --check src tools lab integration
+4. selene src tools lab integration
+5. rojo build default.project.json -o build/TideWatch.rbxl
+6. rojo build tests.project.json -o build/TideWatchTests.rbxl
+7. rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+8. rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl
+9. lune run tools/check_ownership 4faeb91 HEAD --as c4
+10. git diff --check 4faeb91 HEAD
+Results (expected vs actual):
+- Lune expected 0 errors, got 24 spec files, 0 failed, 0 purity violations. 83 cases.
+- StyLua expected clean, exit 0. Selene expected 0 errors and warnings, actual 0 each.
+- TideWatch, TideWatchTests, VisualLab, PhysicsLab expected to build, all four exited 0.
+- Ownership and whitespace expected clean and both exited 0.
+Logs (relevant excerpts only):
+als
+PASS src/tests/unit/render/CombatFx.spec.luau original 8x8 sheets have distinct evolving frames and transparent edges
+PASS src/tests/unit/render/CombatFx.spec.luau sample events reproduce 60 Hz seed paths and land on the authoritative point
+PASS src/tests/unit/render/CombatFx.spec.luau shake is inverse-square, capped, opt-out and disconnectable
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+PASS src/tests/unit/render/Ocean.spec.luau 60 s synthetic sea interpolation at six moving samples
+PASS src/tests/unit/render/Ocean.spec.luau normal scroll preserves bytes and wraps without drift
+PASS src/tests/unit/render/Ocean.spec.luau normal tile repeats without changing geometry
+PASS src/tests/unit/render/Ocean.spec.luau ring winding, area and seam incidence
+PASS src/tests/unit/render/Ocean.spec.luau sampleGrid matches scalar vertices and fine probe
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/render/SeaCost.spec.luau default Medium respects manual Low
+PASS src/tests/unit/render/SeaCost.spec.luau rendered sea timestamps held between 30 Hz and 20 Hz draws
+sea sample count 6 7465
+sea sample count 0 6145
+PASS src/tests/unit/render/SeaCost.spec.luau skip obscured grid points and retain exact samples even on reduced outer ring
+PASS src/tests/unit/render/ShipGraphics.spec.luau all 22 mounts fall back to P-003 rest angles and no damage
+PASS src/tests/unit/render/ShipGraphics.spec.luau arc wrapping, invalid aims and faction paint
+PASS src/tests/unit/render/ShipGraphics.spec.luau distance bands resist threshold chatter
+PASS src/tests/unit/render/ShipGraphics.spec.luau optional hp and fires remain separate from ship pose
+PASS src/tests/unit/render/Waterline.spec.luau pose blends about resting draft without writing the simulation
+PASS src/tests/unit/render/Waterline.spec.luau six waterline points on a moving broadside swell at three offsets
+PASS src/tests/unit/render/Waterline.spec.luau twenty fade probes agree with rendered triangle heights at all zooms
+PASS src/tests/unit/render/Waterline.spec.luau zoom cutoffs rescale in place and preserve indexes
+PASS src/tests/unit/render/WeatherWake.spec.luau V-03 stern origin, Kelvin half-angle and turn memory 0.5 to 2 seconds
+PASS src/tests/unit/render/WeatherWake.spec.luau V-03 wake slots renew by tier across 12 ships
+PASS src/tests/unit/render/WeatherWake.spec.luau storm pulse, splash distance, clear weather and mobile rates
+Built project to TideWatch.rbxl
+Built project to TideWatchTests.rbxl
+Built project to VisualLab.rbxl
+Built project to PhysicsLab.rbxl
+Studio / runtime evidence:
+  - Ran in Studio: no for this SHA. Runtime and performance UNVERIFIED.
+  - Recordings and screenshots: none
+  - Two-client observations: none
+  - Profiler output: none on this SHA
+Manual Studio procedure for anything not run:
+1. Run VisualLab, follow M08 from overhead through a full rudder turn and capture 20 s. Expect V-shaped stern history with a 0.5 to 2 s lag. At stop expect wash and spray to die away.
+2. Run StormReview in a clean VisualLab with Main disabled. Inspect near-camera rain, water splashes, fog, a brief flash every 23 s and weather darkening. Zoom out to 3000 studs and expect no fine splash particles.
+3. From the client command bar call require(game.Players.LocalPlayer.PlayerScripts.Client.App.Ships.ShipRenderer).smokeScreen(2500,2200,8). Expect a short-lived screen with no change to orders or visibility data.
+Untested items: Actual Studio frames, graphics and memory limits, hardware and two clients.
+Blockers: Studio acceptance requires user evidence. No headless blocker.
+Interface questions or proposed contract changes: none.
+Handoff notes for other sessions:
+Stacked on G-05 9d9b1d2. The extra C3 lab/visual/check_visual runner is stale on this base, asserting a placeholder Bridge on M08. C4 used its simulation prelude separately with engine datatype shims and exercised pooled weather, two smoke screen slots and renderer teardown. No change to that C3 test.
+A measured build #7 after section 4, before G-06/G-07. Each run 10 s warm-up and 60 s via FrameStats with 12 stationary vessels. Medium mesh=false n=3601 median=16.65 ms p95=18.19 ms p99=18.94 ms. Low mesh=false n=3601 median=16.66 ms p95=18.24 ms p99=19.00 ms. Both p95s exceed 16.7 ms. No red errors reported. All four sea mitigations applied. These samples do not establish High or weak-device performance or the S-matrix.
+The wake uses one trail per moving ship, with 0.55 to 1.95 s of transom history and a 19.47 degree half-angle. If editable textures are denied the expanding ribbon still works. Lightning flashes on a shared clock and uses the global light budget. Smoke screens require an explicit ShipRenderer.smokeScreen request and affect no gameplay.
+Next task: CombatFeed connection, damage and G-08
+=== END REPORT ===

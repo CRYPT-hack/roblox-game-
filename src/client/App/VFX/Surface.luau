@@ -1,4 +1,5 @@
 local Ocean = require("../Ocean/OceanRenderer")
+local SeaClock = require("../Ocean/SeaClock")
 local Plane = require("../Ocean/Plane")
 local Pool = require("../Render/Pool")
 local Look = require(script.Parent.Look)
@@ -80,12 +81,18 @@ function Surface.new(map, world, level)
 	end
 	local elapsed = 1
 	local controller = {}
+	local clock = {}
 	function controller:update(params, t, q, dt, ship)
 		if not params then
 			return
 		end
 		Ocean.setFocus(ship)
-		mesh:update(params, t)
+		local seaTime = SeaClock.sample(clock, t, q)
+		if self.seaTime ~= seaTime then
+			mesh:update(params, seaTime, q)
+			self.seaTime = seaTime
+			self.params = params
+		end
 		plane.refresh(mesh.x, mesh.z, t, mesh.half)
 		elapsed += dt
 		local cam = workspace.CurrentCamera

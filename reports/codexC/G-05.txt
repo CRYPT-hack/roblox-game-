@@ -1,0 +1,96 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX C (C4)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0, docs/15 F-01 through F-06
+Task IDs: G-05
+Branch: c4/phase-1
+Start revision (base SHA or snapshot name): 4faeb91612fa7baccfc747d4d905270480e3321b
+Result revision (head SHA or snapshot name): cd040be59eeda6e41db33771dc6a17771b1a8a9f (code, followed by this evidence commit)
+Changed paths (one per line, A/M/D):
+A	src/client/App/Fx/Combat/Painter.luau
+A	src/client/App/Fx/Combat/Recipes.luau
+A	src/client/App/Fx/Combat/Shake.luau
+A	src/client/App/Fx/Combat/Timeline.luau
+A	src/client/App/Fx/Textures.luau
+M	src/client/App/Ocean/OceanRenderer.luau
+M	src/client/App/Ocean/Rings.luau
+A	src/client/App/Ocean/SeaClock.luau
+M	src/client/App/Render/Budget.luau
+M	src/client/App/Render/Quality.luau
+M	src/client/App/Ships/ShipRenderer.luau
+M	src/client/App/VFX/Adaptive.luau
+M	src/client/App/VFX/Surface.luau
+M	src/tests/studio/render/StormReview.luau
+A	src/tests/unit/render/CombatFx.spec.luau
+A	src/tests/unit/render/Salvo.luau
+A	src/tests/unit/render/SeaCost.spec.luau
+A	reports\codexC\G-05.txt
+Ownership check: lune run tools/check_ownership 4faeb91612fa7baccfc747d4d905270480e3321b cd040be59eeda6e41db33771dc6a17771b1a8a9f --as c4, 0 violations.
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/tree/c4/phase-1
+Checks run (exact commands, in order):
+1. git rev-parse HEAD
+2. lune run tools/test
+3. stylua --check src tools lab integration
+4. selene src tools lab integration
+5. rojo build default.project.json -o build/TideWatch.rbxl
+6. rojo build tests.project.json -o build/TideWatchTests.rbxl
+7. rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+8. rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl
+9. lune run tools/check_ownership origin/main HEAD --as c4
+10. git diff --check origin/main HEAD
+Results (expected vs actual):
+- Lune expected 0 errors, got 23 spec files, 0 failed, 0 purity violations. 80 cases.
+- StyLua expected clean, exit 0. Selene expected 0 errors and warnings, actual 0 each.
+- TideWatch, TideWatchTests, VisualLab, PhysicsLab expected to build, all four exited 0.
+- Ownership and whitespace expected clean and both exited 0.
+Logs (relevant excerpts only):
+PASS src/tests/unit/render/CombatFx.spec.luau every tier caps bursts and concurrent big layers, lights, debris and decals
+PASS src/tests/unit/render/CombatFx.spec.luau original 8x8 sheets have distinct evolving frames and transparent edges
+PASS src/tests/unit/render/CombatFx.spec.luau sample events reproduce 60 Hz seed paths and land on the authoritative point
+PASS src/tests/unit/render/CombatFx.spec.luau shake is inverse-square, capped, opt-out and disconnectable
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+PASS src/tests/unit/render/Ocean.spec.luau 60 s synthetic sea interpolation at six moving samples
+PASS src/tests/unit/render/Ocean.spec.luau normal scroll preserves bytes and wraps without drift
+PASS src/tests/unit/render/Ocean.spec.luau normal tile repeats without changing geometry
+PASS src/tests/unit/render/Ocean.spec.luau ring winding, area and seam incidence
+PASS src/tests/unit/render/Ocean.spec.luau sampleGrid matches scalar vertices and fine probe
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/render/SeaCost.spec.luau default Medium respects manual Low
+PASS src/tests/unit/render/SeaCost.spec.luau rendered sea timestamps held between 30 Hz and 20 Hz draws
+sea sample count 6 7465
+sea sample count 0 6145
+PASS src/tests/unit/render/SeaCost.spec.luau skip obscured grid points and retain exact samples even on reduced outer ring
+PASS src/tests/unit/render/ShipGraphics.spec.luau all 22 mounts fall back to P-003 rest angles and no damage
+PASS src/tests/unit/render/ShipGraphics.spec.luau arc wrapping, invalid aims and faction paint
+PASS src/tests/unit/render/ShipGraphics.spec.luau distance bands resist threshold chatter
+PASS src/tests/unit/render/ShipGraphics.spec.luau optional hp and fires remain separate from ship pose
+PASS src/tests/unit/render/Waterline.spec.luau pose blends about resting draft without writing the simulation
+PASS src/tests/unit/render/Waterline.spec.luau six waterline points on a moving broadside swell at three offsets
+PASS src/tests/unit/render/Waterline.spec.luau twenty fade probes agree with rendered triangle heights at all zooms
+PASS src/tests/unit/render/Waterline.spec.luau zoom cutoffs rescale in place and preserve indexes
+Built project to TideWatch.rbxl
+Built project to TideWatchTests.rbxl
+Built project to VisualLab.rbxl
+Built project to PhysicsLab.rbxl
+Studio / runtime evidence:
+  - Ran in Studio: no for this SHA. Runtime and performance UNVERIFIED.
+  - Recordings and screenshots: none
+  - Two-client observations: none
+  - Profiler output: none on this SHA
+Manual Studio procedure for anything not run:
+1. Start VisualLab with Main disabled and run src/tests/studio/render/StormReview.luau in the client command bar. Expect 12 stationary ships, no missing angular speed and storm water or static fallback.
+2. After 10 seconds press F8 twice, wait 60 seconds, press F8. Target p95 <= 16.7 ms. Use TidewatchAutoStorm=true before start for separate Medium and Low samples.
+3. After live combat hookup play SKERRY_GAP. Check flashes, seeded tracers meeting the authoritative splash or hull point, lingering smoke and fading debris at 250/1200/3000 studs. Capture 20-30 seconds.
+Untested items: Actual Studio frames, graphics and memory limits, hardware and two clients.
+Blockers: Studio acceptance requires user evidence. No headless blocker.
+Interface questions or proposed contract changes: none.
+Handoff notes for other sessions:
+A ran the corrected pre-optimization fixture #4 in Studio, Automatic, static sea with six AX_LANTERN proxy models. [FrameLogger] paused samples=3769 median=16.67 ms p95=17.99 ms p99=18.65 ms graphics=Automatic. Over 16.7 ms. Original fixture omitted r_dps and could not measure a valid render.
+Applied section 4 in order. Strip sampling 8523 -> 7465 samples. Shared sea and ship clock at 30/20 Hz. Reduced outer ring lowers total to 6145. Low uses static sea. Automatic capped at Medium until measured. Set TidewatchReduceOuterRing or TidewatchStaticLow false for isolated comparisons. A machine already denied mesh creation will see little benefit.
+Combat uses the 0.2 fixture and actual prototype step for 840 points. The server alone supplies impacts. EditableImage supplies original shared 8x8 fire and smoke sheets. Low and unavailable images use ordinary particles, untextured discs and beams. C3 can subscribe via Shake.on(callback) and Shake.setEnabled(bool). Live CombatFeed hookup belongs to phase 3.
+Next task: G-06 and G-07
+=== END REPORT ===

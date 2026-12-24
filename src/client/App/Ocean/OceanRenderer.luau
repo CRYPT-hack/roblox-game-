@@ -61,7 +61,9 @@ local function construct(owner, service)
 	if owner.layout then
 		return
 	end
-	local layout = Rings.cameraLayout()
+	local layout = if workspace:GetAttribute("TidewatchReduceOuterRing") ~= false
+		then Rings.new(48, 0)
+		else Rings.cameraLayout()
 	owner.layout = layout
 	local half = layout.grids[3].half
 	local width = half * 2 / sections
@@ -235,8 +237,15 @@ function Ocean.new(map, parent, level)
 			controller.resource = owner
 		end)
 	end
-	function controller:update(params, t)
+	function controller:update(params, t, tier)
 		if not self.resource then
+			return false
+		end
+		if tier == 1 and workspace:GetAttribute("TidewatchStaticLow") ~= false then
+			if self.x then
+				self.resource.root.Parent = nil
+				self.x, self.z, self.half = nil, nil, nil
+			end
 			return false
 		end
 		local success, err = pcall(update, self, params, t)

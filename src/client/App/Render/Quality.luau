@@ -1,5 +1,9 @@
 --!strict
 local Quality = {}
+-- docs/15 section 4: start on Medium until storm measurements are available.
+function Quality.startLevel(setting: string): string
+	return if Quality.limit(setting) <= 2 then setting else "QualityLevel5"
+end
 Quality.names = table.freeze({ "Low", "Medium", "High", "Ultra" })
 -- The adaptive controller samples one non-overlapping 4 second window at a time.
 Quality.window = 4
@@ -44,6 +48,10 @@ local function limits(
 		decal = decals,
 		debris = debris,
 		highlight = 2,
+		tracer = math.min(128, 48 * big),
+		splash = 24 * big,
+		burst = 32 * big,
+		ring = 24 * big,
 	})
 end
 Quality.budgets = table.freeze({

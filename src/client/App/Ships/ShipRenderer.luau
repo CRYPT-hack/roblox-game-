@@ -102,6 +102,9 @@ local function focused(self, camera)
 	local focus = camera.Focus.Position
 	for _, ship in self.ships do
 		local frame = ship.transform
+		if not frame then
+			continue
+		end
 		local bow = frame:PointToWorldSpace(Vector3.new(0, ship.length * 0.1, -ship.length * 0.3))
 		if (frame.Position - focus).Magnitude < 0.1 or (bow - focus).Magnitude < 0.1 then
 			return ship
@@ -124,6 +127,7 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 	end
 	-- Finalize the snapped center, zoom and fallback before drawing any hull.
 	self.surface:update(self.waves, now, q, dt, selected)
+	local seaTime = self.surface.seaTime or now
 	for _, entry in self.ships do
 		entry.visible = false
 	end
@@ -157,7 +161,19 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 				self.ships[id] = ship
 			end
 			local visual = Adapter.read(state, ship.spec or { hp = 1 })
-			local pose = seakeeping.step(ship.pose, ship.profile, Adapter.planar(planar, visual), now, self.waves, dt)
+			if ship.seaTime ~= seaTime then
+				local step = if ship.seaTime then math.max(0, seaTime - ship.seaTime) else dt
+				ship.drawn = seakeeping.step(
+					ship.pose,
+					ship.profile,
+					Adapter.planar(planar, visual),
+					seaTime,
+					self.surface.params or self.waves,
+					step
+				)
+				ship.seaTime = seaTime
+			end
+			local pose = ship.drawn
 			local blend = OceanRenderer.blendAt(planar.x, planar.z)
 			local y, pitch, roll = Policy.drawPose(pose, level, ship.profile.draft, blend)
 			local cf = CFrame.new(planar.x, y, planar.z)

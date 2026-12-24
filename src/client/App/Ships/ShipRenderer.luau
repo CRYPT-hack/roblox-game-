@@ -3,6 +3,8 @@ local Pool = require("../Render/Pool")
 local LookController = require("../Render/LookController")
 local Adapter = require("./StateAdapter")
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local level = require(shared.Contracts.Units).SEA_LEVEL_Y
+local Surface = require("../VFX/Surface")
 local physics = shared:WaitForChild("ShipPhysics")
 local config = shared:WaitForChild("Config")
 local profiles = require(physics:WaitForChild("HullProfiles"))
@@ -31,6 +33,7 @@ function ShipRenderer.new(store)
 		pools = {},
 		adapt = Adaptive.new(),
 		look = LookController.new(),
+		surface = Surface.new(regions, workspace:FindFirstChild("World"), level),
 	}, ShipRenderer)
 	Glow.start(active)
 	return active
@@ -185,7 +188,9 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 			self.ships[id] = nil
 		end
 	end
-	Glow.update(if selected and selected.visible and self.ships[selected.id] == selected then selected else nil)
+	local focus = if selected and selected.visible and self.ships[selected.id] == selected then selected else nil
+	Glow.update(focus)
+	self.surface:update(self.waves, now, q, dt, focus)
 end
 
 function ShipRenderer.setSelected(id)
@@ -216,6 +221,7 @@ function ShipRenderer:destroy()
 	if self.look then
 		self.look:destroy()
 	end
+	self.surface:destroy()
 	self.bucket:release(self.folder)
 	table.clear(self.ships)
 end

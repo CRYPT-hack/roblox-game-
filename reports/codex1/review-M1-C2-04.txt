@@ -1,0 +1,4 @@
+M1-C2-04 | NEEDS FIXES | 9332a7aef387215d18d35f4d4ec497378c4d54a1
+Director verdict from docs/08 confirmed by local rerun. Source predates main. Exact detached checkout, diff from e622e00 and incremental changes from d63dce7 inspected.
+lune run tools/test gave 50 passes, zero failures or purity violations. stylua --check src tools lab integration and selene src tools lab integration clean. Rojo build of default, tests, VisualLab and PhysicsLab succeeded. lune run tools/check_ownership e622e00 9332a7a --as c2 using current checker returned 14 paths, 0 denied.
+The 45 degree assertion passes but D-014 makes beam-on the reference. Measured 1.371193 versus 0.80–1.05 at heading 0. Phase lag 0.833779 s. The six-point plane and fixed substeps are present. Retune pitch and heave to 3 s, damping 0.70, assert the beam-on requirement and add V-01b. Bring current main into the submission. Studio UNVERIFIED. No merge.

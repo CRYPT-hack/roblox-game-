@@ -1,0 +1,4 @@
+M1-C3-01-vfx | NEEDS FIXES, superseded | ff12fa116ef9252deaa4455552acf48c74c3cf28
+Exact detached checkout. Compared d49abe2..ff12fa1. This predates main and would reinstate a second surface and environment in ClientApp beside C4's renderer. Keep excluded as directed.
+lune run tools/test passed 42 cases, 0 failures, 0 purity violations. stylua --check src tools lab integration clean. selene src tools lab integration reported 13 errors including assertions without messages. Rojo build of default, tests, VisualLab and PhysicsLab succeeded. lune run tools/check_ownership d49abe2 ff12fa1 --as c3 against P-004 flagged 7/16 paths including legacy Ships/VFX and reports/codexvfx.
+Submit the RTS camera, visual check update, selection and waypoint editor from current main on C3 paths. The old tip does not meet docs/15 camera requirements. Studio UNVERIFIED.

@@ -65,6 +65,8 @@ Manual Studio procedure for anything not run (numbered steps + expected observat
 1. Open TideWatchTests.rbxl and press Play. Check Output for T-01 after five seconds (median ≤20 ms).
 2. Press F6 for Narrows or F7 for Lee. Expect an OK acknowledgement within 0.5 seconds, changing M08 heading on Lee and rising RouteTrace progress. Tab twice opens the chart.
 
+3. Keep Play active for 120 seconds. Read [T-01] median absolute offset and absolute regression slope (<=20 ms and <5 ms/min). Repeat with 100 ms simulated latency for 120 seconds. Both runs are required.
+
 Untested items: Studio T-01, click editor and true device latency. Uses current C2 navigation stubs until their reviewed replacements land.
 Blockers (what, who can unblock, smallest next step): Codex B must independently review this branch against current main and record the exact tip per docs/15. Refresh before review if main advances.
 Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): none beyond docs/15.

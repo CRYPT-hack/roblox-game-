@@ -51,11 +51,25 @@ remotes.StateSnapshot.OnClientEvent:Connect(function(bytes)
 end)
 local echo = storage:WaitForChild("ClockProbe")
 local offsets = {}
-for i = 1, 21 do
+local epoch = now()
+local sx, sy, sxx, sxy, n = 0, 0, 0, 0, 0
+repeat
+	n += 1
 	local start = now()
 	local server = echo:InvokeServer()
-	offsets[i] = math.abs(server - (start + now()) / 2) * 1000
-	task.wait(0.2)
-end
+	local mid = (start + now()) / 2
+	local x, y = (mid - epoch) / 60, (server - mid) * 1000
+	offsets[n] = math.abs(y)
+	sx += x
+	sy += y
+	sxx += x * x
+	sxy += x * y
+	if start - epoch >= 120 then
+		break
+	end
+	task.wait(0.5)
+until false
 table.sort(offsets)
-print("[T-01] median absolute clock offset ms", offsets[11])
+local median = (offsets[math.ceil(n / 2)] + offsets[math.floor(n / 2) + 1]) / 2
+local drift = math.abs((n * sxy - sx * sy) / (n * sxx - sx * sx))
+print("[T-01] median ms", median, "drift ms/min", drift, "n", n, if median <= 20 and drift < 5 then "PASS" else "FAIL")

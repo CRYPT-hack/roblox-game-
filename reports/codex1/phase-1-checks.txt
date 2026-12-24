@@ -1,0 +1,166 @@
+$ git rev-parse HEAD
+018fd1d4ae4962f68ceda076c27844369e2a4151
+[exit 0]
+$ lune run tools/test
+PASS src/shared purity (23 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+100 s stream, dropped snapshots 200 p95 studs 0.01221669060478989
+PASS src/tests/unit/core/sim_service_live.spec.luau 10 Hz wire, 20 percent loss, jitter, shortest arc and hydration
+120 s, 2400 ticks. Identical bytes at 60 Hz, 30 Hz and irregular frames.
+PASS src/tests/unit/core/sim_service_live.spec.luau 120 s fixed simulation, catch-up limit and ship fault isolation
+G-02 1000/1000 expected codes, no exceptions
+PASS src/tests/unit/core/sim_service_live.spec.luau G-02 thousand rejected orders and rolling rate
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau explicit flat preset stays level regardless of server time
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+Lee worst crest change per stud from exposure 0.02726710 studs
+PASS src/tests/unit/physics/storm.spec.luau Lee exposure is continuous over all three edges and corners
+9604 grid and scalar heights bit-identical to M0 formula
+PASS src/tests/unit/physics/storm.spec.luau grid and scalar agree bitwise with M0 over time, mutable inputs and mixed shelter
+PASS src/tests/unit/physics/storm.spec.luau grid preserves per-cell fallback and counts
+Storm 1 period 8.002568 s
+Storm 2 period 6.199341 s
+Storm 3 period 5.062331 s
+PASS src/tests/unit/physics/storm.spec.luau storm spectrum, direction, intensity and measured periods
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+Mesh vs wave only: 21600 samples, p95 0.028221, max 0.042994 studs
+PASS src/tests/unit/render/Ocean.spec.luau 60 s synthetic sea interpolation at six moving samples
+PASS src/tests/unit/render/Ocean.spec.luau normal scroll preserves bytes and wraps without drift
+PASS src/tests/unit/render/Ocean.spec.luau normal tile repeats without changing geometry
+Ocean 7273 vertices, 14304 faces, 240 outer edges
+PASS src/tests/unit/render/Ocean.spec.luau ring winding, area and seam incidence
+PASS src/tests/unit/render/Ocean.spec.luau sampleGrid matches scalar vertices and fine probe
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/render/ShipGraphics.spec.luau all 22 mounts fall back to P-003 rest angles and no damage
+PASS src/tests/unit/render/ShipGraphics.spec.luau arc wrapping, invalid aims and faction paint
+PASS src/tests/unit/render/ShipGraphics.spec.luau distance bands resist threshold chatter
+PASS src/tests/unit/render/ShipGraphics.spec.luau optional hp and fires remain separate from ship pose
+PASS src/tests/unit/render/Waterline.spec.luau pose blends about resting draft without writing the simulation
+Fixture waterline x=0 n=3600 p95=0.15157 max=0.15363
+Fixture waterline x=700 n=3600 p95=0.21812 max=0.22621
+Fixture waterline x=2000 n=3600 p95=0.00000 max=0.00000
+PASS src/tests/unit/render/Waterline.spec.luau six waterline points on a moving broadside swell at three offsets
+PASS src/tests/unit/render/Waterline.spec.luau twenty fade probes agree with rendered triangle heights at all zooms
+PASS src/tests/unit/render/Waterline.spec.luau zoom cutoffs rescale in place and preserve indexes
+PASS src/tests/unit/visual/ChartProjection.spec.luau Halden Port is above Fork Buoy and east points right
+PASS src/tests/unit/visual/ChartProjection.spec.luau a zero-size viewport can resize and invalid updates leave the view unchanged
+PASS src/tests/unit/visual/ChartProjection.spec.luau drag, anchored zoom, center zoom and resize preserve the intended point
+PASS src/tests/unit/visual/ChartProjection.spec.luau map corners, landmarks and Lee route round-trip within 1e-6 studs
+PASS src/tests/unit/visual/FeedChart.spec.luau 60 s of feed positions stay on Fork to Lee at render time across model-free selection changes
+PASS src/tests/unit/visual/FrameStats.spec.luau empty window and first frame
+PASS src/tests/unit/visual/FrameStats.spec.luau nearest-rank p95 of 1..100 is 95
+PASS src/tests/unit/visual/FrameStats.spec.luau snapshot preserves the oldest-first eviction order at 10000 frames
+PASS src/tests/unit/visual/Selection.spec.luau store order selects C02 then M08 independently of models
+19 spec files, 0 failed, 0 purity violations
+[exit 0]
+$ stylua --check src tools lab integration
+
+[exit 0]
+$ selene src tools lab integration
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+$ rojo build default.project.json -o build/TideWatch.rbxl
+Building project 'TideWatch'
+Built project to TideWatch.rbxl
+[exit 0]
+$ rojo build tests.project.json -o build/TideWatchTests.rbxl
+Building project 'TideWatchTests'
+Built project to TideWatchTests.rbxl
+[exit 0]
+$ rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+[exit 0]
+$ rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl
+Building project 'PhysicsLab'
+Built project to PhysicsLab.rbxl
+[exit 0]
+$ lune run tools/check_ownership main HEAD --as c1
+OK c1 default.project.json
+OK c1 integration/check_i0.luau
+OK c1 src/client/Main.client.luau
+OK c1 src/client/Net/ClientStateStore.luau
+OK c1 src/server/Core/Navigation.luau
+OK c1 src/server/Core/OrderService.luau
+OK c1 src/server/Core/ReplicationService.luau
+OK c1 src/server/Core/Server.luau
+OK c1 src/server/Core/ShipRegistry.luau
+OK c1 src/server/Core/SimulationService.luau
+OK c1 src/server/Core/WeatherService.luau
+OK c1 src/server/Main.server.luau
+OK c1 src/shared/Sim/OrderRules.luau
+OK c1 src/shared/Sim/Runtime.luau
+OK c1 src/shared/Sim/Snapshot.luau
+OK c1 src/tests/studio/core/Probe.client.luau
+OK c1 src/tests/studio/core/clock_skew.server.luau
+OK c1 src/tests/studio/core/route_trace.server.luau
+OK c1 src/tests/unit/core/sim_service_live.spec.luau
+OK c1 tests.project.json
+20 changed paths, 0 violations as c1
+[exit 0]
+$ git diff --check main HEAD
+
+[exit 0]
+$ lune run lab/physics/check_course
+TideWatch PhysicsLab | TestCourse | 17 buoys
+Start_W          -120.000      0.000
+Start_E           120.000      0.000
+Straight_0          0.000      0.000
+Straight_500        0.000   -500.000
+Straight_1000       0.000  -1000.000
+Straight_1500       0.000  -1500.000
+Straight_2000       0.000  -2000.000
+Turn_1            229.610  -3154.328
+Turn_2            554.328  -2829.610
+Turn_3            554.328  -2370.390
+Turn_4            229.610  -2045.672
+Turn_5           -229.610  -2045.672
+Turn_6           -554.328  -2370.390
+Turn_7           -554.328  -2829.610
+Turn_8           -229.610  -3154.328
+Stop_W           -120.000  -3500.000
+Stop_E            120.000  -3500.000
+PASS lab data model | 25 scripts compiled | 17 distinct buoy positions | no terrain
+[exit 0]
+$ lune run integration/check_i0
+TideWatch server v0.1.0
+TideWatch client v0.1.0 (FakeStateFeed)
+PASS default place lighting, server remotes, fake feed, C3 palette, C4 ships, ocean, pose isolation and chart keys
+[exit 0]

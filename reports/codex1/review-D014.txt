@@ -1,0 +1,9 @@
+PASS headless | c2/M1-C2-04 fa99e27cd3c9dff6370e4d9cd6df2fb5a19b3b85 | main 1934dd4
+Independent checkout. Read the profile, plane fit, fixed substep and spring changes, stability, directional response and waterline specs.
+lune run tools/test -> 70 passes in 20 specs, no failures or purity violations.
+P-02 beam 0.969621 with lag 0.672017 s. P-03 0.420664 degrees after 50 s.
+V-01b 300 s headings 0,45,90, six points, worst gap 13.923701 studs and max roll 17.183874 degrees open, 5.973372 degrees at Lee waypoint 2. This does not establish the limit everywhere in the shelter.
+stylua --check src tools lab integration and selene src tools lab integration clean.
+rojo build default.project.json, tests.project.json, lab/visual/visual.project.json and lab/physics/physics.project.json with -o build/<place>.rbxl all succeeded.
+lune run tools/check_ownership main HEAD --as c2 -> 10 paths, 0 violations. git diff --check main HEAD clean.
+Studio six-point trace UNVERIFIED.

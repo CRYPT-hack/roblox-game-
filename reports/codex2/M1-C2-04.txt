@@ -1,0 +1,13 @@
+M1-C2-04 resubmission | c2/M1-C2-04 | base 1934dd4 | review required
+D-014 heave and pitch periods 3 s, damping 0.70. Roll unchanged. Profile drives spring and geometry expectations.
+lune run tools/test and lune run src/tests/unit/physics/export_seakeeping
+P-01 600 s, heave drift 0, roll 0 and pitch 0.
+P-02 500-stud wave, amp 4, direction 270, 120 s. Beam 0 deg 0.969621 amplitude and 0.672017 s lag. 45 and 90 deg 0.649016 and 0.381181.
+P-03 positive peak ratio 0.531622 to 0.531632, period 10.033 to 10.050 s, magnitude at 50 s 0.420664 deg.
+V-01b storm I=1, six hull samples for 300 s at 60 Hz, scale 1, actual fine-cell diagonal.
+Heading     open peak roll / max gap       Lee waypoint peak roll / max gap
+0             17.183874 / 13.923701             5.973372 / 4.659573
+45             8.531564 /  8.640060             2.954109 / 2.735980
+90             1.027790 / 10.731420             0.421050 / 3.737558
+Open water at (0,0) and LEE[2] at (-1931.5,0) meet the specified fixture limits. The limit is close. Another exploratory point at (-1920,0) gave 6.010158 deg beam-on, outside 6 deg. Retaining the required roll constants. No claim of a uniform bound over all locations and phases.
+Studio probes, real mesh and time synchronization UNVERIFIED.

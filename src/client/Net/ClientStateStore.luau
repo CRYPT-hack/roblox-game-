@@ -18,6 +18,18 @@ local function blend(a: any, b: any, f: number)
 	}
 end
 
+local function hermite(a: any, b: any, f: number, dt: number)
+	local p = blend(a, b, f)
+	local g = 1 - f
+	local u = f * g * g * dt * a.speed_sps
+	local v = -g * f * f * dt * b.speed_sps
+	local h = f * f * (3 - 2 * f)
+	local first, last = math.rad(a.heading_deg), math.rad(b.heading_deg)
+	p.x = lerp(a.pos.x, b.pos.x, h) + u * math.sin(first) + v * math.sin(last)
+	p.z = lerp(a.pos.z, b.pos.z, h) - u * math.cos(first) - v * math.cos(last)
+	return p
+end
+
 local function predict(ship: any, dt: number)
 	local p = blend(ship, ship, 0)
 	local turn = p.r_dps * dt
@@ -124,6 +136,21 @@ function Store.new(now: () -> number, tuning: any, initialWeather: any, version:
 		end
 		store.MissionEvent:Fire(event)
 	end
+	function store:hydrate(full: any)
+		if full.v ~= version then
+			return false
+		end
+		store:pushSnapshot(full.snapshot)
+		for _, route in full.routes do
+			store:pushRoute(route)
+		end
+		store:pushWeather(full.weather)
+		if missionSeq <= (full.missionSeq or 0) then
+			mission = full.mission
+			missionSeq = full.missionSeq or 0
+		end
+		return true
+	end
 	function store:getShipIds(): { string }
 		local ids = {}
 		for id in samples do
@@ -147,7 +174,7 @@ function Store.new(now: () -> number, tuning: any, initialWeather: any, version:
 					return blend(entry.state, entry.state, 0)
 				end
 				local prev = history[i - 1]
-				return blend(prev.state, entry.state, (t - prev.t) / (entry.t - prev.t))
+				return hermite(prev.state, entry.state, (t - prev.t) / (entry.t - prev.t), entry.t - prev.t)
 			end
 		end
 		local last = history[#history]

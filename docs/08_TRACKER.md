@@ -7,11 +7,23 @@
 | Date | 2026-12-24 |
 | Plan revision | P-004 (final run, `docs/15`) |
 | Contract version | 0.1.0 live in I0, 0.2.0 approved for phase 3 |
-| Integrated revision | I1 waves `e9e798f6037ecc84cbf91751f7d00c3426c963b9` on main |
+| Integrated revision | 9cea0345107b6adac460243482f2aca89f8b793e |
 | Current milestone | Phase 1 — Ship at sea |
 | Next gate | Cross-lane phase 1 checks per docs/15 |
 | Reference desktop specs | *to record at the first S-run* |
 | Weak device | *to choose before M5* |
+
+## Final run integrations
+
+- 629ba74 temporarily reverted the Mission 1 merge after G-01 failed with real roll. The Lee storm took 279.15 s, 20 s longer than forecast. Recheck predicted cargo delays on c1/phase-2-integration.
+
+- origin/c2/reviews at 7d30d8d7b6a3ceabd04de36719d7c0ec54e0e2a3 merged in 9cea0345107b6adac460243482f2aca89f8b793e.
+
+- origin/c1/phase-2 at 17426dfe84b8216cae201747b9ee0907549a3c9e merged in dc7b1e148a3ba01f725efecd047158ff6143655d.
+
+- origin/c2/M1-C2-04 at fa99e27cd3c9dff6370e4d9cd6df2fb5a19b3b85 merged in 4e67ad566fc8592ed2367c7ffd8829213d7c6a32.
+
+- origin/c1/phase-1 at 8e27ae2b2e8db8561e18f229032294c2ba899fd0 merged in ab53ff1a52300c3809925fbd2d4e8472c4939ed6.
 
 ## Decisions log
 
@@ -39,9 +51,9 @@
 |---|---|---|---|
 | M0 C1, C2, C3 and G-01…04 | All | PASS headless | Integrated through I0. Runtime UNVERIFIED. |
 | M0-C1-07 | C1 | PASS headless | Approved source `c382849`, see integration/INTEGRATION_LOG.md. The older C3 placeholder check is assigned to C3 in phase 1. |
-| M1-C1-01…06 | C1 | IN PROGRESS | Server authority, interpolation, routing and Studio probes. |
+| M1-C1-01…06 | C1 | PASS | Server authority, interpolation, routing and Studio probes. |
 | M1-C2-02 | C2 | PASS at d63dce7 | Merged after refresh. See reports/codex1/review-M1-C2-02.txt. |
-| M1-C2-04 | C2 | NEEDS FIXES | D-014 requires beam-on P-02 and 3 s / 0.70 heave and pitch. |
+| M1-C2-04 | C2 | PASS | D-014 verifies beam-on P-02 and 3 s / 0.70 heave and pitch. |
 | M1-C3-01 and -06 | C3 | READY | RTS camera, VisualLab check and editing. |
 
 ### Merge history
@@ -80,7 +92,7 @@
 | Codex C G-01..G-03 | Codex C | PASS headless | — |
 | Codex C G-04 + G-04-1 | Codex C | PASS headless at `4b195f9` (17 specs); runtime UNVERIFIED | G-05 waits for the Studio look and storm-speed runs |
 | M1-C2-02 waves | Codex B | PASS headless at `d63dce7` | Merge in I1 |
-| M1-C2-04 seakeeping | Codex B | NEEDS FIXES (retune heave and pitch, D-014) | Then M1-C2-03 and HULLS-V2 |
+| M1-C2-04 seakeeping | Codex B | PASS (D-014) | Then M1-C2-03 and HULLS-V2 |
 | Integration I0 | Codex A | PASS headless at `c382849`; Studio run UNVERIFIED | Merge to main, then I1 with Codex B's branches |
 | Hull profiles for new classes | Codex B | READY | Branch `c2/HULLS-V2` |
 

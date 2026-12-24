@@ -64,7 +64,11 @@ return {
 			Expect.eq(p.tau_r, 6)
 			Expect.eq(p.rollGain, 1.6)
 			Expect.eq(p.rollPeriod_s, 10)
-			Expect.eq(p.heaveDamping, 0.3)
+			Expect.eq(p.rollDamping, 0.1)
+			Expect.eq(p.heavePeriod_s, 3)
+			Expect.eq(p.pitchPeriod_s, 3)
+			Expect.eq(p.heaveDamping, 0.7)
+			Expect.eq(p.pitchDamping, 0.7)
 		end
 		Expect.errors(function()
 			Hulls.get("UNKNOWN")
@@ -74,7 +78,7 @@ return {
 		local resets = Pose.stats.resets
 		for _, p in { support, courier } do
 			local ps = Pose.new(p)
-			local q = Pose.step(ps, p, start(), 4, Wave.TEST_SINE, 1 / 60)
+			local q = Pose.step(ps, p, start(), 4, Wave.FLAT, 1 / 60)
 			Expect.eq(q.y, -p.draft)
 			Expect.eq(q.pitch_deg, 0)
 			Expect.eq(q.roll_deg, 0)

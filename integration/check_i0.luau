@@ -29,7 +29,14 @@ local lighting = dm:GetService("Lighting")
 assert(lighting.LightingStyle == rb.Enum.LightingStyle.Realistic, "Expected Realistic")
 assert(lighting.PrioritizeLightingQuality == false, "PrioritizeLightingQuality must be false")
 assert(dm.Workspace:GetAttribute("VisualLab") ~= true, "Unexpected lab flag")
-assert(client:GetAttribute("UseFakeFeed") ~= false, "I0 requires the fake feed")
+-- Live places opt in to server simulation. This isolated regression still
+-- drives the deterministic feed and has no network or physics engine.
+assert(
+	client:GetAttribute("UseFakeFeed") == false and dm.ServerScriptService.Server:GetAttribute("RunSimulation"),
+	"live mode missing"
+)
+client:SetAttribute("UseFakeFeed", true)
+dm.ServerScriptService.Server:SetAttribute("RunSimulation", false)
 
 f.load(dm.ServerScriptService.Server.Main)
 local remotes = dm.ReplicatedStorage.Remotes
@@ -46,10 +53,16 @@ local ships = dm.Workspace.ClientShips
 local renderer = f.load(client.App.Ships.ShipRenderer)
 local cf, pose = renderer.getVisualPose("M08")
 assert(cf == f.frames.M08 and math.abs(cf.Position.Z - 3214.3) < 0.01, "M08 launch pose")
-assert(pose.heave == 0, "Expected M0 flat sea")
+local heave = pose.heave
+assert(math.abs(heave) < math.huge, "Expected finite pose")
+local shared = dm.ReplicatedStorage.Shared
+local waves = f.load(shared.Ocean.WeatherWaves)
+	.paramsFor(f.load(shared.Contracts.SampleData).storm, f.load(shared.Config.MapRegions))
+local field = f.load(shared.Ocean.WaveField)
+assert(#waves.components == 3 and math.abs(field.heightAt(0, 0, 1, waves)) > 0.01, "production waves missing")
 pose.heave = 999
 local _, copy = renderer.getVisualPose("M08")
-assert(copy.heave == 0, "getVisualPose exposed mutable state")
+assert(copy.heave == heave, "getVisualPose exposed mutable state")
 
 -- G-04 uses class-specific models. Keep old palette checks on C3's
 -- actual placeholder, separately from checks on the live ship models.

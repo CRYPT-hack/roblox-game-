@@ -24,7 +24,10 @@
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "Server": {
-        "$path": "src/server"
+        "$path": "src/server",
+        "$attributes": {
+          "RunSimulation": true
+        }
       }
     },
     "StarterPlayer": {
@@ -32,7 +35,10 @@
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
         "Client": {
-          "$path": "src/client"
+          "$path": "src/client",
+          "$attributes": {
+            "UseFakeFeed": false
+          }
         }
       }
     }

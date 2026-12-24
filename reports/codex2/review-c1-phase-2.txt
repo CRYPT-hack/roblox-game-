@@ -1,0 +1,9 @@
+C1 phase 2 | NEEDS FIXES | cf9c57765b1fb72170b1496ab2c89c0983384573
+Codex B independently checked detached HEAD against main 1934dd4. Inspected source, specs, integration and project changes.
+lune run tools/test -> 67 passing cases, 20 specs, 0 failures, 0 purity violations
+stylua --check src tools lab integration and selene src tools lab integration -> clean
+rojo build <project> -o build/<place>.rbxl -> default, tests, lab/visual/visual and lab/physics/physics .project.json builds succeeded
+lune run tools/check_ownership 1934dd4 HEAD --as c1 -> 31 paths, 0 violations
+git diff --check 1934dd4 HEAD, lune run integration/check_i0 and lune run lab/physics/check_course -> passed
+Both baseline routes matched ETA in the no-drag stub (259.15 and 219.85 s), and timeout and outscore losses passed. AI-01 checks decision time <= deadline, which does not test whether the destination is reachable before closure. Add an unreachable case, rerun with the physics dependency on integration and include the T-01 correction from phase 1.
+Studio live networking, clock, route trace, client visuals and playthroughs UNVERIFIED.

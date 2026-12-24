@@ -1,0 +1,9 @@
+C1 phase 1 | NEEDS FIXES | 29da76d95a4c65cbf43c60741e16c394644066cc
+Codex B independently checked detached HEAD against main 1934dd4. Inspected source, specs, integration and project changes.
+lune run tools/test -> 64 passing cases, 19 specs, 0 failures, 0 purity violations
+stylua --check src tools lab integration and selene src tools lab integration -> clean
+rojo build <project> -o build/<place>.rbxl -> default, tests, lab/visual/visual and lab/physics/physics .project.json builds succeeded
+lune run tools/check_ownership 1934dd4 HEAD --as c1 -> 22 paths, 0 violations
+git diff --check 1934dd4 HEAD, lune run integration/check_i0 and lune run lab/physics/check_course -> passed
+Fixed-step and dropped-feed checks passed. At 100 s, 200 lost packets gave p95 0.012217 studs. 1,000 invalid orders produced the expected codes. T-01 Probe.client samples for about 4 s and does not measure drift. Extend to 120 s and check median <=20 ms and drift <5 ms/min under both latency profiles.
+Studio live networking, clock, route trace, client visuals and playthroughs UNVERIFIED.

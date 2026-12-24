@@ -2,7 +2,7 @@ local Quality = require("./Quality")
 local function new()
 	local used = {}
 	local drawn = {}
-	local limits = Quality.budgets[3]
+	local limits = Quality.budgets[2]
 	local frame = 0
 	local api = {}
 	function api.beginFrame(tier)

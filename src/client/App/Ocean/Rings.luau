@@ -3,8 +3,14 @@
 -- the finer layer, so there are no cracks or one-sided boundary vertices.
 local Rings = {}
 export type Vertex = { x: number, z: number, layer: number, sample: number, y: number }
-export type Grid =
-	{ step: number, half: number, side: number, heights: { number }, faces: { [number]: { { number } } } }
+export type Grid = {
+	step: number,
+	half: number,
+	side: number,
+	heights: { number },
+	scratch: { number },
+	faces: { [number]: { { number } } },
+}
 export type Layout = { vertices: { Vertex }, triangles: { { number } }, grids: { Grid }, scale: number }
 function Rings.scaleFor(distance: number): number
 	return if distance <= 800 then 1 elseif distance <= 1600 then 2 else 4
@@ -81,7 +87,10 @@ function Rings.new(core: number, margin: number?): Layout
 		local step = 8 * 2 ^ (layer - 1)
 		local half = cells * step / 2
 		local side = cells + 1
-		table.insert(grids, { step = step, half = half, side = side, heights = table.create(side ^ 2, 0), faces = {} })
+		table.insert(
+			grids,
+			{ step = step, half = half, side = side, heights = table.create(side ^ 2, 0), scratch = {}, faces = {} }
+		)
 		local inner = if layer == 1 then 0 else grids[layer - 1].half
 		for j = 0, cells do
 			local z = j * step - half
@@ -126,8 +135,26 @@ function Rings.cameraLayout(): Layout
 end
 
 function Rings.sample(layout: Layout, x: number, z: number, t: number, params: any, wave: any)
-	for _, grid in layout.grids do
-		wave.sampleGrid(x - grid.half, z - grid.half, grid.step, grid.side, grid.side, t, params, grid.heights)
+	for layer, grid in layout.grids do
+		local side, step = grid.side, grid.step
+		local x0, z0 = x - grid.half, z - grid.half
+		if layer == 1 then
+			wave.sampleGrid(x0, z0, step, side, side, t, params, grid.heights)
+			continue
+		end
+		-- Keep one coincident seam for the slope stencil. The interior
+		-- belongs to the finer ring and never contributes a vertex here.
+		local width = (grid.half - layout.grids[layer - 1].half) / step + 1
+		local function strip(i: number, j: number, nx: number, nz: number)
+			wave.sampleGrid(x0 + i * step, z0 + j * step, step, nx, nz, t, params, grid.scratch)
+			for row = 0, nz - 1 do
+				table.move(grid.scratch, row * nx + 1, (row + 1) * nx, (j + row) * side + i + 1, grid.heights)
+			end
+		end
+		strip(0, 0, side, width)
+		strip(0, side - width, side, width)
+		strip(0, width, width, side - 2 * width)
+		strip(side - width, width, width, side - 2 * width)
 	end
 	local level = params.seaLevelY
 	for _, p in layout.vertices do

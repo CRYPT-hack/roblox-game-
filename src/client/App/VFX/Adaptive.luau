@@ -7,10 +7,10 @@ local function setting()
 	local ok, name = pcall(function()
 		return UserSettings():GetService("UserGameSettings").SavedQualityLevel.Name
 	end)
-	return if ok then name else "Automatic"
+	return if ok and name ~= "Automatic" then name else "QualityLevel5"
 end
 function Adaptive.new()
-	local controller = Quality.new(setting())
+	local controller = Quality.new(Quality.startLevel(setting()))
 	local last
 	return function(dt, folder)
 		local q = controller:step(dt, setting)

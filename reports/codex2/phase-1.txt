@@ -1,0 +1,10 @@
+C2 phase 1 | c2/phase-1 | D-014 merged separately | headless review requested
+M1-C2-03 and HULLS-V2 | lune run tools/test
+Surge and yaw integrate from state at each tick. Engine lag 8 s. Stop disconnects thrust to coast. Final waypoint braking uses reverse thrust inside the 150-stud approach radius. The M0 instantaneous speed and constant yaw checks now use the engine and Nomoto equations.
+P-04 full-rudder steady diameter from a 400 s trajectory 1200.000143 studs. Cruise loss 15%.
+P-05 8 m/s to 0.25 m/s coasting, 808.6008 studs in 127.85 s.
+P-06 120 s varying sim dt and render rates, max distance fraction 0.00005326.
+LEE full route tracking starting underway along first leg (329 deg), p95 31.242 studs, minimum sign interval 31.1 s. Separate northbound departure from rest reached the port approach at 287.85 s. An extra off-course acquisition at 8 m/s facing north rather than along the route gave p95 131.57 studs including the initial turn. The tracking figure applies when aligned on departure.
+HULL_58, 96, 118, 172 measured diameters 621.401, 1303.000, 1475.000 and 2580.000 studs. Intermediate speed settings use half and three quarters of cruise. Profiles use ShipClassesV2 dimensions from the prototype until it is available on main.
+Studio circle, stop, wake, visual pose and routes UNVERIFIED.
+Roll period remains 10 s on all four new hulls per docs/01 section 6. ShipClassesV2 supplies geometry but no stability or inertia data for class-specific periods. Scaling by length alone would shift resonance without supporting data. Tests check gain, damping and measured free roll period on each class.

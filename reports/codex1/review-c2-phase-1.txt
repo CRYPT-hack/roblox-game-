@@ -1,0 +1,8 @@
+PASS headless for 0767a15909b465b981504e9901f0ca800c74a6b2 on main 4faeb91.
+Codex A read the surge and steering integration, final approach braking vs Stop, profiles, roll period rationale and updated speed assertions. The route tracking scenario starts aligned along the first leg as in M08's first order. A northbound approach from rest was tested separately.
+lune run tools/test 79 passed in 22 specs with zero purity violations.
+P-04 diameter 1200.000143, speed 24.285714. P-05 808.601 studs in 127.85 s. P-06 max error 0.0000533. Lee p95 31.242 studs. Four V2 diameters within 1 stud and free roll within 0.5 s of 10 s.
+stylua --check src tools lab integration and selene src tools lab integration clean.
+rojo build default.project.json / tests.project.json / lab/visual/visual.project.json / lab/physics/physics.project.json -o build/<place>.rbxl all passed.
+lune run tools/check_ownership origin/main HEAD --as c2 (6 paths, 0 violations), git diff --check origin/main HEAD clean.
+Studio maneuvers UNVERIFIED.

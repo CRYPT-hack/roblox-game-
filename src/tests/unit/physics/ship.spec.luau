@@ -9,12 +9,10 @@ local Pose = require("../../../shared/ShipPhysics/Seakeeping")
 local Mission = require("../../../shared/Config/Missions/STRAIT_01")
 local dt = require("../../../shared/Config/Tuning").SIM_DT_S
 local Types = require("../../../shared/Contracts/Types")
-local Sample = require("../../../shared/Contracts/SampleData")
-local Map = require("../../../shared/Config/MapRegions")
 
 local support = Hulls.get("HULL_84")
 local courier = Hulls.get("HULL_40")
-local calm = Weather.envAt(Sample.calm, Map, 0, 0, 0, 0)
+local calm = { intensity = 0, exposure = 1, speedLossFactor = 0, waveFrom_deg = 90 }
 local function start(): Types.PlanarState
 	local m = Mission.spawns.M08
 	return { x = m.pos.x, z = m.pos.z, heading_deg = m.heading_deg, u_sps = 0, r_dps = 0, throttle = 0, rudder = 0 }
@@ -103,7 +101,8 @@ return {
 			Expect.eq(index, j)
 			Expect.eq(packed(a), packed(Dynamics.step(s, again, calm, p, dt)))
 			Expect.eq(packed(s), original)
-			Expect.near(a.u_sps, p.cruise_sps, 1e-9)
+			local demanded = p.cruise_sps * (1 - math.exp(-dt / p.tau_engine))
+			Expect.near(a.u_sps, dt * demanded * (p.a + p.b * demanded), 1e-9)
 			Expect.truthy(math.abs(a.r_dps) <= 3 and a.heading_deg >= 0 and a.heading_deg < 360)
 		end
 	end,
@@ -113,10 +112,11 @@ return {
 		local east = { { x = 500, z = s.z } }
 		local c = Pilot.step(s, east, 1, "Cruise", courier)
 		local a = Dynamics.step(s, c, calm, courier, dt)
-		Expect.near(a.heading_deg, 0.14, 1e-9)
-		Expect.near(a.u_sps, 18 / 0.28, 1e-9)
+		Expect.truthy(a.r_dps > 0 and a.heading_deg >= 359.99)
+		Expect.near(a.heading_deg, 359.99 + 0.5 * dt * a.r_dps, 1e-9)
+		Expect.near(c.throttleTarget * courier.maxSpeed_sps, 18 / 0.28, 1e-9)
 		local fast = Pilot.step(s, east, 1, "Flank", courier)
-		Expect.near(Dynamics.step(s, fast, calm, courier, dt).u_sps, 22 / 0.28, 1e-9)
+		Expect.near(fast.throttleTarget * courier.maxSpeed_sps, 22 / 0.28, 1e-9)
 		local idle, index = Pilot.step(s, { { x = 150, z = s.z } }, 1, "Cruise", support)
 		Expect.eq(index, 0)
 		Expect.eq(idle.throttleTarget, 0)
@@ -153,7 +153,7 @@ return {
 			local turn = math.abs((nextState.heading_deg - s.heading_deg + 180) % 360 - 180)
 			Expect.truthy(turn <= 3 * dt + 1e-10)
 			peak = math.max(peak, math.abs(nextState.r_dps))
-			Expect.near(nextState.u_sps, 8 / 0.28, 1e-9)
+			Expect.truthy(nextState.u_sps <= support.cruise_sps + 1e-9)
 			s = nextState
 		end
 		error("M08 still sailing at 300 s")

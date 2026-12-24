@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Date | 2026-12-24 |
-| Plan revision | P-003 |
+| Plan revision | P-004 (final run, `docs/15`) |
 | Contract version | 0.1.0 (draft, not yet in code) |
 | Integrated revision | `6bd53c2` on `c1/M0-C1-01` (ad hoc; I0 still to run on `main`) |
 | Current milestone | M0 — Setup and contract |
@@ -23,6 +23,7 @@
 | 2026-12-14 | D-004 | Shared clock = `workspace:GetServerTimeNow()`; ships rendered 0.2 s behind; seakeeping evaluated at t_now | Hull and visible water use the same t, so the waterline stays matched |
 | 2026-12-14 | D-005 | Git + Rojo; one lab place per session; only C1 builds the integrated place | One writer per place file |
 | 2026-12-24 | D-012 (proposed) | Keep "Before the Strait Closes" as Mission 1, a logistics/tutorial mission; combat missions get new storyboards after P-004 | Keeps Omni's CIN-01/02 usable under D-009 |
+| 2026-12-24 | D-015 | Lanes review each other; Codex A merges and keeps this tracker; F-01 to F-11 in `docs/15` are final | The user asked for no further director reviews |
 | 2026-12-24 | D-014 | Heave and pitch springs: 3 s, 0.70. P-02 reference heading is beam-on. V-01 split into V-01a (sea) and V-01b (hull) | Director's original 0.5-stud waterline limit was impossible for a rigid hull |
 | 2026-12-24 | D-013 | Generated clips are published as GitHub Release assets, never in Git history | Keeps every agent's clone small |
 | 2026-12-23 | D-009 | Military-sim RTS with a Defilade-inspired isometric look; fictional weapons and factions; no gore | Creative director's decision |

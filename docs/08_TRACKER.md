@@ -71,7 +71,9 @@
 | CIN-02 teaser plan | Gemini Omni | PASS | Gameplay capture after M2 |
 | CIN-03 clips (11 × 10 s) | Gemini Omni | WAITING (upload) | User drops files in Downloads\\tidewatch-clips; Claude reviews and publishes to Release `media-clips-v1` |
 | Codex C G-01..G-03 | Codex C | PASS headless | — |
-| Codex C G-04 | Codex C | NEEDS FIXES (ocean blend for far ships) | Correction prompt sent 24 Dec |
+| Codex C G-04 + G-04-1 | Codex C | PASS headless at `4b195f9` (17 specs); runtime UNVERIFIED | G-05 waits for the Studio look and storm-speed runs |
+| M1 waves and seakeeping (M1-C2-02, -03, -04) | Codex B | GO | Production sea is still the flat M0 stub; blocks V-01 |
+| Integration I0 | Codex A | GO | Merge reports, C3 follow-ups and c4/G-04; keep c4's ShipRenderer on conflict |
 | Hull profiles for new classes | Codex B | READY | Branch `c2/HULLS-V2` |
 
 Status values: READY · IN PROGRESS · IN REVIEW · PASS · NEEDS FIXES · BLOCKED · UNVERIFIED · WAITING.

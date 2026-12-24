@@ -1,0 +1,206 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX 2 (same operator as C1, separate worktree and commits)
+Date (local, ISO): 2026-12-20
+Contract version used: 0.1.0
+Task IDs: M0-C2-01, M0-C2-02
+Branch: c2/M0-C2-01 then c2/M0-C2-02 (cumulative)
+Start revision (base SHA or snapshot name): 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 (origin/c1/M0-C1-06)
+Result revision (head SHA or snapshot name): cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+  M0-C2-01  26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 -> 01d0394a40d771040afd0139893857ff2657b98e
+  M0-C2-02  01d0394a40d771040afd0139893857ff2657b98e -> cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+Changed paths (one per line, A/M/D):
+A lab/physics/check_course.luau
+A lab/physics/client/Overhead.client.luau
+A lab/physics/physics.project.json
+A lab/physics/server/PhysicsLab.server.luau
+A src/shared/Ocean/Dependencies.luau
+A src/shared/Ocean/WaveField.luau
+A src/shared/Ocean/WeatherWaves.luau
+A src/shared/ShipPhysics/Autopilot.luau
+A src/shared/ShipPhysics/HullProfiles.luau
+A src/shared/ShipPhysics/Seakeeping.luau
+A src/shared/ShipPhysics/ShipDynamics.luau
+A src/tests/unit/physics/bench_wavefield.luau
+A src/tests/unit/physics/ocean.spec.luau
+A src/tests/unit/physics/ship.spec.luau
+
+Ownership check: lune run tools/check_ownership 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 cf6937a901e63d50ebd5b4277b8df08e2f2097a3 --as c2
+  Exit 0. 14 changed paths, 0 violations. Per-task checks also found no violations.
+  The original C1 worktree holds the read-only P-001 ownership.json from the planning archive. The ownership checks ran there with explicit SHAs in the shared Git object database. The C2 changes leave planner files, C1 and C3 paths and the integrated place untouched.
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/compare/26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0...cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+  Stubs https://github.com/CRYPT-hack/roblox-game-/tree/01d0394a40d771040afd0139893857ff2657b98e
+  Complete C2 drop https://github.com/CRYPT-hack/roblox-game-/tree/cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+  Local outputs include PhysicsLab.rbxl and TIDEWATCH-C2-M0-checks.txt. No place file was committed.
+
+Checks run (exact commands, in order):
+  After checking the stubs, git push -u origin c2/M0-C2-01 created the first branch. Final verification ran from work/tidewatch-c2 except checks 22–24 from work/naval-command-plan. See the checks transcript for all output.
+  1. git rev-parse c1/M0-C1-06
+  2. git rev-parse c2/M0-C2-01
+  3. git rev-parse HEAD
+  4. lune --version
+  5. selene --version
+  6. stylua --version
+  7. rojo --version
+  8. git diff --check 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+  9. git diff --name-status 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+  10. lune run tools/test
+  11. selene src/shared/Ocean src/shared/ShipPhysics
+  12. selene src/tests/unit/physics lab/physics
+  13. stylua --check src/shared/Ocean src/shared/ShipPhysics src/tests/unit/physics lab/physics
+  14. luau-analyze src/shared/Ocean src/shared/ShipPhysics src/tests/unit/physics
+  15. lune run src/tests/unit/physics/bench_wavefield
+  16. lune run src/tests/unit/physics/bench_wavefield
+  17. lune run src/tests/unit/physics/bench_wavefield
+  18. lune run src/tests/unit/physics/bench_wavefield
+  19. lune run src/tests/unit/physics/bench_wavefield
+  20. rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl
+  21. lune run lab/physics/check_course
+  22. lune run tools/check_ownership 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 01d0394a40d771040afd0139893857ff2657b98e --as c2
+  23. lune run tools/check_ownership 01d0394a40d771040afd0139893857ff2657b98e cf6937a901e63d50ebd5b4277b8df08e2f2097a3 --as c2
+  24. lune run tools/check_ownership 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 cf6937a901e63d50ebd5b4277b8df08e2f2097a3 --as c2
+  25. git ls-files *.rbxl
+  26. git status --porcelain
+  27. git push -u origin c2/M0-C2-02
+  28. git ls-remote origin refs/heads/c2/M0-C2-01 refs/heads/c2/M0-C2-02
+
+Results (expected vs actual, one line per check):
+  - 1. expected C1 dependency base | actual 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 | PASS
+  - 2. expected stub commit | actual 01d0394a40d771040afd0139893857ff2657b98e | PASS
+  - 3. expected cumulative C2 commit | actual cf6937a901e63d50ebd5b4277b8df08e2f2097a3 | PASS
+  - 4. expected C1 pinned version | actual lune 0.11.2 | PASS
+  - 5. expected C1 pinned version | actual selene 0.33.0 | PASS
+  - 6. expected C1 pinned version | actual stylua 2.7.0 | PASS
+  - 7. expected C1 pinned version | actual Rojo 7.8.1 | PASS
+  - 8. expected clean whitespace | actual exit 0, no output | PASS
+  - 9. expected only C2 paths | actual 14 additions | PASS
+  - 10. expected all tests and purity checks green | actual 29 tests including 11 physics cases in 8 total spec files, 21 shared modules scanned, 0 failures or violations | PASS
+  - 11. expected clean lint | actual 0 errors, 0 warnings, 0 parse errors | PASS
+  - 12. expected clean lint | actual 0 errors, 0 warnings, 0 parse errors | PASS
+  - 13. expected clean formatting | actual exit 0, no output | PASS
+  - 14. expected strict Luau analysis | actual exit 0, no output | PASS
+  - 15. expected 1,000,000 samples with three components | actual 0.751126 s | PASS
+  - 16. expected 1,000,000 samples with three components | actual 0.972879 s | PASS
+  - 17. expected 1,000,000 samples with three components | actual 0.770548 s | PASS
+  - 18. expected 1,000,000 samples with three components | actual 0.763974 s | PASS
+  - 19. expected 1,000,000 samples with three components | actual 0.767531 s | PASS
+  - 20. expected nonempty PhysicsLab place | actual 17,982 bytes | PASS
+  - 21. expected 17 distinct buoys, no terrain | actual 23 scripts compiled, 17 positions verified, no terrain | PASS
+  - 22. expected all changes owned by c2 | actual 9 changed paths, 0 violations as c2 | PASS
+  - 23. expected all changes owned by c2 | actual 5 changed paths, 0 violations as c2 | PASS
+  - 24. expected all changes owned by c2 | actual 14 changed paths, 0 violations as c2 | PASS
+  - 25. expected no tracked places | actual exit 0, no output | PASS
+  - 26. expected clean worktree | actual exit 0, no output | PASS
+  - 27. expected publish lab | actual created origin/c2/M0-C2-02 | PASS
+  - 28. expected both remote refs match | actual both SHAs verified | PASS
+  Individual check outcomes only. Independent review remains pending.
+
+Logs (relevant excerpts only, ≤ 40 lines):
+PASS src/shared purity (21 files)
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+8 spec files, 0 failed, 0 purity violations
+heightAt | 1000000 calls | 3 components | 0.751126 s | 751.13 ns/call | checksum 133707.458890657
+heightAt | 1000000 calls | 3 components | 0.972879 s | 972.88 ns/call | checksum 133707.458890657
+heightAt | 1000000 calls | 3 components | 0.770548 s | 770.55 ns/call | checksum 133707.458890657
+heightAt | 1000000 calls | 3 components | 0.763974 s | 763.97 ns/call | checksum 133707.458890657
+heightAt | 1000000 calls | 3 components | 0.767531 s | 767.53 ns/call | checksum 133707.458890657
+Building project 'PhysicsLab'
+Built project to PhysicsLab.rbxl
+PASS lab data model | 23 scripts compiled | 17 distinct buoy positions | no terrain
+14 changed paths, 0 violations as c2
+01d0394a40d771040afd0139893857ff2657b98e	refs/heads/c2/M0-C2-01
+cf6937a901e63d50ebd5b4277b8df08e2f2097a3	refs/heads/c2/M0-C2-02
+
+The reset warning is intentional. One test injects a 61-degree roll and a NaN in separate poses. Both resets are counted and the warning is emitted once. M0 weather produces flat water with zero speed loss. The optional test sine uses amplitude 2 studs, wavelength 357.1 studs, heading 270 degrees and phase 0. Its measured period falls within 8.00 ± 0.01 s.
+M08 started at rest at (0,3214.3), heading 0, with Cruise ordered at the first tick. At 20 Hz it reached the port threshold 40.90 s before closure. The test checks yaw at every step. These results describe M0 kinematics.
+
+Hull parameter table
+Parameter                        Unit                 HULL_84           HULL_40
+Length                           studs                300.000000        142.857143
+Beam                             studs                 50.000000         24.000000
+Draft                            studs                 16.071429          7.653061 *
+Mass                             tonnes              3000.000000        326.530612 *
+Stop / Slow / Half               studs/s              0/14.286/21.429   0/21.429/42.857
+Cruise / Flank                   studs/s              28.571/none       64.286/78.571
+Linear drag a                    1/s                   0.02               0.02 *
+Quadratic drag b                 1/stud                0.00112            0.00112 *
+Engine time constant             s                     8                  8 *
+Nomoto K                         1/stud                0.001666667        0.003500000
+Yaw time constant                s                     6                  6 *
+Nominal diameter 2/K             studs              1200.000            571.429
+Heave period / damping           s / ratio             6 / 0.30           6 / 0.30 *
+Pitch period / damping           s / ratio             6 / 0.30           6 / 0.30 *
+Roll period / damping            s / ratio            10 / 0.10          10 / 0.10 *
+Roll excitation gain             ratio                 1.6                1.6 *
+Turn speed loss reference        ratio                 0.15               0.15 *
+Cruise heel magnitude reference  degrees               3                  3 *
+M0 slew limit                    degrees/s             3                  3
+M0 arrival radius                studs               150                150
+M0 fixed pose Y                  studs               -16.071429          -7.653061 *
+
+Sample offsets in studs, ordered (starboard, forward)
+HULL_84  (0,135) (-22,70) (22,70) (-22,-70) (22,-70) (0,-135)
+HULL_40  (0,64.286) (-10.56,33.333) (10.56,33.333) (-10.56,-33.333) (10.56,-33.333) (0,-64.286) *
+* Provisional courier values. Draft and longitudinal offsets scale by 40/84. Transverse offsets scale by 24/50. Mass scales by (40/84)^2 times 24/50. The courier inherits M08 response data for now. Its 40 m length follows C1's conversion, rounded to 143 studs in the brief. Radius is 80 m per docs/05. Inverse-metre coefficients multiply by 0.28 to give inverse-stud coefficients. The stub stores response parameters without simulating drag, lag or dynamic buoyancy.
+
+Benchmark
+  Intel Core i7-13700HX, 16 cores / 24 logical processors, Windows 11 Home Single Language x64 10.0.26300, Lune 0.11.2.
+  Five fresh processes, each with 10,000 untimed warm-up calls and 1,000,000 timed heightAt calls. os.clock includes coordinate arithmetic and checksum addition over a 1,000 by 1,000 grid. Three synthetic sine components exercise the same scalar function.
+  Median 767.53 ns/call, range 751.13 to 972.88 ns/call. Identical checksum 133707.458890657.
+  This is the M0 cost baseline on this machine. M0 sets no performance threshold.
+
+Studio / runtime evidence:
+  - Ran in Studio: no. All Studio runtime behavior is UNVERIFIED.
+  - Recording(s): none
+  - Screenshots: none
+  - Two-client observations (networking tasks): n/a
+  - Profiler output (performance tasks): headless timings above. Studio graphics, frame percentiles, memory, network and server tick unmeasured.
+  - Lune deserialized the place, compiled all 23 scripts, ran the embedded server script in its data model, and verified positions to 0.01 stud, separation, anchoring, entry points and absence of terrain. The client camera was compiled only.
+Manual Studio procedure for anything not run (numbered steps + expected observation per step):
+  1. On c2/M0-C2-02 at cf6937a901e63d50ebd5b4277b8df08e2f2097a3, run rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl. Open build/PhysicsLab.rbxl in Studio, enable Explorer and Output, then press Play (F5).
+  2. Expect a north-up overhead chart with a 500-stud grid and "TideWatch PhysicsLab | TestCourse | 17 buoys" in Output. Verify no red Output errors. The background is static geometry. There should be no Terrain water, ship or integrated simulation.
+  3. Expand Workspace.TestCourse. Count 17 direct children, each with a decorative cap. In the overhead view find two green start markers, five white straight markers, eight amber turn markers and two red stop markers. Verify each buoy root's Position in Properties against the list below. All Y values are 0.
+  4. The straight runs north from the start midpoint every 500 studs for 2,000 studs. The turn markers are 600 studs from (0,-2600). Resize the window and verify both gates stay visible. Stop Play, repeat once and confirm 17 markers and no errors.
+
+Marker                  X          Z  (studs, rounded)
+Start_W          -120.000      0.000
+Start_E           120.000      0.000
+Straight_0          0.000      0.000
+Straight_500        0.000   -500.000
+Straight_1000       0.000  -1000.000
+Straight_1500       0.000  -1500.000
+Straight_2000       0.000  -2000.000
+Turn_1            229.610  -3154.328
+Turn_2            554.328  -2829.610
+Turn_3            554.328  -2370.390
+Turn_4            229.610  -2045.672
+Turn_5           -229.610  -2045.672
+Turn_6           -554.328  -2370.390
+Turn_7           -554.328  -2829.610
+Turn_8           -229.610  -3154.328
+Stop_W           -120.000  -3500.000
+Stop_E            120.000  -3500.000
+The start gate is centered on (0,0). Gate widths are 240 studs. The stop line at Z = -3500 is 300 studs north of the circle. Rotating the eight markers by 22.5 degrees prevents a duplicate at (0,-2000). These spacing and placement choices were unspecified.
+
+Untested items: Studio replication, overhead camera, appearance, Studio loading and real-time operation. M1 motion, weather and native-water work are outside this drop.
+Blockers (what, who can unblock, smallest next step): no C2 implementation blocker. The planner needs Studio observations for runtime verification. The remote had no main baseline at setup. C1 dependencies were available on the published task branch.
+Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): none. The task-specific 3 degree/s limit governs the stub despite the summary table's instant-turn wording. No changes to declarations.
+Handoff notes for other sessions:
+  - C1 and C3 can use c2/M0-C2-01 for stubs or c2/M0-C2-02 for stubs, benchmark and standalone lab. Both are stacked on the C1 task branch. Reconcile with the planner-approved baseline when it lands.
+  - Ocean/Dependencies.luau isolates the pure modules' C1 imports. Use WaveField.FLAT for M0 and WaveField.TEST_SINE only for explicit tests. WeatherWaves.paramsFor returns FLAT even with storm data. Both sampling APIs call heightAt.
+  - HullProfiles.get accepts HULL_84 and HULL_40. Sample offsets use starboard and forward keys. Seakeeping.step returns sea level minus draft and zero pitch and roll. Autopilot uses one-based destination indices, returns 0 on completion and leaves 0 idle. Throttle is normalized to the class maximum.
+  - No I0 integration or M1 work was started.
+Next task I would take (do not start until the planner says so): M1-C2-01 only after the planner sends "M1: GO" and I0 dependencies are ready.
+=== END REPORT ===

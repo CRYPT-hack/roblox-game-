@@ -2,11 +2,7 @@ local Registry = require("./ShipRegistry")
 local Orders = require("./OrderService")
 local Replication = require("./ReplicationService")
 local Weather = require("./WeatherService")
-local Mission = require("./MissionService")
-local Setbacks = require("./SetbackService")
 local Sim = {}
-Sim.event = Mission.event
-Sim.begin = Mission.begin
 Sim.__index = Sim
 Sim.route = Replication.route
 Sim.snapshot = Replication.snapshot
@@ -18,7 +14,6 @@ function Sim.new(d, epoch, options)
 	local self = setmetatable({
 		d = d,
 		epoch = epoch,
-		openedAt = epoch,
 		tick = 0,
 		time = epoch,
 		acc = 0,
@@ -33,17 +28,15 @@ function Sim.new(d, epoch, options)
 		mission = { score = { BLUE = 0, RED = 0 }, zones = {}, controlledTeam = "BLUE" },
 	}, Sim)
 	Registry.load(self)
-	self.decisions = {}
-	self.deadline = epoch + 20 + self.config.closesAt_s
+	self.mission.started = { startServerTime = epoch }
 	self.mission.loaded = {
 		missionId = self.config.missionId,
 		briefing = self.config.briefing,
 		zones = self.config.zones,
 		routes = self.config.routes,
-		straitClosesAt = self.deadline,
+		straitClosesAt = epoch + self.config.closesAt_s,
 	}
 	self.weather = Weather.at(self)
-	self:event("MissionLoaded", self.mission.loaded)
 	return self
 end
 
@@ -56,23 +49,14 @@ end
 function Sim:canOrder(_ship)
 	return self.mission.ended == nil
 end
-function Sim:accepted(_ship, owner)
-	if owner ~= "AI" then
-		self:begin()
-	end
-end
+function Sim:accepted(_ship, _owner) end
 
 local function advanceShip(self, s, dt)
 	local d = self.d
 	local p = s.planar
 	local env = d.waves.envAt(self.weather, d.map, p.x, p.z, p.heading_deg, self.time)
-	local speed, grounded = Setbacks.update(self, s, env)
-	local control, index = d.pilot.step(p, s.route, s.index, speed, s.profile)
+	local control, index = d.pilot.step(p, s.route, s.index, s.speed, s.profile)
 	local nextState = d.dynamics.step(p, control, env, s.profile, dt)
-	if grounded then
-		nextState = table.clone(p)
-		nextState.u_sps, nextState.r_dps = 0, 0
-	end
 	assert(
 		math.abs(nextState.x) < math.huge
 			and math.abs(nextState.z) < math.huge
@@ -102,17 +86,6 @@ function Sim:step()
 	local dt = self.d.tuning.SIM_DT_S
 	self.tick += 1
 	self.time = self.epoch + self.tick * dt
-	if self.mission.ended then
-		Replication.step(self)
-		return
-	end
-	if not self.startTick and self.time - self.openedAt >= 20 then
-		self:begin()
-	end
-	self.weather = Weather.at(self)
-	if self.tick % (self.d.tuning.SIM_HZ * self.d.tuning.WEATHER_INTERVAL_S) == 0 then
-		self.emit("WeatherChanged", self.weather)
-	end
 	for _, id in self.ids do
 		local s = self.ships[id]
 		if not s.destroyed then
@@ -127,7 +100,6 @@ function Sim:step()
 			end
 		end
 	end
-	Mission.step(self)
 	Replication.step(self)
 end
 

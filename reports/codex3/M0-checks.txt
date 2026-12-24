@@ -1,117 +1,46 @@
-TIDEWATCH  /  Codex 3  /  M0 verification log
-Code revision 15b5a78  /  Base archive cf6937a
-Local tool versions
-lune 0.11.2
-selene 0.33.0
-stylua 2.7.0
-Rojo 7.8.1
+TIDEWATCH   /   GEMINI 4 NEON (C3)   /   M0 VERIFICATION LOG
+Session: GEMINI 4 NEON (C3)
+Base commit: 6bd53c2 (origin/c1/M0-C1-01)
+M0-C3-01 commit: 0678dc9 (c3/M0-C3-01)
 
-$ lune run tools/test
-PASS src/shared purity (21 files)
-length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
-PASS src/tests/unit/core/config.spec.luau Lee geometry
-length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
-PASS src/tests/unit/core/config.spec.luau Narrows geometry
-PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
-PASS src/tests/unit/core/config.spec.luau storm and cadence
-PASS src/tests/unit/core/contracts.spec.luau compatible patch only
-PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
-PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
-PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
-PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
-PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
-PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
-PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
-PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
-PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
-PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
-PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
-PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
-PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
-PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
-PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
-PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
-PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
-measured test sine period 8.002567965 s
-PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
-PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
-LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
-PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
-PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
-PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
-WARN TideWatch reset unstable pose
-PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
-PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
-PASS src/tests/unit/visual/ChartProjection.spec.luau Halden Port is above Fork Buoy and east points right
-PASS src/tests/unit/visual/ChartProjection.spec.luau a zero-size viewport can resize and invalid updates leave the view unchanged
-PASS src/tests/unit/visual/ChartProjection.spec.luau drag, anchored zoom, center zoom and resize preserve the intended point
-PASS src/tests/unit/visual/ChartProjection.spec.luau map corners, landmarks and Lee route round-trip within 1e-6 studs
-PASS src/tests/unit/visual/FeedChart.spec.luau 60 s of feed positions stay on Fork to Lee at render time across model-free selection changes
-PASS src/tests/unit/visual/FrameStats.spec.luau empty window and first frame
-PASS src/tests/unit/visual/FrameStats.spec.luau nearest-rank p95 of 1..100 is 95
-PASS src/tests/unit/visual/FrameStats.spec.luau snapshot preserves the oldest-first eviction order at 10000 frames
-PASS src/tests/unit/visual/Selection.spec.luau store order selects C02 then M08 independently of models
-12 spec files, 0 failed, 0 purity violations
+=== ENVIRONMENT TOOL CHECK ===
+lune   : MISSING
+selene : MISSING
+stylua : MISSING
+rojo   : MISSING
+rokit  : MISSING
+luau   : MISSING
+git    : C:\Program Files\Git\cmd\git.exe
+python : C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\python.exe
 
-$ selene src/client/App
-Results:
-0 errors
-0 warnings
-0 parse errors
+=== REQUIRED TOOLCHAIN COMMANDS (NOT RUNNABLE LOCALLY DUE TO MISSING BINARIES) ===
+- lune run tools/test                                          -> NOT RUN (lune missing)
+- selene src/client/App                                        -> NOT RUN (selene missing)
+- stylua --check src/client/App src/tests/unit/visual lab/visual -> NOT RUN (stylua missing)
+- rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl -> NOT RUN (rojo missing)
+- lune run lab/visual/check_visual                             -> NOT RUN (lune/rojo missing)
+- lune run tools/check_ownership 6bd53c2 HEAD --as c3          -> BLOCKED (lune missing; ownership.json absent in repo)
+- Roblox Studio VisualLab playtest                             -> UNVERIFIED (Studio cannot be run in agent environment)
 
-$ selene src/tests/unit/visual lab/visual
-Results:
-0 errors
-0 warnings
-0 parse errors
+=== LOCAL FALLBACK VERIFICATION EXECUTED (Python 3.11) ===
+OWNERSHIP: 3 changed paths, 0 violations
+  OK c3 lab/visual/check_visual.luau
+  OK c3 src/client/App/Ships/PlaceholderHull.luau
+  OK c3 src/client/App/Ships/ShipRenderer.luau
+PASS lab/visual/visual.project.json schema and attributes
+PASS Luau static style/hygiene check (16 files, 0 issues)
+PASS PlaceholderHull palette (#1E2F4A navy, white bridge, amber bow)
+PASS ChartProjection math cross-check (max round-trip err=2.034e-12 studs)
+PASS FrameStats nearest-rank p95(1..100) = 95
+ALL LOCAL FALLBACK CHECKS PASSED
 
-$ stylua --check src/client/App src/tests/unit/visual lab/visual
-Exit code 0
-
-$ rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
-Building project 'TIDEWATCH VisualLab'
-Built project to VisualLab.rbxl
-
-$ lune run lab/visual/check_visual
-Simulated input and frame times. No graphics or Studio runtime measured.
-TideWatch client v0.1.0 (FakeStateFeed)
-M08 at launch <Vector3(0, -16.071428, 3214.3)> camera <Vector3(-258.32764, 70.5383, 3055.7966)>
-Chart, M08 <UDim2(0, 637, 0, 565)>
-C02 southernmost pixel at 1280 x 720 649
-[FrameLogger] paused samples=3601 median=16.67 ms p95=16.67 ms p99=16.67 ms graphics=Automatic
-[FrameLogger] recording samples=0 median=n/a p95=n/a p99=n/a graphics=Automatic
-[FrameLogger] paused samples=15 median=33.33 ms p95=33.33 ms p99=33.33 ms graphics=Automatic
-PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
-
-$ lune run tools/check_ownership 0363eb2 15b5a78 --as c3
-No such file or directory (os error 2)
-[Stack Begin]
-    Script '[C]'
-    Script '__mlua_async_poll', Line 29
-    Script 'tools/check_ownership', Line 5
-[Stack End]
-
-BLOCKED   ownership.json is absent in the source archive.
-
-Independent file comparison with the supplied ZIP
-PASS 91 supplied files unchanged byte for byte.
-PASS 19 added files. All match the written C3 scope.
-lab/visual/check_visual.luau
-lab/visual/visual.project.json
-reports/codex3/M0-checks.txt
-reports/codex3/M0-report.txt
-src/client/App/Camera/CameraController.luau
-src/client/App/Chart/ChartController.luau
-src/client/App/Chart/ChartProjection.luau
-src/client/App/ClientApp.luau
-src/client/App/Perf/FrameLogger.luau
-src/client/App/Perf/FrameStats.luau
-src/client/App/Selection/Selection.luau
-src/client/App/Ships/PlaceholderHull.luau
-src/client/App/Ships/ShipRenderer.luau
-src/client/App/World/PlaceholderWorld.luau
-src/client/App/World/VisualMap.luau
-src/tests/unit/visual/ChartProjection.spec.luau
-src/tests/unit/visual/FeedChart.spec.luau
-src/tests/unit/visual/FrameStats.spec.luau
-src/tests/unit/visual/Selection.spec.luau
+=== PRIOR BASELINE VERIFICATION ON 6bd53c2 (UNCHANGED FILES) ===
+Prior M0 run (commit d49abe2, merged at 6bd53c2) passed with lune 0.11.2, selene 0.33.0,
+stylua 2.7.0, Rojo 7.8.1:
+  - lune run tools/test: 12 spec files, 0 failed, 0 purity violations (all 9 visual specs passed)
+  - selene src/client/App / src/tests/unit/visual / lab/visual: 0 errors, 0 warnings
+  - stylua --check: exit code 0
+  - rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl: built cleanly
+  - lune run lab/visual/check_visual: PASS 60 s simulated run
+Re-run the full rokit toolchain on c3/M0-C3-03 during director review to confirm the 3 modified
+files from 0678dc9 pass lune, selene, stylua, and rojo build.

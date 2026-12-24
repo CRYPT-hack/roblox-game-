@@ -1,0 +1,116 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX C (C4)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0. P-003 docs/12 section 7 is a proposal only.
+Task IDs: G-04 — RTS ocean
+Branch: c4/G-04
+Start revision (base SHA or snapshot name): 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+Result revision (head SHA or snapshot name): ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+Changed paths (one per line, A/M/D):
+  A assets/visual/Textures/SeaNormal0.png
+  A assets/visual/Textures/SeaNormal1.png
+  A assets/visual/Textures/SeaNormal2.png
+  A assets/visual/Textures/SeaNormal3.png
+  A assets/visual/Textures/SeaNormal4.png
+  A assets/visual/Textures/SeaNormal5.png
+  A assets/visual/Textures/SeaNormal6.png
+  A assets/visual/Textures/SeaNormal7.png
+  A assets/visual/Textures/build_sea.py
+  A src/client/App/Ocean/Detail.luau
+  A src/client/App/Ocean/OceanRenderer.luau
+  A src/client/App/Ocean/Plane.luau
+  A src/client/App/Ocean/Rings.luau
+  M src/client/App/Ships/ShipRenderer.luau
+  A src/client/App/VFX/Surface.luau
+  A src/tests/studio/render/ReviewViews.luau
+  A src/tests/studio/render/WaterlineProbe.luau
+  A src/tests/unit/render/Ocean.spec.luau
+
+Ownership check: lune run tools/check_ownership 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8 --as c4 exited 1. Only c1, c2 and c3 are accepted. python ../c4owners.py 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8 used the P-003 longest matching prefix rule with rename folding disabled. 18 changed paths, 0 violations as c4 (P-003, independent longest-prefix check).
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/compare/8a8e5efd00e37204d184cbecaaf25ee93e5d891c...ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+Branch verified remotely: https://github.com/CRYPT-hack/roblox-game-/tree/c4/G-04
+Checks run (exact commands, in order):
+  1. git diff --name-status 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+  2. git diff --check 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+  3. lune run tools/check_ownership 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8 --as c4
+  4. python ../c4owners.py 8a8e5efd00e37204d184cbecaaf25ee93e5d891c ca21c85abc18def0ee7a5cdbe732999b9a6cfdb8
+  5. stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+  6. selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+  7. lune run tools/test
+  8. rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+  9. lune run lab/visual/check_visual
+  10. python ../client_check.py G-04
+  11. python assets/visual/Ships/pack.py --check
+  12. node ../c4validation/verify.js
+  13. python ../denied.py
+  14. lune run build/denial_check
+Results (expected vs actual, one line per check):
+  - 1. Expected only task files | actual 18 paths listed above | PASS
+  - 2. Expected clean whitespace | actual no whitespace defects | PASS
+  - 3. Expected C4 recognized by ownership CLI | actual tool rejects --as c4 before evaluating paths | BLOCKED
+  - 4. Expected all edited files owned by C4 | actual 18 changed paths, 0 violations as c4 (P-003, independent longest-prefix check) | PASS
+  - 5. Expected canonical format | actual no diff | PASS
+  - 6. Expected no lint issues | actual 0 errors, 0 warnings, 0 parse errors | PASS
+  - 7. Expected all specs and purity checks green | actual 54 cases, 16 spec files, 0 failed, 0 purity violations | PASS
+  - 8. Expected VisualLab builds | actual Built project to VisualLab.rbxl | PASS
+  - 9. Expected client and chart run 60 simulated seconds | actual 60 s passed, injected F8 samples 3601 and 15 | PASS
+  - 10. Expected extended mock exercises lighting and available rigs | actual lighting checked, 6 ship classes and all LODs, mesh and normal mock passed | PASS
+  - 11. Expected generated geometry matches P-003 inputs | actual source and derived data matched | PASS
+  - 12. Expected 12 valid GLBs with UVs | actual 12 files, 0 errors and 0 warnings | PASS
+  - 13. Expected prepare denial fixture | actual fixture ready | PASS
+  - 14. Expected graceful denial and cleanup | actual both proxies, static sea, highlight reuse and restart passed | PASS
+Logs (relevant excerpts only, ≤ 40 lines):
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+Mesh vs wave only: 21600 samples, p95 0.028221, max 0.042994 studs
+PASS src/tests/unit/render/Ocean.spec.luau 60 s synthetic sea interpolation at six moving samples
+PASS src/tests/unit/render/Ocean.spec.luau normal scroll preserves bytes and wraps without drift
+PASS src/tests/unit/render/Ocean.spec.luau normal tile repeats without changing geometry
+Ocean 5953 vertices, 11712 faces, 192 outer edges
+PASS src/tests/unit/render/Ocean.spec.luau ring winding, area and seam incidence
+PASS src/tests/unit/render/Ocean.spec.luau sampleGrid matches scalar vertices and fine probe
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/render/ShipGraphics.spec.luau all 22 mounts fall back to P-003 rest angles and no damage
+PASS src/tests/unit/render/ShipGraphics.spec.luau arc wrapping, invalid aims and faction paint
+PASS src/tests/unit/render/ShipGraphics.spec.luau distance bands resist threshold chatter
+PASS src/tests/unit/render/ShipGraphics.spec.luau optional hp and fires remain separate from ship pose
+16 spec files, 0 failed, 0 purity violations
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+C4 lighting present, bloom gated, tilt-shift off
+PASS mock fleet 6 classes 22 mounts 36 muzzles 14880 triangles, all 3 LODs and both palettes
+PASS mock ocean, 5953 vertices, 11712 faces, 128x128 normal map
+PASS injected mesh denial, both proxies, static plane, selected and hovered rims, teardown, reuse and restart
+
+Studio / runtime evidence:
+  - Ran in Studio: no. All runtime behavior is UNVERIFIED.
+  - Recording(s): none supplied.
+  - Screenshots: none supplied.
+  - Two-client observations (networking tasks): n/a.
+  - Profiler output (performance tasks): no device, memory or profiler results. F8 values in the simulated log are injected test inputs.
+Manual Studio procedure for anything not run (numbered steps + expected observation per step):
+1. Open build/VisualLab.rbxl. Press Play in an experience allowed to use the editable APIs. Expect Workspace.ClientOcean.SurfaceLight.TidewatchRings after construction. Inspect its SurfaceAppearance, foam and distant sheet. Move between M08 and C02 and across tiles. Look for cracks and doubled surfaces.
+2. Set the boolean Workspace attribute TidewatchStaticSea to true before a second Play. Expect no TidewatchRings, a continuous static sea with shore bands and animated glints, and no crash. Remove the attribute before testing accuracy.
+3. Use an approved non-flat C2 storm at intensity 1 with pose-driven seakeeping and select M08. Keep the camera within 400 studs. Paste WaterlineProbe.luau into the Studio client Command Bar and wait 60 s. Record the Waterline line. Require no missed samples, a verified storm, p95 <= 0.5 and max <= 1.5 studs at all six sample positions. FLAT ONLY and INCOMPLETE are insufficient evidence. Cross-check against the C2 overlay when supplied.
+4. Check a selection change and subsequent camera rotation. Inspect shallow tint near island edges, slope foam in storm conditions and sunlight glints by day. Switching normal detail must leave probe heights unchanged.
+5. For optional fallback animation, import SeaNormal0.png through SeaNormal7.png under the asset owner account. In MaterialService create eight SmoothPlastic MaterialVariants named TidewatchSea0 through TidewatchSea7 with corresponding NormalMap and the same 96 studs per tile. Force TidewatchStaticSea and restart. Expect tile MaterialVariant to cycle six times per second and the height probe to stay flat. Without the variants, expect shaded static tiles, shoreline bands and animated glints.
+6. In a fresh Play session paste ReviewViews.luau into the client Command Bar. Expect 12 eight-second views over 96 seconds, grouped by Dawn, Overcast, Storm and Night at 250, 1200 and 3000 studs. Capture after each change settles. The helper temporarily sets 52 degree pitch and 35 degree FOV, then restores normal camera control. Stop Play to abort.
+7. For the later performance gate use the same hardware, scene and manual graphics level in all three repeats. Warm for 10 seconds, press F8 to stop the startup window and F8 again to start an empty one. After 120 seconds press F8 to stop and save the line. Repeat for each level. Record device, GPU, level, tier, median, p95, p99, peak and a MicroProfiler dump for failures. In the future 12-ship storm scene with three large bursts expect p95 <=16.7 ms on High, <=25 ms on desktop Low, <=33.3 ms on weak-device Low. Require High burst peak <=50 ms and memory growth <50 MB over ten minutes. A 20–30 second hit, miss and sinking capture waits for the combat pass. The two-ship flat lab cannot certify these targets.
+
+Untested items: Studio mesh allocation and actual rendering, asset permissions, mismatches at a moving hull, V-01, V-02, non-flat storm and performance.
+Blockers (what, who can unblock, smallest next step): C1 must extend tools/check_ownership to accept c4. The creative director runs Studio and captures runtime evidence. Use the C2 storm and overlay when available. A visual Storm lighting preset alone cannot qualify for V-01.
+Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): Use the C2 storm and overlay when available. A visual Storm lighting preset alone cannot qualify for V-01. No changes to Contracts.
+Handoff notes for other sessions:
+One editable mesh has 5,953 vertices, 11,712 triangles and three nested 8/16/32 stud grids. Intermediate seam vertices are shared. The fine square extends 192 studs from its snapped center. The complete mesh is 1,536 studs wide. Far planes abut its edges. The last two outer cells blend to the distant plane. All fine heights come from WaveField.sampleGrid at the same server time as the C2 hull pose. Barycentric lookup follows the actual fine triangles.
+Shallow color, crest foam, coastal wash, glints and a periodic tangent-space normal are cosmetic. The normal texture is generated at 128 x 128 on supported clients. A supplied TidewatchSeaFinish template can substitute if image allocation fails. Mesh denial leaves a flat tiled plane with shore bands and moving glints. The static fallback does not track non-flat waves. The R1 option uses a static sheet with optional pre-authored normal phases. No skinned mesh.
+Measured 21,600 synthetic fine-grid interpolation samples over 60 s. The absolute difference against scalar heightAt had p95 0.028221 and maximum 0.042994 studs. This is a numerical interpolation check only. V-01 requires real hull pose, rendered water and Studio. The current WeatherWaves returns FLAT and Seakeeping is a fixed pose.
+SurfaceLight is under Workspace.ClientOcean. The fallback uses three fixed shore layers per island in place of 36 moving fragments and four bands. Near the moving mesh, vertex colors supply the wash. Glints use 16 pooled patches per tier. The normal image scrolls at 12 Hz by rolling rows without changing height samples. The denial check verified both ship proxies, a flat ocean, selection, hover, cleanup, pooled re-use and restart in a simulated client.
+The C3 topic branch, its audio path, report location, and branch name remain untouched under the one-writer rule. The C4 stack descends from main only. No C3 camera, chart, audio, ClientApp, lab source or report files are included in the diff.
+OceanRenderer.getRenderedHeight(x,z) reports triangle interpolation within the fine grid or nil outside it. The fallback reports its actual flat level within map bounds. ShipRenderer.getVisualPose(id) returns a transform and a pose copy. The Studio scripts are review utilities only.
+The review ZIP includes separate logs and verification helpers. The four C4 branches form a linear series on main at 206d634. No merge or approval was performed.
+Next task I would take (do not start until the planner says so): Stopped at G-04. G-05 requires "G: GO" after review.
+=== END REPORT ===

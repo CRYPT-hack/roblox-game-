@@ -2,6 +2,8 @@
 
 Rev. P-003, 23 Dec 2026. **Direction changed (D-009):** TIDEWATCH is now a naval military-sim RTS with a Defilade-inspired isometric look; see `docs/11_REPO_REVIEW_2026-12-23.md` §4. This file is the single answer to "which agent owns this?". Path-level ownership is in `ownership.json`. Task-level ownership is in `docs/05_TASKS.md`. If anything conflicts, `ownership.json` wins and the director fixes this file.
 
+**Reviews now follow `docs/15_FINAL_RUN.md`: the lanes review each other and Codex A merges.**
+
 ## The team
 
 | Agent | Role | Lane | Responsibility | Owns (only writer) | Never edits |

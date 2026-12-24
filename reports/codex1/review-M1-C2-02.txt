@@ -1,0 +1,6 @@
+M1-C2-02 | PASS previously granted by director in docs/08 for d63dce7eda795464ec26986e2f189217f5fb76f4
+Codex A integration verification. This is a rerun of that external decision. The same chat previously authored the wave change, so no new self-approval is claimed.
+Checked out d63dce7 separately. Read diff e622e00..d63dce7. The original tip predates I0. Refreshed with main 3dcce700a352baf11a6fa39d72de2dfa3a6bcddb as a198363b01f5c48f0b90920c232efeebf61f8712. All six changed files are unchanged from the approved source. No conflict.
+On both trees ran lune run tools/test (42 / 61 tests, zero failures and purity violations), stylua --check src tools lab integration and selene src tools lab integration (clean). Rojo build default.project.json, tests.project.json, lab/visual/visual.project.json and lab/physics/physics.project.json to build/{TideWatch,TideWatchTests,VisualLab,PhysicsLab}.rbxl all succeeded.
+lune run tools/check_ownership 3dcce70 a198363 --as c2 returned 6 paths, 0 denied. git diff --check clean.
+lune run src/tests/unit/physics/bench_grid and bench_wavefield on refreshed tree gave 8.070085 ms per 8523 points, 1576.16 ns/scalar. Heights bit-identical. Periods 8.002568, 6.199341, 5.062331 s. Exposure change 0.02726710 stud. Default place startup passed headless. Studio UNVERIFIED.

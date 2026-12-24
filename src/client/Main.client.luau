@@ -43,7 +43,7 @@ local function startNet()
 		return store, orders
 	end
 
-	-- M0 live mode is a passive store. Never invoke an unbound GetFullState.
+	local snapshot = require(sim:WaitForChild("Snapshot"))
 	local store = require(net:WaitForChild("ClientStateStore")).new(now, tuning, contracts.SampleData.calm, version)
 	local remotes = storage:WaitForChild("Remotes")
 	local order = remotes:WaitForChild("Order") :: RemoteEvent
@@ -55,7 +55,7 @@ local function startNet()
 		remote.OnClientEvent:Connect(handler)
 	end
 	listen("StateSnapshot", function(data)
-		store:pushSnapshot(data)
+		store:pushSnapshot(snapshot.unpack(data))
 	end)
 	listen("RouteChanged", function(data)
 		store:pushRoute(data)
@@ -69,7 +69,21 @@ local function startNet()
 	listen("OrderResult", function(data)
 		orders:receive(data)
 	end)
-	warn("WARN TideWatch M0 live store has no server simulation")
+	local full = remotes:WaitForChild("GetFullState") :: RemoteFunction
+	task.spawn(function()
+		for _ = 1, 3 do
+			local ok, state = pcall(function()
+				return full:InvokeServer()
+			end)
+			if ok and state then
+				store:hydrate(state)
+				return
+			end
+			task.wait(1.1)
+		end
+		warn("WARN TideWatch initial sync failed")
+	end)
+	print("TideWatch client v" .. version .. " (authoritative simulation)")
 	return store, orders
 end
 

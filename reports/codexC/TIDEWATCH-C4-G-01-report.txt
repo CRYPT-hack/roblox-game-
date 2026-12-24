@@ -1,0 +1,71 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX C (C4)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0. P-003 docs/12 section 7 is a proposal only.
+Task IDs: G-01 — Render baseline
+Branch: c4/G-01
+Start revision (base SHA or snapshot name): 206d634403c84d1b2a3a84894a4f81a7af1690c9
+Result revision (head SHA or snapshot name): 732f80fb078d53c8ed19cd31418ba074e924415a
+Changed paths (one per line, A/M/D):
+  A src/client/App/Render/LookController.luau
+  A src/client/App/Render/Presets.luau
+  M src/client/App/Ships/ShipRenderer.luau
+  A src/tests/unit/render/LookController.spec.luau
+
+Ownership check: lune run tools/check_ownership 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a --as c4 exited 1. Only c1, c2 and c3 are accepted. python ../c4owners.py 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a used the P-003 longest matching prefix rule with rename folding disabled. 4 changed paths, 0 violations as c4 (P-003, independent longest-prefix check).
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/compare/206d634403c84d1b2a3a84894a4f81a7af1690c9...732f80fb078d53c8ed19cd31418ba074e924415a
+Branch verified remotely: https://github.com/CRYPT-hack/roblox-game-/tree/c4/G-01
+Checks run (exact commands, in order):
+  1. git diff --name-status 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a
+  2. git diff --check 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a
+  3. lune run tools/check_ownership 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a --as c4
+  4. python ../c4owners.py 206d634403c84d1b2a3a84894a4f81a7af1690c9 732f80fb078d53c8ed19cd31418ba074e924415a
+  5. stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/tests/unit/render
+  6. selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/tests/unit/render
+  7. lune run tools/test
+  8. rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+  9. lune run lab/visual/check_visual
+  10. python ../client_check.py G-01
+Results (expected vs actual, one line per check):
+  - 1. Expected only task files | actual 4 paths listed above | PASS
+  - 2. Expected clean whitespace | actual no whitespace defects | PASS
+  - 3. Expected C4 recognized by ownership CLI | actual tool rejects --as c4 before evaluating paths | BLOCKED
+  - 4. Expected all edited files owned by C4 | actual 4 changed paths, 0 violations as c4 (P-003, independent longest-prefix check) | PASS
+  - 5. Expected canonical format | actual no diff | PASS
+  - 6. Expected no lint issues | actual 0 errors, 0 warnings, 0 parse errors | PASS
+  - 7. Expected all specs and purity checks green | actual 40 cases, 13 spec files, 0 failed, 0 purity violations | PASS
+  - 8. Expected VisualLab builds | actual Built project to VisualLab.rbxl | PASS
+  - 9. Expected client and chart run 60 simulated seconds | actual 60 s passed, injected F8 samples 3601 and 15 | PASS
+  - 10. Expected extended mock exercises lighting and available rigs | actual lighting checked | PASS
+Logs (relevant excerpts only, ≤ 40 lines):
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+13 spec files, 0 failed, 0 purity violations
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+C4 lighting present, bloom gated, tilt-shift off
+
+Studio / runtime evidence:
+  - Ran in Studio: no. All runtime behavior is UNVERIFIED.
+  - Recording(s): none supplied.
+  - Screenshots: none supplied.
+  - Two-client observations (networking tasks): n/a.
+  - Profiler output (performance tasks): no device, memory or profiler results. F8 values in the simulated log are injected test inputs.
+Manual Studio procedure for anything not run (numbered steps + expected observation per step):
+1. Open build/VisualLab.rbxl, start Play (F5), and inspect Lighting on the client. Expect an Atmosphere, TidewatchColorCorrectionEffect, TidewatchBloomEffect and, on supported Studio versions, TidewatchColorGradingEffect. Expect no red errors.
+2. On the client use workspace:SetAttribute("TidewatchLook","Dawn") in the Command Bar. Repeat with Overcast, Storm and Night. Allow 4 s per change. Expect warmer low light, cool neutral cloud light, denser dark haze, then a blue night grade. Clear with workspace:SetAttribute("TidewatchLook",nil). The weather feed should take control again.
+3. Verify both SunRays and DepthOfField start disabled. On High set workspace:SetAttribute("TidewatchTiltShift",true) and zoom. Expect lens FocusDistance to follow camera-to-focus distance and the center ship to remain legible. Clear the attribute.
+4. For the protected settings comparison, in separate unsaved Studio copies set LightingStyle to Realistic and change only PrioritizeLightingQuality. Repeat the same camera path at 250, 1200 and 3000 studs, capturing the far silhouettes and the F8 series below. Record which setting retains the horizon detail with the lower p95.
+5. For the later performance gate use the same hardware, scene and manual graphics level in all three repeats. Warm for 10 seconds, press F8 to stop the startup window and F8 again to start an empty one. After 120 seconds press F8 to stop and save the line. Repeat for each level. Record device, GPU, level, tier, median, p95, p99, peak and a MicroProfiler dump for failures. In the future 12-ship storm scene with three large bursts expect p95 <=16.7 ms on High, <=25 ms on desktop Low, <=33.3 ms on weak-device Low. Require High burst peak <=50 ms and memory growth <50 MB over ten minutes. A 20–30 second hit, miss and sinking capture waits for the combat pass. The two-ship flat lab cannot certify these targets.
+
+Untested items: LightingStyle and PrioritizeLightingQuality A/B timing, color grading support, live appearance and transitions.
+Blockers (what, who can unblock, smallest next step): C1 must extend tools/check_ownership to accept c4. The creative director runs Studio and captures runtime evidence. Ask C1 to configure LightingStyle Realistic and PrioritizeLightingQuality false in project files and to compare both settings on real hardware.
+Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): Ask C1 to configure LightingStyle Realistic and PrioritizeLightingQuality false in project files and to compare both settings on real hardware. No changes to Contracts.
+Handoff notes for other sessions:
+LookController owns the reversible light and atmosphere settings. Default weather intensity below 0.65 gives Overcast. At or above 0.65 the preset is Storm. Dawn and Night can use an optional local hour input. Color grading is guarded for older runtimes. Color correction, a 1.45 bloom threshold and soft shadows are active. Rays are disabled. Focus blur is opt-in on Medium and above.
+Request to Codex A: configure LightingStyle = Realistic and PrioritizeLightingQuality = false in the project, then compare true vs false using the same camera sequence. False is provisional until the measured comparison. No project properties were committed.
+P-003 main does not contain the unmerged C3 VFX entry point. ShipRenderer uses its own start, frame and cleanup lifecycle to run LookController. The original lab double omits Lighting. The extended offline check supplies it, checks for atmosphere, confirms the bloom threshold and verifies that tilt shift starts disabled.
+C3 may use the optional Workspace attributes TidewatchLook, TidewatchHour and TidewatchTiltShift. Clock time is not a required 0.1.0 weather field.
+The review ZIP includes separate logs and verification helpers. The four C4 branches form a linear series on main at 206d634. No merge or approval was performed.
+Next task I would take (do not start until the planner says so): G-02 continued in the same approved round. Stopped at G-04. G-05 requires "G: GO" after review.
+=== END REPORT ===

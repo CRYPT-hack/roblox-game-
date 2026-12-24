@@ -1,0 +1,426 @@
+$ git rev-parse HEAD
+26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0
+[exit 0]
+
+$ git rev-list --max-parents=0 HEAD
+0809d4ebdee349311d7c6ff558565fd96dd202e4
+[exit 0]
+
+$ rokit install
+[exit 0]
+
+$ rokit --version
+rokit 1.2.0
+[exit 0]
+
+$ rojo --version
+Rojo 7.8.1
+[exit 0]
+
+$ lune --version
+lune 0.11.2
+[exit 0]
+
+$ selene --version
+selene 0.33.0
+[exit 0]
+
+$ stylua --version
+stylua 2.7.0
+[exit 0]
+
+$ git ls-files
+.gitignore
+.luaurc
+assets/physics/.gitkeep
+assets/visual/Audio/.gitkeep
+assets/visual/Ships/.gitkeep
+assets/visual/Sky/.gitkeep
+assets/visual/Textures/.gitkeep
+assets/visual/World/.gitkeep
+default.project.json
+integration/.gitkeep
+lab/physics/.gitkeep
+lab/visual/.gitkeep
+reports/codex1/.gitkeep
+reports/codex2/.gitkeep
+reports/codex3/.gitkeep
+rokit.toml
+selene.toml
+src/client/App/Audio/.gitkeep
+src/client/App/Camera/.gitkeep
+src/client/App/Chart/.gitkeep
+src/client/App/Fx/.gitkeep
+src/client/App/Hud/.gitkeep
+src/client/App/Input/.gitkeep
+src/client/App/Ocean/.gitkeep
+src/client/App/Perf/.gitkeep
+src/client/App/Selection/.gitkeep
+src/client/App/Settings/.gitkeep
+src/client/App/Ships/.gitkeep
+src/client/App/Weather/.gitkeep
+src/client/App/World/.gitkeep
+src/client/Main.client.luau
+src/client/Net/.gitkeep
+src/client/Net/ClientStateStore.luau
+src/client/Net/FakeStateFeed.luau
+src/client/Net/OrderClient.luau
+src/client/Net/Signal.luau
+src/client/PhysicsDebug/.gitkeep
+src/server/Core/.gitkeep
+src/server/Main.server.luau
+src/shared/Config/MapRegions.luau
+src/shared/Config/Missions/.gitkeep
+src/shared/Config/Missions/STRAIT_01.luau
+src/shared/Config/ShipClasses.luau
+src/shared/Config/Tuning.luau
+src/shared/Contracts/.gitkeep
+src/shared/Contracts/Errors.luau
+src/shared/Contracts/Remotes.luau
+src/shared/Contracts/SampleData.luau
+src/shared/Contracts/Types.luau
+src/shared/Contracts/Units.luau
+src/shared/Contracts/Version.luau
+src/shared/Ocean/.gitkeep
+src/shared/ShipPhysics/.gitkeep
+src/shared/Sim/.gitkeep
+src/shared/Sim/Clock.luau
+src/shared/Sim/OrderSchema.luau
+src/shared/Sim/RouteMath.luau
+src/shared/Sim/Snapshot.luau
+src/tests/studio/core/.gitkeep
+src/tests/studio/physics/.gitkeep
+src/tests/studio/visual/.gitkeep
+src/tests/unit/_lib/.gitkeep
+src/tests/unit/_lib/Expect.luau
+src/tests/unit/core/.gitkeep
+src/tests/unit/core/config.spec.luau
+src/tests/unit/core/contracts.spec.luau
+src/tests/unit/core/net_feed.spec.luau
+src/tests/unit/core/sim_clock.spec.luau
+src/tests/unit/core/sim_orders.spec.luau
+src/tests/unit/core/sim_routes.spec.luau
+src/tests/unit/physics/.gitkeep
+src/tests/unit/visual/.gitkeep
+stylua.toml
+tests.project.json
+tools/.gitkeep
+tools/check_ownership.luau
+tools/test.luau
+[exit 0]
+
+$ git diff --check 0809d4ebdee349311d7c6ff558565fd96dd202e4 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0
+[exit 0]
+
+$ git diff --name-status 0809d4ebdee349311d7c6ff558565fd96dd202e4 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0
+A	.gitignore
+A	.luaurc
+A	assets/physics/.gitkeep
+A	assets/visual/Audio/.gitkeep
+A	assets/visual/Ships/.gitkeep
+A	assets/visual/Sky/.gitkeep
+A	assets/visual/Textures/.gitkeep
+A	assets/visual/World/.gitkeep
+A	default.project.json
+A	integration/.gitkeep
+A	lab/physics/.gitkeep
+A	lab/visual/.gitkeep
+A	reports/codex1/.gitkeep
+A	reports/codex2/.gitkeep
+A	reports/codex3/.gitkeep
+A	rokit.toml
+A	selene.toml
+A	src/client/App/Audio/.gitkeep
+A	src/client/App/Camera/.gitkeep
+A	src/client/App/Chart/.gitkeep
+A	src/client/App/Fx/.gitkeep
+A	src/client/App/Hud/.gitkeep
+A	src/client/App/Input/.gitkeep
+A	src/client/App/Ocean/.gitkeep
+A	src/client/App/Perf/.gitkeep
+A	src/client/App/Selection/.gitkeep
+A	src/client/App/Settings/.gitkeep
+A	src/client/App/Ships/.gitkeep
+A	src/client/App/Weather/.gitkeep
+A	src/client/App/World/.gitkeep
+A	src/client/Main.client.luau
+A	src/client/Net/.gitkeep
+A	src/client/Net/ClientStateStore.luau
+A	src/client/Net/FakeStateFeed.luau
+A	src/client/Net/OrderClient.luau
+A	src/client/Net/Signal.luau
+A	src/client/PhysicsDebug/.gitkeep
+A	src/server/Core/.gitkeep
+A	src/server/Main.server.luau
+A	src/shared/Config/MapRegions.luau
+A	src/shared/Config/Missions/.gitkeep
+A	src/shared/Config/Missions/STRAIT_01.luau
+A	src/shared/Config/ShipClasses.luau
+A	src/shared/Config/Tuning.luau
+A	src/shared/Contracts/.gitkeep
+A	src/shared/Contracts/Errors.luau
+A	src/shared/Contracts/Remotes.luau
+A	src/shared/Contracts/SampleData.luau
+A	src/shared/Contracts/Types.luau
+A	src/shared/Contracts/Units.luau
+A	src/shared/Contracts/Version.luau
+A	src/shared/Ocean/.gitkeep
+A	src/shared/ShipPhysics/.gitkeep
+A	src/shared/Sim/.gitkeep
+A	src/shared/Sim/Clock.luau
+A	src/shared/Sim/OrderSchema.luau
+A	src/shared/Sim/RouteMath.luau
+A	src/shared/Sim/Snapshot.luau
+A	src/tests/studio/core/.gitkeep
+A	src/tests/studio/physics/.gitkeep
+A	src/tests/studio/visual/.gitkeep
+A	src/tests/unit/_lib/.gitkeep
+A	src/tests/unit/_lib/Expect.luau
+A	src/tests/unit/core/.gitkeep
+A	src/tests/unit/core/config.spec.luau
+A	src/tests/unit/core/contracts.spec.luau
+A	src/tests/unit/core/net_feed.spec.luau
+A	src/tests/unit/core/sim_clock.spec.luau
+A	src/tests/unit/core/sim_orders.spec.luau
+A	src/tests/unit/core/sim_routes.spec.luau
+A	src/tests/unit/physics/.gitkeep
+A	src/tests/unit/visual/.gitkeep
+A	stylua.toml
+A	tests.project.json
+A	tools/.gitkeep
+A	tools/check_ownership.luau
+A	tools/test.luau
+[exit 0]
+
+In temporary src/tests/unit/core/deliberate.spec.luau only
+return { deliberate = function() require("../_lib/Expect").eq(1, 2) end }
+$ lune run tools/test
+PASS src/shared purity (14 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+FAIL src/tests/unit/core/deliberate.spec.luau deliberate: .\src\tests\unit\core\deliberate.spec:1: expected 2, got 1
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+7 spec files, 1 failed, 0 purity violations
+[exit 1]
+
+Temporary spec removed. For the next three Git commands and staged check, GIT_INDEX_FILE points to build/check.index. The hash-object input is "-- probe" plus LF.
+$ git read-tree HEAD
+[exit 0]
+
+$ git hash-object -w --stdin
+5f61faf6283bad3e2e99463518cfe40595f6d997
+[exit 0]
+
+$ git update-index --add --cacheinfo 100644,5f61faf6283bad3e2e99463518cfe40595f6d997,src/shared/Ocean/WaveField.luau
+[exit 0]
+
+$ lune run tools/check_ownership HEAD --cached --as c1
+DENY c2 src/shared/Ocean/WaveField.luau
+1 changed paths, 1 violations as c1
+[exit 1]
+
+Returned to the normal index.
+$ lune run tools/test
+PASS src/shared purity (14 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+6 spec files, 0 failed, 0 purity violations
+[exit 0]
+
+$ selene src
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+
+$ stylua --check src
+[exit 0]
+
+$ luau-analyze src/shared src/client/Net src/tests/unit
+[exit 0]
+
+$ rojo build default.project.json -o build/TideWatch.rbxl
+Building project 'TideWatch'
+Built project to TideWatch.rbxl
+[exit 0]
+
+$ rojo build tests.project.json -o build/TideWatchTests.rbxl
+Building project 'TideWatchTests'
+Built project to TideWatchTests.rbxl
+[exit 0]
+
+$ lune run build/inspect
+TideWatch 20061 bytes 20 compiled scripts StreamingEnabled true Lighting Future Tests false
+TideWatchTests 20101 bytes 20 compiled scripts StreamingEnabled true Lighting Future Tests true
+[exit 0]
+
+$ lune run tools/check_ownership 0809d4ebdee349311d7c6ff558565fd96dd202e4 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 --as c1
+OK c1 .gitignore
+OK c1 .luaurc
+OK c2 assets/physics/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 assets/visual/Audio/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 assets/visual/Ships/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 assets/visual/Sky/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 assets/visual/Textures/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 assets/visual/World/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 default.project.json
+OK c1 integration/.gitkeep
+OK c2 lab/physics/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 lab/visual/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 reports/codex1/.gitkeep
+OK c2 reports/codex2/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 reports/codex3/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 rokit.toml
+OK c1 selene.toml
+OK c3 src/client/App/Audio/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Camera/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Chart/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Fx/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Hud/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Input/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Ocean/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Perf/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Selection/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Settings/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Ships/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/Weather/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/client/App/World/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 src/client/Main.client.luau
+OK c1 src/client/Net/.gitkeep
+OK c1 src/client/Net/ClientStateStore.luau
+OK c1 src/client/Net/FakeStateFeed.luau
+OK c1 src/client/Net/OrderClient.luau
+OK c1 src/client/Net/Signal.luau
+OK c2 src/client/PhysicsDebug/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 src/server/Core/.gitkeep
+OK c1 src/server/Main.server.luau
+OK c1 src/shared/Config/MapRegions.luau
+OK c1 src/shared/Config/Missions/.gitkeep
+OK c1 src/shared/Config/Missions/STRAIT_01.luau
+OK c1 src/shared/Config/ShipClasses.luau
+OK c1 src/shared/Config/Tuning.luau
+OK c1 src/shared/Contracts/.gitkeep
+OK c1 src/shared/Contracts/Errors.luau
+OK c1 src/shared/Contracts/Remotes.luau
+OK c1 src/shared/Contracts/SampleData.luau
+OK c1 src/shared/Contracts/Types.luau
+OK c1 src/shared/Contracts/Units.luau
+OK c1 src/shared/Contracts/Version.luau
+OK c2 src/shared/Ocean/.gitkeep (M0-C1-01 empty placeholder)
+OK c2 src/shared/ShipPhysics/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 src/shared/Sim/.gitkeep
+OK c1 src/shared/Sim/Clock.luau
+OK c1 src/shared/Sim/OrderSchema.luau
+OK c1 src/shared/Sim/RouteMath.luau
+OK c1 src/shared/Sim/Snapshot.luau
+OK c1 src/tests/studio/core/.gitkeep
+OK c2 src/tests/studio/physics/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/tests/studio/visual/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 src/tests/unit/_lib/.gitkeep
+OK c1 src/tests/unit/_lib/Expect.luau
+OK c1 src/tests/unit/core/.gitkeep
+OK c1 src/tests/unit/core/config.spec.luau
+OK c1 src/tests/unit/core/contracts.spec.luau
+OK c1 src/tests/unit/core/net_feed.spec.luau
+OK c1 src/tests/unit/core/sim_clock.spec.luau
+OK c1 src/tests/unit/core/sim_orders.spec.luau
+OK c1 src/tests/unit/core/sim_routes.spec.luau
+OK c2 src/tests/unit/physics/.gitkeep (M0-C1-01 empty placeholder)
+OK c3 src/tests/unit/visual/.gitkeep (M0-C1-01 empty placeholder)
+OK c1 stylua.toml
+OK c1 tests.project.json
+OK c1 tools/.gitkeep
+OK c1 tools/check_ownership.luau
+OK c1 tools/test.luau
+77 changed paths, 0 violations as c1
+[exit 0]
+
+$ git status --short --untracked-files=no
+[exit 0]
+
+$ git ls-files *.rbxl
+[exit 0]
+
+$ git push -u origin c1/M0-C1-06
+remote:
+remote: Create a pull request for 'c1/M0-C1-06' on GitHub by visiting:
+remote:      https://github.com/CRYPT-hack/roblox-game-/pull/new/c1/M0-C1-06
+remote:
+To https://github.com/CRYPT-hack/roblox-game-.git
+ * [new branch]      c1/M0-C1-06 -> c1/M0-C1-06
+branch 'c1/M0-C1-06' set up to track 'origin/c1/M0-C1-06'.
+[exit 0]
+
+$ git ls-remote --symref origin HEAD refs/heads/c1/*
+ref: refs/heads/c1/M0-C1-01	HEAD
+2543b3fc7b3ac5d1d1b265914b74b63f0096cbec	HEAD
+2543b3fc7b3ac5d1d1b265914b74b63f0096cbec	refs/heads/c1/M0-C1-01
+442caa3608d63ea2a7663ecbc38e8bdddfec1f09	refs/heads/c1/M0-C1-02
+3600621b8a0be142362787db5d8471057a90b3cd	refs/heads/c1/M0-C1-03
+3fd09fcb26ac4e9302d0830e86b68b8aaf10d565	refs/heads/c1/M0-C1-04
+82e4cdac7316e3af0dd642dbe713ef57f10fe0a8	refs/heads/c1/M0-C1-05
+26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0	refs/heads/c1/M0-C1-06
+[exit 0]
+
+All six remote c1 branch tips matched local SHAs.
+
+Untracked verification script, build/inspect.luau
+local fs=require("@lune/fs")
+local roblox=require("@lune/roblox")
+local luau=require("@lune/luau")
+for _,name in {"TideWatch","TideWatchTests"} do
+    local path="build/"..name..".rbxl"
+    local data=fs.readFile(path)
+    local place=roblox.deserializePlace(data)
+    local service=place.ServerScriptService
+    assert(place.Workspace.StreamingEnabled)
+    assert(place.Lighting.Technology.Name=="Future")
+    assert(place.ReplicatedStorage.Shared.Contracts.SampleData.Source:find('require("./Version")',1,true))
+    assert(place.StarterPlayer.StarterPlayerScripts.Client.Main.ClassName=="LocalScript")
+    assert(service.Server.Main.ClassName=="Script")
+    assert((service:FindFirstChild("Tests")~=nil)==(name=="TideWatchTests"))
+    local total=0
+    for _,child in place:GetDescendants() do
+        if child:IsA("LuaSourceContainer") then
+            assert(luau.compile(child.Source))
+            total+=1
+        end
+    end
+    print(name,#data,"bytes",total,"compiled scripts","StreamingEnabled",place.Workspace.StreamingEnabled,"Lighting",place.Lighting.Technology.Name,"Tests",service:FindFirstChild("Tests")~=nil)
+end

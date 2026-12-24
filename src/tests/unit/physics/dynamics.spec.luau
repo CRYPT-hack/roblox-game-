@@ -125,6 +125,7 @@ return {
 	end,
 	["P-04 400 s steady full rudder"] = function()
 		E.near(diameter(support), 1200, 60)
+		E.near(diameter(Hulls.get("HULL_40")), 571, 30)
 	end,
 	["P-05 coast until speed drops below 0.25 m/s"] = function()
 		local s = cruise(support)

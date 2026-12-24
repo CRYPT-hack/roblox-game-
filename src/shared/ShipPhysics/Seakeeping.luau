@@ -113,4 +113,14 @@ function Seakeeping.step(
 	return { y = level - profile.draft + ps.heave, pitch_deg = ps.pitch_deg, roll_deg = ps.roll_deg }
 end
 
+-- Beam response of the dominant wave through the damped roll spring.
+-- This envelope is a forecast. The server also has the instantaneous pose.
+function Seakeeping.rollEnvelope(profile: HullProfiles.HullProfile, env: Shared.SeaEnv, heading: number): number
+	local k = 2 * math.pi / 357.1
+	local ratio = math.sqrt(Shared.Units.G_STUDS * k) * profile.rollPeriod_s / (2 * math.pi)
+	local response = profile.rollGain / math.sqrt((1 - ratio ^ 2) ^ 2 + (2 * profile.rollDamping * ratio) ^ 2)
+	local across = math.abs(math.sin(math.rad(heading - env.waveFrom_deg)))
+	return response * math.deg(math.atan(k * 5 * across * (0.1 + 0.9 * env.intensity) * env.exposure))
+end
+
 return table.freeze(Seakeeping)

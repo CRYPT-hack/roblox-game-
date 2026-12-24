@@ -1,0 +1,10 @@
+C2 phase 2 | M2-C2-01 to -04 | c2/phase-2
+lune run tools/test
+P-07 steady speed 5.6000004 m/s. Dominant-wave envelope 13.0885 deg open and 4.5913 deg Lee. Courier full-rudder diameter after 400 s 571.430617 studs.
+M2-C2-04 speed loss only, at 20 Hz along both actual polylines through the exposure map with the STRAIT_01 weather ramp. No setbacks or engine or yaw delay in this design table.
+Departure    Shortcut ref   Measured    Lee ref    Measured
+     0          260.8        261.90       276.9      277.65
+    20          289.4        290.25       299.2      299.15
+    40          317.8        318.60       321.5      320.40
+The literal fixed 0.30 multiplier yields 277.75/315.95, 305.00/339.35 and 332.20/362.65 s. No fixed value satisfies both the reference and P-07. Used the docs/05 tuning fallback for all ships, routes and times. L_max = 0.30 I (1 - 0.75 sin^2(2a)), with a the relative heading. This models resistance proportional to wave energy and a reduction in oblique seas, preserving full-storm head, following and beam loss. This is gameplay tuning, not a measured vessel response.
+Open integration issue at facd4b1: the constant-storm G-01 test assumes every run wins by 300 s even when ETA exceeds closure. Lee under sustained I=1 ETA 308.95, LOSS at 300 s. C1 notified, no limits changed. Studio UNVERIFIED.

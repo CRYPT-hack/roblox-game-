@@ -43,12 +43,20 @@ function WeatherWaves.envAt(
 	mapRegions: any,
 	x: number,
 	z: number,
-	_heading_deg: number,
+	heading_deg: number,
 	_t: number
 ): SeaEnv
+	local exposure = exposureAt(mapRegions and mapRegions.leeShelter, x, z)
+	local facing = math.cos(math.rad(heading_deg - weather.windFrom_deg))
+	-- M2-C2-04 calibration. Wave resistance rises with wave energy.
+	-- Quartering encounters are less costly than pure beam or end-on seas.
+	-- sin(2a)^2 vanishes at all three reference headings.
+	local c2 = facing * facing
+	local maximum = 0.30 * weather.intensity * (1 - 0.75 * 4 * c2 * (1 - c2))
+	local factor = 1 + facing * (if facing >= 0 then 0.2 else 0.4)
 	return {
-		speedLossFactor = 0, -- Heading-dependent speed loss belongs to M2-C2-01.
-		exposure = exposureAt(mapRegions and mapRegions.leeShelter, x, z),
+		speedLossFactor = maximum * weather.intensity * exposure * factor,
+		exposure = exposure,
 		waveFrom_deg = weather.windFrom_deg,
 		intensity = weather.intensity,
 	}

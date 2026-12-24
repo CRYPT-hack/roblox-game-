@@ -17,7 +17,7 @@ local function storm()
 end
 return {
 	["ring winding, area and seam incidence"] = function()
-		local layout = Rings.new(48)
+		local layout = Rings.cameraLayout()
 		local edges = {}
 		local area = 0
 		local function edge(a, b)
@@ -38,21 +38,21 @@ return {
 			if n == 1 then
 				local a = layout.vertices[math.floor(key / 100000)]
 				local b = layout.vertices[key % 100000]
-				E.truthy((math.abs(a.x) == 768 and a.x == b.x) or (math.abs(a.z) == 768 and a.z == b.z))
+				E.truthy((math.abs(a.x) == 960 and a.x == b.x) or (math.abs(a.z) == 960 and a.z == b.z))
 				boundary += 1
 			else
 				E.eq(n, 2)
 			end
 		end
-		E.eq(boundary, 4 * 48)
-		E.eq(area, 1536 ^ 2)
+		E.eq(boundary, 4 * 60)
+		E.eq(area, 1920 ^ 2)
 		E.truthy(#layout.triangles < 20000)
 		print(
 			string.format("Ocean %d vertices, %d faces, %d outer edges", #layout.vertices, #layout.triangles, boundary)
 		)
 	end,
 	["sampleGrid matches scalar vertices and fine probe"] = function()
-		local layout = Rings.new(48)
+		local layout = Rings.cameraLayout()
 		local p = storm()
 		Rings.sample(layout, 32, 64, 130, p, wave)
 		for _, v in layout.vertices do

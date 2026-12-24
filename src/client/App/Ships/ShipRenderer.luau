@@ -4,6 +4,7 @@ local LookController = require("../Render/LookController")
 local Adapter = require("./StateAdapter")
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local level = require(shared.Contracts.Units).SEA_LEVEL_Y
+local OceanRenderer = require("../Ocean/OceanRenderer")
 local Surface = require("../VFX/Surface")
 local physics = shared:WaitForChild("ShipPhysics")
 local config = shared:WaitForChild("Config")
@@ -121,6 +122,8 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 		self.waves = weatherWaves.paramsFor(weather, regions)
 		self.weather = weather
 	end
+	-- Finalize the snapped center, zoom and fallback before drawing any hull.
+	self.surface:update(self.waves, now, q, dt, selected)
 	for _, entry in self.ships do
 		entry.visible = false
 	end
@@ -155,9 +158,11 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 			end
 			local visual = Adapter.read(state, ship.spec or { hp = 1 })
 			local pose = seakeeping.step(ship.pose, ship.profile, Adapter.planar(planar, visual), now, self.waves, dt)
-			local cf = CFrame.new(planar.x, pose.y, planar.z)
+			local blend = OceanRenderer.blendAt(planar.x, planar.z)
+			local y, pitch, roll = Policy.drawPose(pose, level, ship.profile.draft, blend)
+			local cf = CFrame.new(planar.x, y, planar.z)
 				* CFrame.Angles(0, -math.rad(planar.heading_deg), 0)
-				* CFrame.Angles(math.rad(pose.pitch_deg), 0, -math.rad(pose.roll_deg))
+				* CFrame.Angles(math.rad(pitch), 0, -math.rad(roll))
 			-- First frame precedes C3 camera placement. Keep the pose across swaps.
 			local distance = if camera and ship.lod then (camera.CFrame.Position - cf.Position).Magnitude else 0
 			local lod = Policy.lod(ship.lod, distance)
@@ -174,7 +179,7 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 				ship.nextAim = now + 0.1
 			end
 			ship.transform = cf
-			ship.roll, ship.pitch, ship.throttle = pose.roll_deg, pose.pitch_deg, planar.throttle
+			ship.roll, ship.pitch, ship.throttle = roll, pitch, planar.throttle
 			if not ship.model.Parent then
 				ship.model.Parent = self.folder
 			end
@@ -190,7 +195,6 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 	end
 	local focus = if selected and selected.visible and self.ships[selected.id] == selected then selected else nil
 	Glow.update(focus)
-	self.surface:update(self.waves, now, q, dt, focus)
 end
 
 function ShipRenderer.setSelected(id)

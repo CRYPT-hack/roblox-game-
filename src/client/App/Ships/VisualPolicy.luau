@@ -12,4 +12,14 @@ function Policy.lod(current: number?, distance: number): number
 	end
 	return 2
 end
+-- Scale only the displayed displacement from the resting keel.
+function Policy.drawPose(
+	pose: { y: number, pitch_deg: number, roll_deg: number },
+	level: number,
+	draft: number,
+	blend: number
+): (number, number, number)
+	local rest = level - draft
+	return rest + (pose.y - rest) * blend, pose.pitch_deg * blend, pose.roll_deg * blend
+end
 return Policy

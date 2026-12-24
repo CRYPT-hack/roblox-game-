@@ -9,73 +9,121 @@ local vec = Vector3.new
 local deep = Color3.fromRGB(35, 74, 82)
 local shoal = Color3.fromRGB(72, 140, 135)
 local foam = Color3.fromRGB(213, 234, 230)
+-- Sixteen fixed 480-stud sections keep each MeshPart at most 1920 studs
+-- wide even at 4x zoom. Shared border vertices use the same sample index.
+local sections = 4
 local function dispose(owner)
-	if owner.part then
-		owner.part:Destroy()
+	for _, tile in owner.tiles do
+		if tile.part then
+			tile.part:Destroy()
+		end
+		if tile.mesh then
+			tile.mesh:Destroy()
+		end
 	end
-	if owner.mesh then
-		owner.mesh:Destroy()
+	if owner.root then
+		owner.root:Destroy()
 	end
 	if owner.normal then
 		owner.normal:Destroy()
 	end
 end
--- A single reusable mesh, appearance and normal image. Release on teardown
--- under memory pressure instead of holding an unbounded set of mesh objects.
 local resources = Pool.new(function()
-	return {}
-end, function(o)
-	o.part.Parent = nil
+	return { tiles = {} }
+end, function(owner)
+	owner.root.Parent = nil
 end, dispose, 1)
 
+local function vertex(tile, layout, index)
+	local slot = tile.indices[index]
+	if slot then
+		return slot
+	end
+	local p = layout.vertices[index]
+	-- Symmetric bounds establish a fixed vertical scale before sampling.
+	local y = if #tile.slots == 0 then -16 elseif #tile.slots == 1 then 16 else 0
+	local x, z = p.x - tile.x, p.z - tile.z
+	local mesh = tile.mesh
+	slot = {
+		sample = p,
+		x = x,
+		z = z,
+		id = mesh:AddVertex(vec(x, y, z)),
+		uv = mesh:AddUV(Vector2.new(p.x / 96, p.z / 96)),
+		color = mesh:AddColor(deep, 1),
+	}
+	tile.indices[index] = slot
+	table.insert(tile.slots, slot)
+	return slot
+end
+
 local function construct(owner, service)
-	if owner.part then
+	if owner.layout then
 		return
 	end
-	local mesh = service:CreateEditableMesh()
-	assert(mesh, "Mesh budget unavailable")
-	owner.mesh = mesh
-	local layout = Rings.new(48)
+	local layout = Rings.cameraLayout()
 	owner.layout = layout
-	local verts, colors, uv = {}, {}, {}
-	owner.verts, owner.colors, owner.uv = verts, colors, uv
-	for i, p in layout.vertices do
-		-- Set symmetric creation bounds so the part has a nonzero Y span.
-		-- Every vertex is resampled before the part becomes visible.
-		local y = if i == 1 then -16 elseif i == 2 then 16 else 0
-		verts[i] = mesh:AddVertex(vec(p.x, y, p.z))
-		colors[i] = mesh:AddColor(deep, 1)
-		uv[i] = mesh:AddUV(Vector2.new(p.x / 96, p.z / 96))
+	local half = layout.grids[3].half
+	local width = half * 2 / sections
+	owner.width = width
+	owner.root = Instance.new("Folder")
+	owner.root.Name = "TidewatchRings"
+	for j = 0, sections - 1 do
+		for i = 0, sections - 1 do
+			local mesh = service:CreateEditableMesh()
+			assert(mesh, "Mesh budget unavailable")
+			table.insert(owner.tiles, {
+				x = (i + 0.5) * width - half,
+				z = (j + 0.5) * width - half,
+				mesh = mesh,
+				indices = {},
+				slots = {},
+			})
+		end
 	end
+	local vertices = layout.vertices
 	for i, tri in layout.triangles do
-		local a, b, c = tri[1], tri[2], tri[3]
-		local face = mesh:AddTriangle(verts[a], verts[b], verts[c])
-		mesh:SetFaceColors(face, { colors[a], colors[b], colors[c] })
-		mesh:SetFaceUVs(face, { uv[a], uv[b], uv[c] })
+		local a, b, c = vertices[tri[1]], vertices[tri[2]], vertices[tri[3]]
+		local col = math.floor(((a.x + b.x + c.x) / 3 + half) / width)
+		local row = math.floor(((a.z + b.z + c.z) / 3 + half) / width)
+		local tile = owner.tiles[1 + col + row * sections]
+		local u, v, w = vertex(tile, layout, tri[1]), vertex(tile, layout, tri[2]), vertex(tile, layout, tri[3])
+		local mesh = tile.mesh
+		local face = mesh:AddTriangle(u.id, v.id, w.id)
+		mesh:SetFaceColors(face, { u.color, v.color, w.color })
+		mesh:SetFaceUVs(face, { u.uv, v.uv, w.uv })
 		if i % 800 == 0 then
 			task.wait()
 		end
 	end
-	local part =
-		service:CreateMeshPartAsync(Content.fromObject(mesh), { CollisionFidelity = Enum.CollisionFidelity.Hull })
-	owner.part = part
-	part.Name = "TidewatchRings"
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.CastShadow = false
-	part.Color = Color3.new(1, 1, 1)
-	part.Material = Enum.Material.SmoothPlastic
-	part.Reflectance = 0.065
+	for index, tile in owner.tiles do
+		tile.indices = nil
+		local part = service:CreateMeshPartAsync(
+			Content.fromObject(tile.mesh),
+			{ CollisionFidelity = Enum.CollisionFidelity.Hull }
+		)
+		tile.part = part
+		part.Name = "Section" .. index
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanQuery = false
+		part.CanTouch = false
+		part.CastShadow = false
+		part.Color = Color3.new(1, 1, 1)
+		part.Material = Enum.Material.SmoothPlastic
+		part.Reflectance = 0.065
+		part.Parent = owner.root
+	end
 	local ok, appearance = pcall(Detail.create, service, owner)
-	if ok and appearance then
-		appearance.Parent = part
-	else
+	if not ok or not appearance then
 		owner.pixels = nil
 		local template = game:GetService("ReplicatedStorage"):FindFirstChild("TidewatchSeaFinish")
-		if template and template:IsA("SurfaceAppearance") then
-			template:Clone().Parent = part
+		appearance = if template and template:IsA("SurfaceAppearance") then template:Clone() else nil
+	end
+	if appearance then
+		for index, tile in owner.tiles do
+			local finish = if index == 1 then appearance else appearance:Clone()
+			finish.Parent = tile.part
 		end
 	end
 end
@@ -116,40 +164,55 @@ local function update(self, params, t)
 	if (camera.Focus.Position - center).Magnitude > 400 then
 		center = camera.Focus.Position
 	end
-	local cx, cz = math.round(center.X / 32) * 32, math.round(center.Z / 32) * 32
-	cx = math.clamp(cx, math.ceil(self.map.bounds.minX / 32) * 32, math.floor(self.map.bounds.maxX / 32) * 32)
-	cz = math.clamp(cz, math.ceil(self.map.bounds.minZ / 32) * 32, math.floor(self.map.bounds.maxZ / 32) * 32)
-	local shifted = cx ~= self.x or cz ~= self.z
+	local layout = owner.layout
+	local scale = Rings.scaleFor((camera.CFrame.Position - camera.Focus.Position).Magnitude)
+	local resized = Rings.rescale(layout, scale)
+	local snap = layout.grids[3].step
+	local bounds = self.map.bounds
+	local cx = math.clamp(math.round(center.X / snap), math.ceil(bounds.minX / snap), math.floor(bounds.maxX / snap))
+		* snap
+	local cz = math.clamp(math.round(center.Z / snap), math.ceil(bounds.minZ / snap), math.floor(bounds.maxZ / snap))
+		* snap
+	local shifted = resized or cx ~= self.x or cz ~= self.z
 	if not shifted and self.lastParams == params and #params.components == 0 then
 		return
 	end
-	local layout = owner.layout
 	Rings.sample(layout, cx, cz, t, params, wave)
 	local recolor = shifted or not self.shaded or t - self.shaded >= 0.125
-	for i, p in layout.vertices do
-		local grid = layout.grids[p.layer]
-		local y = grid.heights[p.sample]
-		local edge = math.max(math.abs(p.x), math.abs(p.z))
-		-- Blend into the distant plane only on the outermost two cells.
-		if edge > 704 then
-			y = self.level + (y - self.level) * (768 - edge) / 64
+	for _, tile in owner.tiles do
+		local mesh = tile.mesh
+		if resized or not self.x then
+			tile.part.Size = vec(owner.width * scale, 32, owner.width * scale)
 		end
-		owner.mesh:SetPosition(owner.verts[i], vec(p.x, y - self.level, p.z))
+		for _, slot in tile.slots do
+			local p = slot.sample
+			mesh:SetPosition(slot.id, vec(slot.x, p.y - self.level, slot.z))
+			if shifted then
+				mesh:SetUV(slot.uv, Vector2.new((cx + p.x) / 96, (cz + p.z) / 96))
+			end
+			if recolor then
+				mesh:SetColor(
+					slot.color,
+					waterColor(layout.grids[p.layer], p.sample, cx + p.x, cz + p.z, self.map.islands)
+				)
+			end
+		end
 		if shifted then
-			owner.mesh:SetUV(owner.uv[i], Vector2.new((cx + p.x) / 96, (cz + p.z) / 96))
+			tile.part.CFrame = CFrame.new(cx + tile.x * scale, self.level, cz + tile.z * scale)
 		end
-		if recolor then
-			owner.mesh:SetColor(owner.colors[i], waterColor(grid, p.sample, cx + p.x, cz + p.z, self.map.islands))
+	end
+	if shifted then
+		owner.root:SetAttribute("CenterX", cx)
+		owner.root:SetAttribute("CenterZ", cz)
+		owner.root:SetAttribute("Scale", scale)
+		if not owner.root.Parent then
+			owner.root.Parent = self.parent
 		end
 	end
 	if recolor then
 		self.shaded = t
 	end
-	self.x, self.z, self.lastParams = cx, cz, params
-	owner.part.CFrame = CFrame.new(cx, self.level, cz)
-	if not owner.part.Parent then
-		owner.part.Parent = self.parent
-	end
+	self.x, self.z, self.half, self.lastParams = cx, cz, layout.grids[3].half, params
 end
 
 function Ocean.new(map, parent, level)
@@ -180,7 +243,7 @@ function Ocean.new(map, parent, level)
 		if not success then
 			resources:release(self.resource, true)
 			self.resource = nil
-			self.x = nil
+			self.x, self.z, self.half = nil, nil, nil
 			warn("TideWatch restored static ocean", err)
 		end
 		return self.x ~= nil
@@ -198,17 +261,26 @@ function Ocean.new(map, parent, level)
 	return controller
 end
 
+function Ocean.blendAt(x, z)
+	local current = active
+	if not current or not current.resource or not current.x then
+		return 0
+	end
+	return Rings.blendAt(current.resource.layout, x - current.x, z - current.z)
+end
+
 function Ocean.getRenderedHeight(x, z)
-	if not active then
+	local current = active
+	if not current then
 		return nil
 	end
-	if active.resource and active.x then
-		return Rings.height(active.resource.layout.grids[1], x - active.x, z - active.z)
+	local b = current.map.bounds
+	if x < b.minX or x > b.maxX or z < b.minZ or z > b.maxZ then
+		return nil
 	end
-	local b = active.map.bounds
-	if x >= b.minX and x <= b.maxX and z >= b.minZ and z <= b.maxZ then
-		return active.level
+	if current.resource and current.x then
+		return Rings.renderedHeight(current.resource.layout, x - current.x, z - current.z, current.level)
 	end
-	return nil
+	return current.level
 end
 return Ocean

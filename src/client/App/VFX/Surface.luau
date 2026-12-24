@@ -1,7 +1,6 @@
 local Ocean = require("../Ocean/OceanRenderer")
 local Plane = require("../Ocean/Plane")
 local Pool = require("../Render/Pool")
-local wave = require(game:GetService("ReplicatedStorage").Shared.Ocean.WaveField)
 local Look = require(script.Parent.Look)
 local Surface = {}
 local hasLight, lighting = pcall(game.GetService, game, "Lighting")
@@ -87,7 +86,7 @@ function Surface.new(map, world, level)
 		end
 		Ocean.setFocus(ship)
 		mesh:update(params, t)
-		plane.refresh(mesh.x, mesh.z, t)
+		plane.refresh(mesh.x, mesh.z, t, mesh.half)
 		elapsed += dt
 		local cam = workspace.CurrentCamera
 		if not cam or elapsed < 1 / (8 + q * 3) then
@@ -99,7 +98,7 @@ function Surface.new(map, world, level)
 			local island = band.site
 			local hidden = mesh.x
 				and math.max(math.abs(mesh.x - island.center.x), math.abs(mesh.z - island.center.z))
-					< 768 + island.radius + 103
+					< mesh.half + island.radius + 103
 			band.part.Transparency = if hidden then 1 else band.alpha
 		end
 		local eye = cam.CFrame.Position
@@ -114,8 +113,7 @@ function Surface.new(map, world, level)
 			local z = focus.Z + ((i * 251) % 811 - 405)
 			local opacity = 0
 			if shine > 0 and x >= bounds.minX and x <= bounds.maxX and z >= bounds.minZ and z <= bounds.maxZ then
-				local onMesh = mesh.x and math.max(math.abs(x - mesh.x), math.abs(z - mesh.z)) < 704
-				local y = if onMesh then wave.heightAt(x, z, t, params) else level
+				local y = Ocean.getRenderedHeight(x, z) or level
 				local alignment = if daylight and sun
 					then math.max(0, (v(x, y, z) - eye).Unit:Dot(v(sun.X, -sun.Y, sun.Z)))
 					else 1

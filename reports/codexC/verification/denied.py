@@ -21,6 +21,7 @@ assert(ws.ClientShips.C02.AX_COURIER:GetAttribute("Source")=="Proxy")
 assert(not ws.ClientOcean.SurfaceLight:FindFirstChild("TidewatchRings"))
 assert(ws.ClientOcean.SurfaceLight:FindFirstChild("Sea"))
 local sea=loadModule(client.App.Ocean.OceanRenderer)
+assert(sea.blendAt(0,0)==0 and sea.blendAt(2000,0)==0)
 assert(sea.getRenderedHeight(0,0)==0 and sea.getRenderedHeight(100000,100000)==nil)
 local folder=ws.ClientShips
 local rim=folder.TidewatchSelected

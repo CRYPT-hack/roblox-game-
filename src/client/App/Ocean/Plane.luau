@@ -49,7 +49,7 @@ function Plane.new(folder, world, level, bounds)
 			end
 		end
 	end
-	local previousX, previousZ
+	local previousX, previousZ, previousHalf
 	local first = true
 	local previousPhase
 	local function reset()
@@ -74,13 +74,13 @@ function Plane.new(folder, world, level, bounds)
 			end
 		end
 	end
-	local function layout(cx, cz)
-		if not first and cx == previousX and cz == previousZ then
+	local function layout(cx, cz, half)
+		if not first and cx == previousX and cz == previousZ and half == previousHalf then
 			return
 		end
 		first = false
 		previousPhase = nil
-		previousX, previousZ = cx, cz
+		previousX, previousZ, previousHalf = cx, cz, half
 		reset()
 		for p in original do
 			p.Transparency = 1
@@ -90,15 +90,15 @@ function Plane.new(folder, world, level, bounds)
 			cover(x0, z0, x1, z1)
 			return
 		end
-		local a, b = math.max(x0, cx - 768), math.min(x1, cx + 768)
-		local c, d = math.max(z0, cz - 768), math.min(z1, cz + 768)
+		local a, b = math.max(x0, cx - half), math.min(x1, cx + half)
+		local c, d = math.max(z0, cz - half), math.min(z1, cz + half)
 		cover(x0, z0, x1, c)
 		cover(x0, d, x1, z1)
 		cover(x0, c, a, d)
 		cover(b, c, x1, d)
 	end
-	local function refresh(cx, cz, t)
-		layout(cx, cz)
+	local function refresh(cx, cz, t, half)
+		layout(cx, cz, half)
 		if #phases > 0 then
 			local index = 1 + math.floor(t * 6) % #phases
 			if previousPhase ~= index then

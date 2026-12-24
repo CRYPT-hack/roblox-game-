@@ -33,8 +33,13 @@ end
 """+Path(__file__).with_name("mockships.luau.inc").read_text()
     if task=="G-04":
         s+="""
-assert(stats.sea==11712 and stats.normal)
+assert(stats.sea==14304 and #stats.tiles==16 and stats.normal)
 assert(ws.ClientOcean.SurfaceLight.TidewatchRings)
-print("PASS mock ocean, 5953 vertices, 11712 faces, 128x128 normal map")
+print("PASS mock ocean, 16 reusable sections, 14304 faces, 128x128 normal map")
 """
     run("mesh_check")
+    if task=="G-04":
+        harness=s.split("loadModule(client.Main)")[0]
+        for name in ("waterline","studio_helpers"):
+            s=harness+Path(__file__).with_name(name+".luau.inc").read_text()
+            run(name+"_check")

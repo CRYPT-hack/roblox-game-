@@ -15,6 +15,8 @@
 
 ## Final run integrations
 
+- 629ba74 temporarily reverted the Mission 1 merge after G-01 failed with real roll. The Lee storm took 279.15 s, 20 s longer than forecast. Recheck predicted cargo delays on c1/phase-2-integration.
+
 - origin/c2/reviews at 7d30d8d7b6a3ceabd04de36719d7c0ec54e0e2a3 merged in 9cea0345107b6adac460243482f2aca89f8b793e.
 
 - origin/c1/phase-2 at 17426dfe84b8216cae201747b9ee0907549a3c9e merged in dc7b1e148a3ba01f725efecd047158ff6143655d.

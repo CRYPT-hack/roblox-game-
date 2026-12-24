@@ -26,7 +26,7 @@ return {
 			if kind ~= "SetSpeed" then
 				raw.speed = nil
 			end
-			raw.v = "0.1.7"
+			raw.v = "0.2.7"
 			raw.orderId = "AI-8"
 			raw.extension = true
 			local order: any, code = Schema.parse(raw)
@@ -73,7 +73,7 @@ return {
 			rejected(input, "E_BAD_FORMAT")
 		end
 		rejected(change("waypoints", table.create(9, point)), "E_TOO_MANY_WAYPOINTS")
-		rejected(change("v", "0.2.0"), "E_VERSION")
+		rejected(change("v", "0.1.0"), "E_VERSION")
 		Expect.eq(#bad + 2, 27)
 	end,
 }

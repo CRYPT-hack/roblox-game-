@@ -11,6 +11,11 @@ local text = table.freeze({
 	E_LAND = "Move the route clear of land.",
 	E_SPEED_NOT_ALLOWED = "Choose a speed available to this ship.",
 	E_RATE_LIMIT = "Wait a moment before giving another order.",
+	E_RELOADING = "Wait for reload.",
+	E_OUT_OF_RANGE = "Target outside weapon range.",
+	E_NO_ARC = "Turn to bring the mount to bear.",
+	E_NO_LOS = "An island blocks the missile path.",
+	E_MODULE_DOWN = "Weapon unavailable.",
 	E_INTERNAL = "Could not apply the order. Try again.",
 })
 local Errors = { text = text }

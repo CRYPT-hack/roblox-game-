@@ -22,9 +22,9 @@ return {
 		Expect.eq(Units.wrapDeg(-721), 359)
 	end,
 	["compatible patch only"] = function()
-		Expect.eq(Version.CONTRACT_VERSION, "0.1.0")
-		Expect.truthy(Version.isCompatible("0.1.7"))
-		for _, v in { "0.2.0", "1.1.0", "0.1", "0.1.foo", "0.1.0-pre", true } do
+		Expect.eq(Version.CONTRACT_VERSION, "0.2.0")
+		Expect.truthy(Version.isCompatible("0.2.7"))
+		for _, v in { "0.1.0", "1.1.0", "0.2", "0.2.foo", "0.2.0-pre", true } do
 			Expect.eq(Version.isCompatible(v), false)
 		end
 	end,
@@ -41,12 +41,12 @@ return {
 				count += 1
 			end
 		end
-		Expect.eq(count, 5)
+		Expect.eq(count, 10)
 		count = 0
 		for _, msg in Errors.text :: { [string]: string } do
 			Expect.truthy(#msg > 0)
 			count += 1
 		end
-		Expect.eq(count, 12)
+		Expect.eq(count, 17)
 	end,
 }

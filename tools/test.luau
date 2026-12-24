@@ -51,7 +51,11 @@ end
 local violations = 0
 local files = 0
 local patterns = { "game", "workspace", "Instance%s*%.%s*new", "Vector3", "CFrame", "task%s*%.%s*wait" }
-for _, dir in { "Contracts", "Config", "Sim", "Ocean", "ShipPhysics" } do
+local audited = { "Contracts", "Config", "Sim", "Ocean", "ShipPhysics" }
+if fs.isDir("src/shared/Combat") then
+	table.insert(audited, "Combat")
+end
+for _, dir in audited do
 	walk("src/shared/" .. dir, function(path)
 		if not path:match("%.luau?$") then
 			return

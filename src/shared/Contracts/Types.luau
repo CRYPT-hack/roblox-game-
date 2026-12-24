@@ -1,5 +1,5 @@
 --!strict
--- Interface 0.1.0. Angles in degrees except wave phase. Lengths in studs.
+-- Interface 0.2.0. Angles in degrees except wave phase. Lengths in studs.
 export type Vec2 = { x: number, z: number }
 export type ShipId = string
 export type Team = "BLUE" | "RED"
@@ -21,6 +21,11 @@ export type ErrorCode =
 	| "E_LAND"
 	| "E_SPEED_NOT_ALLOWED"
 	| "E_RATE_LIMIT"
+	| "E_RELOADING"
+	| "E_OUT_OF_RANGE"
+	| "E_NO_ARC"
+	| "E_NO_LOS"
+	| "E_MODULE_DOWN"
 	| "E_INTERNAL"
 export type Order = {
 	v: string,
@@ -58,8 +63,51 @@ export type ShipState = {
 	routeProgress: number,
 	flags: number,
 	cargo: number,
+	hp: number?,
+	fires: number?,
+	roll_bias_deg: number?,
+	pitch_bias_deg: number?,
+	dcReadyAt: number?,
+	aim: Vec2?,
 }
-export type StateSnapshot = { v: string, seq: number, serverTime: number, ships: { ShipState } }
+export type Missile = { id: number, x: number, z: number, heading_deg: number }
+export type Point3 = { x: number, y: number, z: number }
+export type FireOrder = {
+	v: string,
+	orderId: string,
+	shipId: string,
+	weapon: "MAIN" | "TORP" | "MISSILE" | "DC",
+	mode: "single" | "hold" | "auto",
+	target: ({ kind: "ship", id: string } | { kind: "point", x: number, z: number, clickRenderTime: number })?,
+}
+export type FireEvent = {
+	v: string,
+	salvoId: number,
+	shipId: string,
+	mount: string,
+	weaponId: string,
+	seed: number,
+	t0: number,
+	origin: Point3,
+	vel: Point3,
+	n: number,
+	dRdTheta: number,
+	range: number,
+}
+export type ImpactEvent = {
+	v: string,
+	salvoId: number,
+	i: number,
+	t: number,
+	point: Point3,
+	kind: "SPLASH" | "HIT" | "RICOCHET" | "ISLAND",
+	shipId: string?,
+	zone: string?,
+	outcome: string?,
+}
+export type DamageEvent = { v: string, shipId: string, hp: number, events: { { kind: string, [string]: any } } }
+export type ShipDestroyed = { v: string, shipId: string, t: number, cause: string }
+export type StateSnapshot = { v: string, seq: number, serverTime: number, ships: { ShipState }, missiles: { Missile }? }
 export type RouteChanged = {
 	v: string,
 	shipId: ShipId,
@@ -89,6 +137,8 @@ export type WaveParams = {
 }
 export type SeaEnv = { speedLossFactor: number, exposure: number, waveFrom_deg: number, intensity: number }
 export type PlanarState = {
+	roll_bias_deg: number?,
+	pitch_bias_deg: number?,
 	x: number,
 	z: number,
 	heading_deg: number,

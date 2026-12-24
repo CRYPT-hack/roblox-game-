@@ -40,7 +40,7 @@ dm.ServerScriptService.Server:SetAttribute("RunSimulation", false)
 
 f.load(dm.ServerScriptService.Server.Main)
 local remotes = dm.ReplicatedStorage.Remotes
-assert(#remotes:GetChildren() == 7, "Expected seven M0 remotes")
+assert(#remotes:GetChildren() == 12, "Expected twelve v0.2 remotes")
 for name, class in f.load(dm.ReplicatedStorage.Shared.Contracts.Remotes) do
 	assert(remotes[name].ClassName == class, name)
 end

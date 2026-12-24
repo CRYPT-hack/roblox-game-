@@ -5,8 +5,8 @@ local serde = require("@lune/serde")
 local policy = serde.decode("json", fs.readFile("ownership.json"))
 local base, head, flag, session = table.unpack(process.args)
 assert(
-	#process.args == 4 and flag == "--as" and session:match("^c[123]$"),
-	"usage: lune run tools/check_ownership <base> <head|--cached> --as c1|c2|c3"
+	#process.args == 4 and flag == "--as" and session:match("^c[1234]$"),
+	"usage: lune run tools/check_ownership <base> <head|--cached> --as c1|c2|c3|c4"
 )
 
 local function git(...)

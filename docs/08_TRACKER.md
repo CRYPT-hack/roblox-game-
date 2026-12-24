@@ -7,13 +7,15 @@
 | Date | 2026-12-24 |
 | Plan revision | P-004 (final run, `docs/15`) |
 | Contract version | 0.1.0 live in I0, 0.2.0 approved for phase 3 |
-| Integrated revision | ab53ff1a52300c3809925fbd2d4e8472c4939ed6 |
+| Integrated revision | 4e67ad566fc8592ed2367c7ffd8829213d7c6a32 |
 | Current milestone | Phase 1 — Ship at sea |
 | Next gate | Cross-lane phase 1 checks per docs/15 |
 | Reference desktop specs | *to record at the first S-run* |
 | Weak device | *to choose before M5* |
 
 ## Final run integrations
+
+- origin/c2/M1-C2-04 at fa99e27cd3c9dff6370e4d9cd6df2fb5a19b3b85 merged in 4e67ad566fc8592ed2367c7ffd8829213d7c6a32.
 
 - origin/c1/phase-1 at 8e27ae2b2e8db8561e18f229032294c2ba899fd0 merged in ab53ff1a52300c3809925fbd2d4e8472c4939ed6.
 
@@ -45,7 +47,7 @@
 | M0-C1-07 | C1 | PASS headless | Approved source `c382849`, see integration/INTEGRATION_LOG.md. The older C3 placeholder check is assigned to C3 in phase 1. |
 | M1-C1-01…06 | C1 | PASS | Server authority, interpolation, routing and Studio probes. |
 | M1-C2-02 | C2 | PASS at d63dce7 | Merged after refresh. See reports/codex1/review-M1-C2-02.txt. |
-| M1-C2-04 | C2 | NEEDS FIXES | D-014 requires beam-on P-02 and 3 s / 0.70 heave and pitch. |
+| M1-C2-04 | C2 | PASS | D-014 verifies beam-on P-02 and 3 s / 0.70 heave and pitch. |
 | M1-C3-01 and -06 | C3 | READY | RTS camera, VisualLab check and editing. |
 
 ### Merge history
@@ -84,7 +86,7 @@
 | Codex C G-01..G-03 | Codex C | PASS headless | — |
 | Codex C G-04 + G-04-1 | Codex C | PASS headless at `4b195f9` (17 specs); runtime UNVERIFIED | G-05 waits for the Studio look and storm-speed runs |
 | M1-C2-02 waves | Codex B | PASS headless at `d63dce7` | Merge in I1 |
-| M1-C2-04 seakeeping | Codex B | NEEDS FIXES (retune heave and pitch, D-014) | Then M1-C2-03 and HULLS-V2 |
+| M1-C2-04 seakeeping | Codex B | PASS (D-014) | Then M1-C2-03 and HULLS-V2 |
 | Integration I0 | Codex A | PASS headless at `c382849`; Studio run UNVERIFIED | Merge to main, then I1 with Codex B's branches |
 | Hull profiles for new classes | Codex B | READY | Branch `c2/HULLS-V2` |
 

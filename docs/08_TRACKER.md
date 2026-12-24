@@ -7,11 +7,15 @@
 | Date | 2026-12-24 |
 | Plan revision | P-004 (final run, `docs/15`) |
 | Contract version | 0.1.0 live in I0, 0.2.0 approved for phase 3 |
-| Integrated revision | I1 waves `e9e798f6037ecc84cbf91751f7d00c3426c963b9` on main |
+| Integrated revision | ab53ff1a52300c3809925fbd2d4e8472c4939ed6 |
 | Current milestone | Phase 1 — Ship at sea |
 | Next gate | Cross-lane phase 1 checks per docs/15 |
 | Reference desktop specs | *to record at the first S-run* |
 | Weak device | *to choose before M5* |
+
+## Final run integrations
+
+- origin/c1/phase-1 at 8e27ae2b2e8db8561e18f229032294c2ba899fd0 merged in ab53ff1a52300c3809925fbd2d4e8472c4939ed6.
 
 ## Decisions log
 
@@ -39,7 +43,7 @@
 |---|---|---|---|
 | M0 C1, C2, C3 and G-01…04 | All | PASS headless | Integrated through I0. Runtime UNVERIFIED. |
 | M0-C1-07 | C1 | PASS headless | Approved source `c382849`, see integration/INTEGRATION_LOG.md. The older C3 placeholder check is assigned to C3 in phase 1. |
-| M1-C1-01…06 | C1 | IN PROGRESS | Server authority, interpolation, routing and Studio probes. |
+| M1-C1-01…06 | C1 | PASS | Server authority, interpolation, routing and Studio probes. |
 | M1-C2-02 | C2 | PASS at d63dce7 | Merged after refresh. See reports/codex1/review-M1-C2-02.txt. |
 | M1-C2-04 | C2 | NEEDS FIXES | D-014 requires beam-on P-02 and 3 s / 0.70 heave and pitch. |
 | M1-C3-01 and -06 | C3 | READY | RTS camera, VisualLab check and editing. |

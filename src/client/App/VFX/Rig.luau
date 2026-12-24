@@ -1,5 +1,7 @@
 local Budget = require("../Render/Budget")
 local Adapter = require("../Ships/StateAdapter")
+local Textures = require("../Fx/Textures")
+local Wake = require("../Fx/Wake")
 local Rig = {}
 local vec = Vector3.new
 local rgb = Color3.fromRGB
@@ -66,17 +68,29 @@ function Rig.build(model, profile, piece, lod)
 		})
 	end
 	local lights, rust = {}, {}
-	local spray, wake
+	local wakeRig
 	if lod < 3 then
-		socket(hull, "WakeStern", vec(0, line, l * 0.5))
-		spray = emitter(socket(hull, "BowSpray", vec(0, line, -l * 0.5)), "Spray", rgb(223, 243, 241), b * 0.35, 0.75)
-		wake = Instance.new("Trail")
+		local stern = socket(hull, "WakeStern", vec(0, line, l * 0.5))
+		local wash = emitter(stern, "PropellerWash", rgb(188, 237, 231), b * 0.38, 1.7)
+		wash.EmissionDirection = Enum.NormalId.Back
+		wash.Speed = NumberRange.new(4, 10)
+		local spray =
+			emitter(socket(hull, "BowSpray", vec(0, line, -l * 0.5)), "Spray", rgb(223, 243, 241), b * 0.35, 0.75)
+		spray.SpreadAngle = Vector2.new(65, 15)
+		spray.Acceleration = vec(0, -25, 0)
+		local wake = Instance.new("Trail")
+		Textures.prepare("Wake")
+		Textures.bind(wake, "TextureContent", "Wake")
+		wake.TextureMode = Enum.TextureMode.Wrap
+		wake.TextureLength = b
+		wake.MinLength = 0.25
 		wake.Enabled = false
 		wake.Color = ColorSequence.new(rgb(185, 230, 227))
 		wake.Transparency = NumberSequence.new(0.42, 1)
 		wake.Attachment0 = socket(hull, "WakePort", vec(-b * 0.45, line + 0.6, l * 0.5))
 		wake.Attachment1 = socket(hull, "WakeStarboard", vec(b * 0.45, line + 0.6, l * 0.5))
 		wake.Parent = hull
+		wakeRig = { trail = wake, spray = spray, wash = wash, beam = b, length = l, line = line }
 		for _, side in { -1, 1 } do
 			local lamp = piece(
 				"Lamp",
@@ -102,7 +116,7 @@ function Rig.build(model, profile, piece, lod)
 			end
 		end
 	end
-	return function(visual, power, wind, time, q)
+	return function(visual, power, wind, time, q, speed)
 		local breeze = CFrame.Angles(0, -math.rad(wind), 0):VectorToWorldSpace(vec(0, 2, 7))
 		exhaust.Acceleration = breeze
 		Budget.rate(exhaust, if lod == 3 then 0 else q * (0.6 + power))
@@ -117,10 +131,8 @@ function Rig.build(model, profile, piece, lod)
 				slot.decal.Transparency = if damaged and Budget.take("decal", 1) == 1 then 0 else 1
 			end
 		end
-		if wake then
-			Budget.rate(spray, power ^ 2 * q * 12)
-			Budget.enable("wake", wake, power > 0.02)
-			wake.Lifetime = 0.55 + power * q * 0.85
+		if wakeRig then
+			Wake.update(Budget, wakeRig, speed, power, q)
 		end
 		for _, light in lights do
 			Budget.enable("light", light, true)

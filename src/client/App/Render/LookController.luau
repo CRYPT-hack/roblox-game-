@@ -58,7 +58,7 @@ function LookController.new()
 	lighting.EnvironmentSpecularScale = 0.84
 	local current
 	local controller = {}
-	function controller:update(weather, distance, q, dt)
+	function controller:update(weather, distance, q, dt, flash)
 		local hour = weather.clockTimeHours or workspace:GetAttribute("TidewatchHour")
 		if type(hour) ~= "number" then
 			hour = nil
@@ -89,6 +89,7 @@ function LookController.new()
 		grade.TintColor = tint(grade.TintColor, p.tint)
 		grade.Contrast = mix(grade.Contrast, p.contrast)
 		grade.Saturation = mix(grade.Saturation, p.saturation)
+		grade.Brightness = (flash or 0) * 0.16
 		bloom.Intensity = 0.065 * q
 		lens.Enabled = workspace:GetAttribute("TidewatchTiltShift") == true and q >= 2
 		if lens.Enabled then

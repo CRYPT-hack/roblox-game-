@@ -18,6 +18,7 @@ local Policy = require("./VisualPolicy")
 local Glow = require("./SelectionGlow")
 local Rig = require("../VFX/Rig")
 local Look = require("../VFX/Look")
+local Weather = require("../Fx/Weather")
 local ShipRenderer = {}
 ShipRenderer.__index = ShipRenderer
 local active
@@ -37,6 +38,9 @@ function ShipRenderer.new(store)
 		surface = Surface.new(regions, workspace:FindFirstChild("World"), level),
 	}, ShipRenderer)
 	Glow.start(active)
+	active.sky = Weather.new(folder, function(x, z)
+		return OceanRenderer.getRenderedHeight(x, z) or level
+	end)
 	return active
 end
 local function clear(rig)
@@ -118,9 +122,6 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 	local camera = workspace.CurrentCamera
 	local selected = focused(self, camera)
 	local weather = self.store:getWeather()
-	if self.look and camera then
-		self.look:update(weather, (camera.CFrame.Position - camera.Focus.Position).Magnitude, q, dt)
-	end
 	if self.weather ~= weather then
 		self.waves = weatherWaves.paramsFor(weather, regions)
 		self.weather = weather
@@ -128,6 +129,10 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 	-- Finalize the snapped center, zoom and fallback before drawing any hull.
 	self.surface:update(self.waves, now, q, dt, selected)
 	local seaTime = self.surface.seaTime or now
+	local flash = if self.sky and camera then self.sky:update(weather, camera, now, q) else 0
+	if self.look and camera then
+		self.look:update(weather, (camera.CFrame.Position - camera.Focus.Position).Magnitude, q, dt, flash)
+	end
 	for _, entry in self.ships do
 		entry.visible = false
 	end
@@ -199,7 +204,14 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 			if not ship.model.Parent then
 				ship.model.Parent = self.folder
 			end
-			ship.rig.update(visual, Look.power(planar.u_sps, ship.profile.maxSpeed_sps), weather.windFrom_deg, now, q)
+			ship.rig.update(
+				visual,
+				Look.power(planar.u_sps, ship.profile.maxSpeed_sps),
+				weather.windFrom_deg,
+				now,
+				q,
+				planar.u_sps
+			)
 			ship.visible = true
 		end
 	end
@@ -217,6 +229,9 @@ function ShipRenderer.setSelected(id)
 	if active then
 		active.selectedId = id
 	end
+end
+function ShipRenderer.smokeScreen(x, z, seconds)
+	return active and active.sky and active.sky:screen(x, z, seconds, workspace:GetServerTimeNow())
 end
 function ShipRenderer.getVisualPose(id)
 	local ship = active and active.ships[id]
@@ -242,6 +257,9 @@ function ShipRenderer:destroy()
 		self.look:destroy()
 	end
 	self.surface:destroy()
+	if self.sky then
+		self.sky:destroy()
+	end
 	self.bucket:release(self.folder)
 	table.clear(self.ships)
 end

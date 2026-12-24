@@ -27,8 +27,8 @@ function Textures.pixels(name, size, yieldRow)
 				r, g, b, a = sprite(x, y, t, name == "Fireball")
 			elseif name == "Wake" then
 				local n = math.noise(x * 5, y * 10, 3) + 0.4 * math.noise(x * 22, y * 28)
-				local band = math.max(0, 1 - math.abs(math.abs(x) - 0.8 - 0.07 * n) * 6)
-				local wash = math.max(0, 1 - 3 * math.abs(x))
+				local band = math.max(0, 1 - math.abs(math.abs(y) - 0.8 - 0.07 * n) * 6)
+				local wash = math.max(0, 1 - 3 * math.abs(y))
 				a = (band + wash * 0.75) * math.clamp(0.55 + n, 0, 1)
 			else
 				local rim = math.sqrt(x * x + y * y)

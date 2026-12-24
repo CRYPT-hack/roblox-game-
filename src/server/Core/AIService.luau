@@ -1,6 +1,6 @@
 local AI = {}
 function AI.choose(sim, s)
-	local best, utility, current = nil, -1, 0
+	local best, utility, current, arrival = nil, -1, 0, nil
 	for _, name in { "ALPHA", "BRAVO" } do
 		local zone = sim.config.zones[name]
 		local dest = zone.center
@@ -18,7 +18,7 @@ function AI.choose(sim, s)
 			current = score
 		end
 		if score > utility then
-			best, utility = name, score
+			best, utility, arrival = name, score, sim.time + eta
 		end
 	end
 	if not best or best == sim.target or utility < current * 1.2 or sim.time - (sim.lastSwitch or -math.huge) < 15 then
@@ -35,7 +35,7 @@ function AI.choose(sim, s)
 	}
 	if sim:submit("AI", o).accepted then
 		sim.target, sim.lastSwitch = best, sim.time
-		table.insert(sim.decisions, { t = sim.time, target = best, utility = utility })
+		table.insert(sim.decisions, { t = sim.time, arrival = arrival, target = best, utility = utility })
 	end
 end
 return AI

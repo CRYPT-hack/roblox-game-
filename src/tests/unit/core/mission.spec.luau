@@ -76,7 +76,7 @@ return {
 			local last = -100
 			local summary = {}
 			for _, v in sim.decisions do
-				E.truthy(v.t - last >= 15 and v.t <= sim.deadline)
+				E.truthy(v.t - last >= 15 and v.t <= sim.deadline and v.arrival >= v.t and v.arrival <= sim.deadline)
 				last = v.t
 				table.insert(summary, tostring(v.t) .. v.target)
 			end
@@ -86,6 +86,14 @@ return {
 		local first = run()
 		E.eq(first, run())
 		print("AI-01", first)
+	end,
+	["AI-01 rejects both zones when only one tick remains"] = function()
+		local sim = Sim.new(D, 0)
+		sim:begin()
+		sim.deadline = sim.time + 0.05
+		require("../../../server/Core/AIService").choose(sim, sim.ships.R11)
+		E.eq(#sim.decisions, 0)
+		E.eq(sim.ships.R11.version, 0)
 	end,
 	["relay, joint docking, setback cooldown, grounding, loss when outscored"] = function()
 		local sim = Sim.new(D, 0)

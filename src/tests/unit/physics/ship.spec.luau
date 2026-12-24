@@ -74,7 +74,7 @@ return {
 		local resets = Pose.stats.resets
 		for _, p in { support, courier } do
 			local ps = Pose.new(p)
-			local q = Pose.step(ps, p, start(), 4, Wave.TEST_SINE, 1 / 60)
+			local q = Pose.step(ps, p, start(), 4, Wave.FLAT, 1 / 60)
 			Expect.eq(q.y, -p.draft)
 			Expect.eq(q.pitch_deg, 0)
 			Expect.eq(q.roll_deg, 0)

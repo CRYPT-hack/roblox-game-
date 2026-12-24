@@ -1,6 +1,8 @@
 # TIDEWATCH graphics review
 
-[All four reports](TIDEWATCH-C4-reports.txt) and the [check transcript](TIDEWATCH-C4-checks.txt) cover the P-003 graphics work through ca21c85. The subsequent evidence commit adds only reports and verification helpers. Machine-specific path prefixes and trailing whitespace were removed from the logs.
+[Current combined report](G01-G04.txt) and [G-04-1 checks](G04-1-checks.txt) cover the corrected waterline, zoom and Studio procedures. The tested source is 47a78f0.
+
+[Original four reports](TIDEWATCH-C4-reports.txt) and the [check transcript](TIDEWATCH-C4-checks.txt) cover the P-003 graphics work through ca21c85. The subsequent evidence commit adds only reports and verification helpers. Machine-specific path prefixes and trailing whitespace were removed from the logs.
 
 | Task | Tested revision | Report |
 | --- | --- | --- |
@@ -8,6 +10,7 @@
 | Quality and pooling | 9199097 | [G-02](TIDEWATCH-C4-G-02-report.txt) |
 | Six ship classes and two palettes | 8a8e5ef | [G-03](TIDEWATCH-C4-G-03-report.txt) |
 | Ocean and review probes | ca21c85 | [G-04](TIDEWATCH-C4-G-04-report.txt) |
+| Waterline correction | 47a78f0 | [G-04-1](G01-G04.txt) |
 
 ## Reproduce the checks
 

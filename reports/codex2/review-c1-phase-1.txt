@@ -1,3 +1,14 @@
+C1 phase 1 round 2 | PASS headless | 8e27ae2b2e8db8561e18f229032294c2ba899fd0
+Codex B independently checked detached HEAD against main 1934dd4. Inspected source, specs, integration and project changes.
+lune run tools/test -> 64 passing cases, 19 specs, 0 failures, 0 purity violations
+stylua --check src tools lab integration and selene src tools lab integration -> clean
+rojo build <project> -o build/<place>.rbxl -> default, tests, lab/visual/visual and lab/physics/physics .project.json builds succeeded
+lune run tools/check_ownership 1934dd4 HEAD --as c1 -> 22 paths, 0 violations
+git diff --check 1934dd4 HEAD, lune run integration/check_i0 and lune run lab/physics/check_course -> passed
+The 120 s midpoint clock probe now checks median offset <=20 ms and drift <5 ms/min. Runtime under 0 and 100 ms simulated latency UNVERIFIED.
+Studio live networking, clock, route trace, client visuals and playthroughs UNVERIFIED.
+
+Round 1
 C1 phase 1 | NEEDS FIXES | 29da76d95a4c65cbf43c60741e16c394644066cc
 Codex B independently checked detached HEAD against main 1934dd4. Inspected source, specs, integration and project changes.
 lune run tools/test -> 64 passing cases, 19 specs, 0 failures, 0 purity violations

@@ -1,0 +1,9 @@
+c4-phase-2 | PASS headless | 80320541de9c7b7eddd19807987a6a978355e337
+Codex B reviewed source and test diffs and ran checks independently on a detached checkout against main facd4b1.
+lune run tools/test -> 93 passing cases, 26 specs, 0 failures, 0 purity violations
+stylua --check src tools lab integration and selene src tools lab integration -> clean
+rojo build <project> -o build/<place>.rbxl -> default, tests, lab/visual/visual and lab/physics/physics .project.json builds succeeded
+lune run tools/check_ownership facd4b1 HEAD --as c4 -> 10 paths, 0 violations
+git diff --check facd4b1 HEAD, lune run integration/check_i0 and lune run lab/physics/check_course -> passed
+Reviewed wake and weather diffs on 46f7f0e and refreshed 8032054. V-03 tests measure 0.5 to 2 s turn memory, 19.47 degree Kelvin angle and 12-ship budget tiers. Weather tests exercise near/far splash visibility and storm pulse without writing simulation state. Legacy C3 visual check remains separate.
+Studio networking, live rendering, performance and playthroughs at this SHA UNVERIFIED.

@@ -9,12 +9,32 @@ local classes = require(config:WaitForChild("ShipClasses"))
 local PlaceholderHull = require(script.Parent.PlaceholderHull)
 local ShipRenderer = {}
 ShipRenderer.__index = ShipRenderer
+local activeRenderer
 
 function ShipRenderer.new(store)
 	local folder = Instance.new("Folder")
 	folder.Name = "ClientShips"
 	folder.Parent = workspace
-	return setmetatable({ store = store, folder = folder, ships = {} }, ShipRenderer)
+	local self = setmetatable({ store = store, folder = folder, ships = {} }, ShipRenderer)
+	activeRenderer = self
+	return self
+end
+
+function ShipRenderer.getVisualPose(selfOrId, maybeId)
+	local renderer, id
+	if type(selfOrId) == "table" and selfOrId.ships then
+		renderer, id = selfOrId, maybeId
+	else
+		renderer, id = activeRenderer, selfOrId
+	end
+	if not renderer or not id then
+		return nil, nil
+	end
+	local ship = renderer.ships[id]
+	if not ship then
+		return nil, nil
+	end
+	return ship.transform, table.clone(ship.pose)
 end
 
 function ShipRenderer:_create(id, hullId)
@@ -43,9 +63,10 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 	for _, id in ipairs(ids) do
 		local planar = self.store:planarAt(id, planarTime)
 		local state = self.store:getLatest(id)
+		local classDef = state and classes[state.class]
 		local ship = self.ships[id]
-		if planar and state then
-			local hullId = classes[state.class].hull
+		if planar and state and classDef then
+			local hullId = classDef.hull
 			if ship and (ship.profile.id ~= hullId or ship.model.Parent ~= self.folder) then
 				ship.model:Destroy()
 				ship = nil
@@ -75,6 +96,9 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 end
 
 function ShipRenderer:destroy()
+	if activeRenderer == self then
+		activeRenderer = nil
+	end
 	self.folder:Destroy()
 	table.clear(self.ships)
 end

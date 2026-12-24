@@ -7,13 +7,15 @@
 | Date | 2026-12-24 |
 | Plan revision | P-004 (final run, `docs/15`) |
 | Contract version | 0.1.0 live in I0, 0.2.0 approved for phase 3 |
-| Integrated revision | 21e89158f47b5e89dd84ef004bc8344c6bb5acff |
+| Integrated revision | 3ba7f519febe3488af4f7058ab43c1c3b574e589 |
 | Current milestone | Phase 1 — Ship at sea |
 | Next gate | Cross-lane phase 1 checks per docs/15 |
 | Reference desktop specs | *to record at the first S-run* |
 | Weak device | *to choose before M5* |
 
 ## Final run integrations
+
+- origin/c1/phase-2-integration at f5f921d971a9f8fdcacf0178d85c84f42f88b00f merged in 3ba7f519febe3488af4f7058ab43c1c3b574e589.
 
 - origin/c4/phase-1 at 9d9b1d203366327ef635d82d08bc10f8e8cc2845 merged in 21e89158f47b5e89dd84ef004bc8344c6bb5acff.
 

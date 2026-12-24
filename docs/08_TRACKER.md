@@ -4,7 +4,7 @@
 
 | Field | Value |
 |---|---|
-| Date | 2026-12-23 |
+| Date | 2026-12-24 |
 | Plan revision | P-003 |
 | Contract version | 0.1.0 (draft, not yet in code) |
 | Integrated revision | `6bd53c2` on `c1/M0-C1-01` (ad hoc; I0 still to run on `main`) |
@@ -22,6 +22,8 @@
 | 2026-12-14 | D-003 | Server Authority model (`AuthorityMode = Server`) not adopted for M0–M4 | Ships are order-driven and slow; prediction and rollback add cost without benefit |
 | 2026-12-14 | D-004 | Shared clock = `workspace:GetServerTimeNow()`; ships rendered 0.2 s behind; seakeeping evaluated at t_now | Hull and visible water use the same t, so the waterline stays matched |
 | 2026-12-14 | D-005 | Git + Rojo; one lab place per session; only C1 builds the integrated place | One writer per place file |
+| 2026-12-24 | D-012 (proposed) | Keep "Before the Strait Closes" as Mission 1, a logistics/tutorial mission; combat missions get new storyboards after P-004 | Keeps Omni's CIN-01/02 usable under D-009 |
+| 2026-12-24 | D-013 | Generated clips are published as GitHub Release assets, never in Git history | Keeps every agent's clone small |
 | 2026-12-23 | D-009 | Military-sim RTS with a Defilade-inspired isometric look; fictional weapons and factions; no gore | Creative director's decision |
 | 2026-12-23 | D-010 | New lane C4 = ChatGPT Codex C (graphics tech); combat maths in `src/shared/Combat` owned by Codex B; server CombatService by Codex A | Graphics requested for Codex; ballistics is physics |
 | 2026-12-23 | D-011 | Ships ship as generated low-poly .glb meshes (hierarchy + pivots) first; PBR textures later | 20k triangle cap per mesh; only FBX/glTF keep hierarchy |
@@ -65,6 +67,12 @@
 | Ship meshes (prototypes/ships) | Codex C | READY | Import .glb into VisualLab, report |
 | Graphics G-01…G-04 | Codex C | READY | Start from docs/14 |
 | Military story bible | Claude | TODO (P-004) | Needs your faction decisions |
+| CIN-01 shot lists | Gemini Omni | PASS (A5 end pose corrected by director) | Gemini 4 Neon builds from `media/storyboards/CIN-01_shots_v1.json` in M2-C3-06 |
+| CIN-02 teaser plan | Gemini Omni | PASS | Gameplay capture after M2 |
+| CIN-03 clips (11 × 10 s) | Gemini Omni | WAITING (upload) | User drops files in Downloads\\tidewatch-clips; Claude reviews and publishes to Release `media-clips-v1` |
+| Codex C G-01..G-03 | Codex C | PASS headless | — |
+| Codex C G-04 | Codex C | NEEDS FIXES (ocean blend for far ships) | Correction prompt sent 24 Dec |
+| Hull profiles for new classes | Codex B | READY | Branch `c2/HULLS-V2` |
 
 Status values: READY · IN PROGRESS · IN REVIEW · PASS · NEEDS FIXES · BLOCKED · UNVERIFIED · WAITING.
 

@@ -1,0 +1,428 @@
+{
+  "version": "CIN-01 r1",
+  "source": "Gemini Omni shot list (Google Doc tidewatch-cinematics.md), transcribed 2026-12-24",
+  "frame": "Lantern hull centre at the waterline; axes (right=starboard, up, forward=bow). Metres in *_m, studs in *_studs (1 stud = 0.28 m). In Roblox hull space forward = -Z, so studs.z = -forward.",
+  "sequences": {
+    "intro": {
+      "total_s": 20.0,
+      "skippable": true
+    },
+    "sting": {
+      "total_s": 3.0
+    },
+    "win": {
+      "total_s": 9.0
+    },
+    "loss": {
+      "total_s": 8.5
+    }
+  },
+  "shots": [
+    {
+      "id": "A1",
+      "sequence": "intro",
+      "duration_s": 3.5,
+      "fov_deg": 42,
+      "move": "drift",
+      "easing": "Linear",
+      "start_m": {
+        "right": -12,
+        "up": 3.5,
+        "forward": 56
+      },
+      "end_m": {
+        "right": -16,
+        "up": 4.0,
+        "forward": 50
+      },
+      "lookAt_m": {
+        "right": 0,
+        "up": 4.0,
+        "forward": 32
+      },
+      "start_studs": {
+        "x": -42.86,
+        "y": 12.5,
+        "z": -200.0
+      },
+      "end_studs": {
+        "x": -57.14,
+        "y": 14.29,
+        "z": -178.57
+      },
+      "lookAt_studs": {
+        "x": 0.0,
+        "y": 14.29,
+        "z": -114.29
+      },
+      "radio": null
+    },
+    {
+      "id": "A2",
+      "sequence": "intro",
+      "duration_s": 3.5,
+      "fov_deg": 38,
+      "move": "drift",
+      "easing": "SineInOut",
+      "start_m": {
+        "right": -32,
+        "up": 9.0,
+        "forward": 12
+      },
+      "end_m": {
+        "right": -35,
+        "up": 9.5,
+        "forward": 2
+      },
+      "lookAt_m": {
+        "right": 0,
+        "up": 11.0,
+        "forward": -6
+      },
+      "start_studs": {
+        "x": -114.29,
+        "y": 32.14,
+        "z": -42.86
+      },
+      "end_studs": {
+        "x": -125.0,
+        "y": 33.93,
+        "z": -7.14
+      },
+      "lookAt_studs": {
+        "x": 0.0,
+        "y": 39.29,
+        "z": 21.43
+      },
+      "radio": null
+    },
+    {
+      "id": "A3",
+      "sequence": "intro",
+      "duration_s": 3.5,
+      "fov_deg": 50,
+      "move": "static",
+      "easing": "None",
+      "start_m": {
+        "right": 14,
+        "up": 14.0,
+        "forward": -10
+      },
+      "end_m": {
+        "right": 14,
+        "up": 14.0,
+        "forward": -10
+      },
+      "lookAt_m": {
+        "right": 8,
+        "up": 6.0,
+        "forward": 180
+      },
+      "start_studs": {
+        "x": 50.0,
+        "y": 50.0,
+        "z": 35.71
+      },
+      "end_studs": {
+        "x": 50.0,
+        "y": 50.0,
+        "z": 35.71
+      },
+      "lookAt_studs": {
+        "x": 28.57,
+        "y": 21.43,
+        "z": -642.86
+      },
+      "radio": "Storm's coming in from the east."
+    },
+    {
+      "id": "A4",
+      "sequence": "intro",
+      "duration_s": 3.5,
+      "fov_deg": 32,
+      "move": "drift",
+      "easing": "SineInOut",
+      "start_m": {
+        "right": 6,
+        "up": 16.0,
+        "forward": 60
+      },
+      "end_m": {
+        "right": 12,
+        "up": 16.5,
+        "forward": 64
+      },
+      "lookAt_m": {
+        "right": 0,
+        "up": 18.0,
+        "forward": 320
+      },
+      "start_studs": {
+        "x": 21.43,
+        "y": 57.14,
+        "z": -214.29
+      },
+      "end_studs": {
+        "x": 42.86,
+        "y": 58.93,
+        "z": -228.57
+      },
+      "lookAt_studs": {
+        "x": 0.0,
+        "y": 64.29,
+        "z": -1142.86
+      },
+      "radio": "You've got five minutes before I close the strait."
+    },
+    {
+      "id": "A5",
+      "sequence": "intro",
+      "duration_s": 6.0,
+      "fov_deg": 55,
+      "move": "rise",
+      "easing": "CubicInOut",
+      "start_m": {
+        "right": 24,
+        "up": 10.0,
+        "forward": -48
+      },
+      "end_m": {
+        "right": 30,
+        "up": 135.0,
+        "forward": -85
+      },
+      "lookAt_m": {
+        "right": -10,
+        "up": 0.0,
+        "forward": 60
+      },
+      "start_studs": {
+        "x": 85.71,
+        "y": 35.71,
+        "z": 171.43
+      },
+      "end_studs": {
+        "x": 107.14,
+        "y": 482.14,
+        "z": 303.57
+      },
+      "lookAt_studs": {
+        "x": -35.71,
+        "y": 0.0,
+        "z": -214.29
+      },
+      "radio": null,
+      "director_correction": {
+        "reason": "Omni's end pose looks down at 41.9 deg with FOV 55; the RTS command camera runs at 50-55 deg pitch, FOV about 35. Without this the handoff visibly jumps.",
+        "end_m": {
+          "right": 18.0,
+          "up": 135,
+          "forward": -41.7
+        },
+        "end_studs": {
+          "x": 64.29,
+          "y": 482.14,
+          "z": 148.93
+        },
+        "end_fov_deg": 35,
+        "fov_blend": "lerp 55 -> 35 over the last 2.0 s",
+        "rule": "At t = 6.0 s the camera pose must equal CameraController's RTS pose for the selected ship; take CameraController's pose as truth if it differs."
+      }
+    },
+    {
+      "id": "B1",
+      "sequence": "sting",
+      "duration_s": 3.0,
+      "fov_deg": 40,
+      "move": "drift",
+      "easing": "Linear",
+      "start_m": {
+        "right": -18,
+        "up": 7.0,
+        "forward": 95
+      },
+      "end_m": {
+        "right": -13,
+        "up": 7.5,
+        "forward": 98
+      },
+      "lookAt_m": {
+        "right": 4,
+        "up": 6.0,
+        "forward": 155
+      },
+      "start_studs": {
+        "x": -64.29,
+        "y": 25.0,
+        "z": -339.29
+      },
+      "end_studs": {
+        "x": -46.43,
+        "y": 26.79,
+        "z": -350.0
+      },
+      "lookAt_studs": {
+        "x": 14.29,
+        "y": 21.43,
+        "z": -553.57
+      },
+      "radio": null
+    },
+    {
+      "id": "B2",
+      "sequence": "win",
+      "duration_s": 4.0,
+      "fov_deg": 42,
+      "move": "drift",
+      "easing": "QuadOut",
+      "start_m": {
+        "right": -22,
+        "up": 4.5,
+        "forward": 48
+      },
+      "end_m": {
+        "right": -26,
+        "up": 5.5,
+        "forward": 40
+      },
+      "lookAt_m": {
+        "right": -4,
+        "up": 6.0,
+        "forward": 10
+      },
+      "start_studs": {
+        "x": -78.57,
+        "y": 16.07,
+        "z": -171.43
+      },
+      "end_studs": {
+        "x": -92.86,
+        "y": 19.64,
+        "z": -142.86
+      },
+      "lookAt_studs": {
+        "x": -14.29,
+        "y": 21.43,
+        "z": -35.71
+      },
+      "radio": null
+    },
+    {
+      "id": "B3",
+      "sequence": "win",
+      "duration_s": 5.0,
+      "fov_deg": 48,
+      "move": "rise",
+      "easing": "CubicInOut",
+      "start_m": {
+        "right": -28,
+        "up": 12.0,
+        "forward": -25
+      },
+      "end_m": {
+        "right": -42,
+        "up": 58.0,
+        "forward": -55
+      },
+      "lookAt_m": {
+        "right": 15,
+        "up": 14.0,
+        "forward": 45
+      },
+      "start_studs": {
+        "x": -100.0,
+        "y": 42.86,
+        "z": 89.29
+      },
+      "end_studs": {
+        "x": -150.0,
+        "y": 207.14,
+        "z": 196.43
+      },
+      "lookAt_studs": {
+        "x": 53.57,
+        "y": 50.0,
+        "z": -160.71
+      },
+      "radio": "Lines fast. Welcome in, Lantern."
+    },
+    {
+      "id": "B4",
+      "sequence": "loss",
+      "duration_s": 4.0,
+      "fov_deg": 38,
+      "move": "drift",
+      "easing": "QuadOut",
+      "start_m": {
+        "right": 16,
+        "up": 6.5,
+        "forward": 70
+      },
+      "end_m": {
+        "right": 20,
+        "up": 7.0,
+        "forward": 66
+      },
+      "lookAt_m": {
+        "right": 0,
+        "up": 4.0,
+        "forward": 115
+      },
+      "start_studs": {
+        "x": 57.14,
+        "y": 23.21,
+        "z": -250.0
+      },
+      "end_studs": {
+        "x": 71.43,
+        "y": 25.0,
+        "z": -235.71
+      },
+      "lookAt_studs": {
+        "x": 0.0,
+        "y": 14.29,
+        "z": -410.71
+      },
+      "radio": null
+    },
+    {
+      "id": "B5",
+      "sequence": "loss",
+      "duration_s": 4.5,
+      "fov_deg": 46,
+      "move": "rise",
+      "easing": "SineInOut",
+      "start_m": {
+        "right": -26,
+        "up": 8.0,
+        "forward": 35
+      },
+      "end_m": {
+        "right": -34,
+        "up": 34.0,
+        "forward": 18
+      },
+      "lookAt_m": {
+        "right": 0,
+        "up": 7.0,
+        "forward": 0
+      },
+      "start_studs": {
+        "x": -92.86,
+        "y": 28.57,
+        "z": -125.0
+      },
+      "end_studs": {
+        "x": -121.43,
+        "y": 121.43,
+        "z": -64.29
+      },
+      "lookAt_studs": {
+        "x": 0.0,
+        "y": 25.0,
+        "z": 0.0
+      },
+      "radio": "Strait's closed, Lantern. Hold outside the outer buoy till it clears."
+    }
+  ]
+}

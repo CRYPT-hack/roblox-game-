@@ -1,0 +1,5 @@
+# Video files never go into Git history. They are published as GitHub Release assets.
+*.mp4
+*.mov
+*.webm
+*.mkv

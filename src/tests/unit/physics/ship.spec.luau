@@ -64,7 +64,11 @@ return {
 			Expect.eq(p.tau_r, 6)
 			Expect.eq(p.rollGain, 1.6)
 			Expect.eq(p.rollPeriod_s, 10)
-			Expect.eq(p.heaveDamping, 0.3)
+			Expect.eq(p.rollDamping, 0.1)
+			Expect.eq(p.heavePeriod_s, 3)
+			Expect.eq(p.pitchPeriod_s, 3)
+			Expect.eq(p.heaveDamping, 0.7)
+			Expect.eq(p.pitchDamping, 0.7)
 		end
 		Expect.errors(function()
 			Hulls.get("UNKNOWN")

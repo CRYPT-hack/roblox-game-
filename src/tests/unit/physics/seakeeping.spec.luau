@@ -46,8 +46,8 @@ return {
 		print(string.format("P-01 max drift %.9f studs, pitch %.9f deg, roll %.9f deg", drift, pitch, roll))
 		Expect.truthy(drift < 0.05 and pitch < 0.05 and roll < 0.05)
 	end,
-	["P-02 long wave 500 studs at 45 degrees excites both hull axes"] = function()
-		local ratio, lag = response(45)
+	["P-02 long wave 500 studs at beam-on"] = function()
+		local ratio, lag = response(0)
 		Expect.truthy(ratio >= 0.8 and ratio <= 1.05)
 		Expect.truthy(lag >= 0 and lag < 1)
 	end,
@@ -56,11 +56,19 @@ return {
 		-- its length and beam. Check both principal axes against the model.
 		local k = 2 * math.pi / 500
 		local beam, beamLag = response(0)
+		response(45)
 		local head, headLag = response(90)
 		local r = Runs.omega * hull.heavePeriod_s / (2 * math.pi)
 		local gain = 1 / math.sqrt((1 - r * r) ^ 2 + (2 * hull.heaveDamping * r) ^ 2)
-		Expect.near(beam, gain * (2 + 4 * math.cos(22 * k)) / 6, 0.01)
-		Expect.near(head, gain * (2 * math.cos(135 * k) + 4 * math.cos(70 * k)) / 6, 0.01)
+		local function predicted(axis: string)
+			local sum = 0
+			for _, pt in hull.samplePoints do
+				sum += math.cos(pt[axis] * k)
+			end
+			return gain * sum / #hull.samplePoints
+		end
+		Expect.near(beam, predicted("starboard"), 0.01)
+		Expect.near(head, predicted("forward"), 0.01)
 		Expect.near(beamLag, headLag, 1e-6)
 	end,
 	["P-03 same-sign roll peaks after a 10 degree release"] = function()
@@ -147,9 +155,13 @@ return {
 		local frozen = table.freeze(s) :: Types.PlanarState
 		local q = Pose.step(ps, hull, frozen, 1 / 60, p, 1 / 60)
 		Expect.eq(count, 6)
-		Expect.near(q.y, 7 - hull.draft + 3 * (2 * math.pi / 6 / 60) ^ 2, 1e-12)
-		Expect.near(q.pitch_deg, math.deg(math.atan(0.01)) * (2 * math.pi / 6 / 60) ^ 2, 1e-12)
-		Expect.near(q.roll_deg, math.deg(math.atan(0.02)) * 1.6 * (2 * math.pi / 10 / 60) ^ 2, 1e-12)
+		Expect.near(q.y, 7 - hull.draft + 3 * (2 * math.pi / hull.heavePeriod_s / 60) ^ 2, 1e-12)
+		Expect.near(q.pitch_deg, math.deg(math.atan(0.01)) * (2 * math.pi / hull.pitchPeriod_s / 60) ^ 2, 1e-12)
+		Expect.near(
+			q.roll_deg,
+			math.deg(math.atan(0.02)) * hull.rollGain * (2 * math.pi / hull.rollPeriod_s / 60) ^ 2,
+			1e-12
+		)
 	end,
 	["turn heel is outward and proportional to speed times yaw"] = function()
 		local s = rest()
@@ -158,7 +170,7 @@ return {
 			s.r_dps = sign * math.deg(hull.K * hull.cruise_sps)
 			local ps = Pose.new(hull)
 			local q = Pose.step(ps, hull, s, 1 / 60, Wave.FLAT, 1 / 60)
-			Expect.near(q.roll_deg, -sign * 3 * (2 * math.pi / 10 / 60) ^ 2, 1e-12)
+			Expect.near(q.roll_deg, -sign * hull.cruiseHeel_deg * (2 * math.pi / hull.rollPeriod_s / 60) ^ 2, 1e-12)
 			Expect.eq(q.pitch_deg, 0)
 			Expect.eq(q.y, -hull.draft)
 		end

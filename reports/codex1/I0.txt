@@ -1,0 +1,184 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX 1 (Codex A, C1)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0
+Task IDs: I0-FIXES, M0-C1-07
+Branch: integration/I0 with c1/I0-FIXES
+Start revision (base SHA or snapshot name): e622e00eff46b881fe1ea1fb4b825a809120b3b1
+Result revision (head SHA or snapshot name): b55d92a5ff7fed16998dca21542530f110e2a44f (tested source, followed by evidence only)
+Changed paths (one per line, A/M/D):
+  A assets/visual/Ships/AX_COURIER_CORVANE.glb
+  A assets/visual/Ships/AX_COURIER_TIDEWATCH.glb
+  A assets/visual/Ships/AX_LANTERN_CORVANE.glb
+  A assets/visual/Ships/AX_LANTERN_TIDEWATCH.glb
+  A assets/visual/Ships/CG_BASTION_CORVANE.glb
+  A assets/visual/Ships/CG_BASTION_TIDEWATCH.glb
+  A assets/visual/Ships/DD_HARROW_CORVANE.glb
+  A assets/visual/Ships/DD_HARROW_TIDEWATCH.glb
+  A assets/visual/Ships/FF_WREN_CORVANE.glb
+  A assets/visual/Ships/FF_WREN_TIDEWATCH.glb
+  A assets/visual/Ships/IMPORT.md
+  A assets/visual/Ships/pack.py
+  A assets/visual/Ships/PC_SKERRY_CORVANE.glb
+  A assets/visual/Ships/PC_SKERRY_TIDEWATCH.glb
+  A assets/visual/Textures/build_maps.py
+  A assets/visual/Textures/build_sea.py
+  A assets/visual/Textures/PaintMetalness.png
+  A assets/visual/Textures/PaintRoughness.png
+  A assets/visual/Textures/Rust.png
+  A assets/visual/Textures/Scorch.png
+  A assets/visual/Textures/SeaNormal0.png
+  A assets/visual/Textures/SeaNormal1.png
+  A assets/visual/Textures/SeaNormal2.png
+  A assets/visual/Textures/SeaNormal3.png
+  A assets/visual/Textures/SeaNormal4.png
+  A assets/visual/Textures/SeaNormal5.png
+  A assets/visual/Textures/SeaNormal6.png
+  A assets/visual/Textures/SeaNormal7.png
+  A assets/visual/Textures/WetRoughness.png
+  M default.project.json
+  A integration/check_i0.luau
+  A integration/INTEGRATION_LOG.md
+  M lab/visual/check_visual.luau
+  A reports/codex1/I0-checks.txt
+  A reports/codex1/I0.txt
+  A reports/codex1/TIDEWATCH-C1-M0-checks.txt
+  A reports/codex1/TIDEWATCH-C1-M0-report.txt
+  A reports/codex2/TIDEWATCH-C2-M0-checks.txt
+  A reports/codex2/TIDEWATCH-C2-M0-report.txt
+  M reports/codex3/M0-checks.txt
+  M reports/codex3/M0-report.txt
+  A reports/codexC/G01-G04.txt
+  A reports/codexC/G04-1-checks.txt
+  A reports/codexC/README.md
+  A reports/codexC/TIDEWATCH-C4-checks.txt
+  A reports/codexC/TIDEWATCH-C4-G-01-report.txt
+  A reports/codexC/TIDEWATCH-C4-G-02-report.txt
+  A reports/codexC/TIDEWATCH-C4-G-03-report.txt
+  A reports/codexC/TIDEWATCH-C4-G-04-report.txt
+  A reports/codexC/TIDEWATCH-C4-reports.txt
+  A reports/codexC/verification/c4owners.py
+  A reports/codexC/verification/c4validation/.gitignore
+  A reports/codexC/verification/c4validation/package-lock.json
+  A reports/codexC/verification/c4validation/package.json
+  A reports/codexC/verification/c4validation/verify.js
+  A reports/codexC/verification/client_check.py
+  A reports/codexC/verification/denied.py
+  A reports/codexC/verification/mockservice.luau.inc
+  A reports/codexC/verification/mockships.luau.inc
+  A reports/codexC/verification/studio_helpers.luau.inc
+  A reports/codexC/verification/waterline.luau.inc
+  A src/client/App/Ocean/Detail.luau
+  A src/client/App/Ocean/OceanRenderer.luau
+  A src/client/App/Ocean/Plane.luau
+  A src/client/App/Ocean/Rings.luau
+  A src/client/App/Render/Budget.luau
+  A src/client/App/Render/LookController.luau
+  A src/client/App/Render/Pool.luau
+  A src/client/App/Render/Presets.luau
+  A src/client/App/Render/Quality.luau
+  A src/client/App/Ships/Fleet.luau
+  A src/client/App/Ships/Geometry/AX_COURIER.luau
+  A src/client/App/Ships/Geometry/AX_LANTERN.luau
+  A src/client/App/Ships/Geometry/CG_BASTION.luau
+  A src/client/App/Ships/Geometry/DD_HARROW.luau
+  A src/client/App/Ships/Geometry/FF_WREN.luau
+  A src/client/App/Ships/Geometry/PC_SKERRY.luau
+  A src/client/App/Ships/MeshLibrary.luau
+  A src/client/App/Ships/Palette.luau
+  M src/client/App/Ships/PlaceholderHull.luau
+  A src/client/App/Ships/SelectionGlow.luau
+  A src/client/App/Ships/ShipAssets.luau
+  M src/client/App/Ships/ShipRenderer.luau
+  A src/client/App/Ships/StateAdapter.luau
+  A src/client/App/Ships/VisualPolicy.luau
+  A src/client/App/VFX/Adaptive.luau
+  A src/client/App/VFX/Look.luau
+  A src/client/App/VFX/Rig.luau
+  A src/client/App/VFX/Surface.luau
+  A src/tests/studio/render/FleetReview.luau
+  A src/tests/studio/render/ReviewViews.luau
+  A src/tests/studio/render/StormReview.luau
+  A src/tests/studio/render/WaterlineProbe.luau
+  A src/tests/unit/render/LookController.spec.luau
+  A src/tests/unit/render/Ocean.spec.luau
+  A src/tests/unit/render/Quality.spec.luau
+  A src/tests/unit/render/ShipGraphics.spec.luau
+  A src/tests/unit/render/Waterline.spec.luau
+  M tools/check_ownership.luau
+
+Ownership check: lune run tools/check_ownership ba4c53fdb106bd20f387a79835c48df115ae062c b55d92a5ff7fed16998dca21542530f110e2a44f --as c1 passed. Each branch and merge range is recorded in reports/codex1/I0-checks.txt. Five of six pass P-003. The C3 M0-C3-01 range has two historical ship-path violations. It passes P-001. The policy is unchanged.
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/tree/integration/I0
+  https://github.com/CRYPT-hack/roblox-game-/tree/c1/I0-FIXES
+  integration/INTEGRATION_LOG.md records source revisions, merge commits, merge bases and build checksums.
+
+Checks run (exact commands, in order):
+  The complete ordered transcript, including all ownership commands and exit statuses, is in reports/codex1/I0-checks.txt.
+  1. git diff --exit-code origin/c4/G-04 HEAD -- src/client/App/Ships/ShipRenderer.luau
+  2. git diff --check e622e00eff46b881fe1ea1fb4b825a809120b3b1 ba4c53fdb106bd20f387a79835c48df115ae062c
+  3. rokit install
+  4. lune run tools/test
+  5. stylua --check src
+  6. selene src
+  7. stylua --check tools lab
+  8. selene tools lab
+  9. rojo build default.project.json -o build/TideWatch.rbxl
+  10. rojo build tests.project.json -o build/TideWatchTests.rbxl
+  11. rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl
+  12. rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+  13. lune run build/check_lighting (scratch binary readback, repeated in integration/check_i0)
+  14. lune run tools/check_ownership for each fork/tip and first-parent/merge pair plus rejection tests
+  15. lune run lab/physics/check_course
+  16. lune run lab/visual/check_visual
+  17. python reports/codexC/verification/client_check.py G-04
+  18. python assets/visual/Ships/pack.py --check
+  19. node reports/codexC/verification/c4validation/verify.js
+  20. lune run src/tests/unit/physics/bench_wavefield
+  21. Isolated C3 and C4 replays, failure injection and four prototype specs as logged
+  22. Repeated tests and four builds, stylua --check src tools lab integration, selene src tools lab integration, lune run integration/check_i0
+
+Results (expected vs actual, one line per check):
+  - 1-2. Exact C4 renderer, clean whitespace | both clean | PASS
+  - 3. Pinned tools available | installed | PASS
+  - 4. No failures or purity violations | 57 passed across 17 specs, no violations | PASS
+  - 5-8. Clean code | no formatting or lint issues | PASS
+  - 9-12. All places built | four built, repeat hashes match | PASS
+  - 13. Realistic and false serialized | confirmed from binary | PASS
+  - 14. Zero denied paths | two P-003 denials for c3/M0-C3-01, historical P-001 clean | FAIL current C3 range
+  - 15. Expected 17 buoys | 17, no terrain | PASS
+  - 16-17. Expected 60 s replay | both hit the old Bridge assertion against C4 | FAIL combined harness
+  - 18-19. Expected 12 valid ships | 12, no errors or warnings | PASS
+  - 20. Finite M0 benchmark | checksum 133707.458890657 | PASS
+  - 21. Original harnesses separately | both pass, C4 fallback and waterline pass, 22 isolated prototype tests pass | PASS
+  - 22. Default place boot and repeat checks | remotes, lighting, fake feed, movement, chart, models, pose isolation and palette verified headless | PASS
+
+Logs (relevant excerpts only, ≤ 40 lines):
+  17 spec files, 0 failed, 0 purity violations
+  85 changed paths, 0 violations as c4
+  DENY c4 src/client/App/Ships/PlaceholderHull.luau
+  DENY c4 src/client/App/Ships/ShipRenderer.luau
+  Bridge is not a valid member of M08
+  TideWatch server v0.1.0
+  TideWatch client v0.1.0 (FakeStateFeed)
+  PASS default place lighting, server remotes, fake feed, C3 palette, C4 ships, ocean, pose isolation and chart keys
+
+Studio / runtime evidence:
+  - Ran in Studio: no. All live runtime behavior is UNVERIFIED.
+  - Recording(s): none
+  - Screenshots: none
+  - Two-client observations (networking tasks): n/a
+  - Profiler output (performance tasks): n/a. Mock frame durations do not measure device performance.
+Manual Studio procedure for anything not run (numbered steps + expected observation per step):
+1. Open build/TideWatch.rbxl in Studio and press Play. Check for TideWatch server v0.1.0 and TideWatch client v0.1.0 (FakeStateFeed) in Output. Watch for 60 seconds and capture any errors.
+2. Expect M08 near (0, 3214), moving northwest toward (-1931, 0), with C02 circling. Look for C4 ship models or their fallback proxies. I0 uses M0 flat physics.
+3. Press Tab for overhead, then Tab for the chart. Check both legs of the LEE route, the north-up map, the moving M08 icon and its initial highlight.
+4. Press 1 to select C02 and 2 to reselect M08. Verify the information panel and highlight. This follows the actual FakeStateFeed ordering, which differs from the key-1 expectation in docs/05. Press Tab again to return to ship view.
+5. With the viewport focused, press F8 to pause the initial recording. Press F8 again to start a fresh window. Wait 30 seconds and press F8 to pause. Copy the FrameLogger line with sample count, median, p95, p99 and graphics level.
+6. Record the tested SHA, device, graphics settings, Studio version and Output. Include the chart screenshot and 15–30 seconds of side-on and overhead footage for director review.
+
+Untested items: Live Studio rendering, Output, input focus, device performance and recording.
+Blockers (what, who can unblock, smallest next step): Director to review the legacy C3 changes under P-003. C3 to update its placeholder-only assertions for the active C4 hierarchy. The creative director runs the Studio procedure.
+Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): none.
+Handoff notes for other sessions: Integrated the six authorized branches in order with --no-ff. No separate VFX merge, M1 physics, prototype port or main update. I0 uses C4 ShipRenderer with getVisualPose. Tests project retains its prior lighting settings because the requested change targets default.project.json.
+Next task I would take (do not start until the planner says so): Wait for director review. No main merge or further development.
+=== END REPORT ===

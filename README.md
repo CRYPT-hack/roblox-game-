@@ -29,12 +29,14 @@ The game is an original Roblox Studio naval command game. It borrows the *feel* 
 | — | `TEAM_ROLES.md` | Who does what, who decides what |
 | — | `ownership.json` | Machine-readable path ownership (one writer per path) |
 
+**Current instructions: `docs/15_FINAL_RUN.md`. It overrides older documents.**
+
 ## Rules that never change
 
 1. Every file, Studio object, shared asset and entry point has exactly one writer (see `ownership.json`).
-2. Only Codex A (lane C1) edits `src/shared/Contracts/**`, and only after the planner has reviewed the impact on consumers.
+2. Only Codex A (lane C1) edits `src/shared/Contracts/**`, and only after the reviewer named in `docs/15` passes it.
 3. Only Codex B (lane C2) writes the wave function (`src/shared/Ocean/WaveField.luau`). Server and client both call it.
 4. Only Codex A builds the integrated place `build/TideWatch.rbxl`. Codex B and Gemini 4 Neon build their own lab places.
-5. No session approves its own work. A milestone is complete only after the planner reviews evidence from the **integrated** revision.
+5. No session approves its own work. Another lane reviews it under `docs/15`, and a milestone also needs the user's Studio check.
 6. Runtime behaviour that nobody has run in Studio is marked **UNVERIFIED**, never PASS.
 7. Generated video (Gemini Omni) is reference and title material only. It is never embedded as gameplay or presented as gameplay footage.

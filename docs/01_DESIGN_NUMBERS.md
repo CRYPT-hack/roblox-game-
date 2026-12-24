@@ -114,7 +114,7 @@ Hull sampling uses 6 points given as (starboard, forward) offsets in studs from 
 1. Sample η at each point with `WaveField.heightAt(x, z, t, params)`.
 2. Fit a plane by least squares to get the target heave z*, pitch θ* and roll φ*.
 3. Low-pass each with a second-order spring-damper: `x'' + 2ζω·x' + ω²·(x − x*) = 0`.
-   - Heave: T = 6 s, ζ = 0.30. Pitch: T = 6 s, ζ = 0.30. Roll: T = 10 s, ζ = 0.10, with roll excitation gain G_roll = 1.6 applied to φ*.
+   - Heave: T = 3 s, ζ = 0.70. Pitch: T = 3 s, ζ = 0.70 (D-014; was 6 s, 0.30, which overshot beam waves by 37%). Roll: T = 10 s, ζ = 0.10, with roll excitation gain G_roll = 1.6 applied to φ*.
    - A turn adds outward heel: φ_turn = −k_heel·u·r, about 3° in a steady cruise turn.
 4. Integrate with semi-implicit Euler at a fixed 1/60 s substep (accumulator), so motion does not depend on frame rate.
 

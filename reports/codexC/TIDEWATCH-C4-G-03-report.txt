@@ -1,0 +1,122 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX C (C4)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0. P-003 docs/12 section 7 is a proposal only.
+Task IDs: G-03 — Ship graphics
+Branch: c4/G-03
+Start revision (base SHA or snapshot name): 91990977c5afc89462d7ab8dbbd12fddf401219a
+Result revision (head SHA or snapshot name): 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+Changed paths (one per line, A/M/D):
+  A assets/visual/Ships/AX_COURIER_CORVANE.glb
+  A assets/visual/Ships/AX_COURIER_TIDEWATCH.glb
+  A assets/visual/Ships/AX_LANTERN_CORVANE.glb
+  A assets/visual/Ships/AX_LANTERN_TIDEWATCH.glb
+  A assets/visual/Ships/CG_BASTION_CORVANE.glb
+  A assets/visual/Ships/CG_BASTION_TIDEWATCH.glb
+  A assets/visual/Ships/DD_HARROW_CORVANE.glb
+  A assets/visual/Ships/DD_HARROW_TIDEWATCH.glb
+  A assets/visual/Ships/FF_WREN_CORVANE.glb
+  A assets/visual/Ships/FF_WREN_TIDEWATCH.glb
+  A assets/visual/Ships/IMPORT.md
+  A assets/visual/Ships/PC_SKERRY_CORVANE.glb
+  A assets/visual/Ships/PC_SKERRY_TIDEWATCH.glb
+  A assets/visual/Ships/pack.py
+  A assets/visual/Textures/PaintMetalness.png
+  A assets/visual/Textures/PaintRoughness.png
+  A assets/visual/Textures/Rust.png
+  A assets/visual/Textures/Scorch.png
+  A assets/visual/Textures/WetRoughness.png
+  A assets/visual/Textures/build_maps.py
+  A src/client/App/Ships/Fleet.luau
+  A src/client/App/Ships/Geometry/AX_COURIER.luau
+  A src/client/App/Ships/Geometry/AX_LANTERN.luau
+  A src/client/App/Ships/Geometry/CG_BASTION.luau
+  A src/client/App/Ships/Geometry/DD_HARROW.luau
+  A src/client/App/Ships/Geometry/FF_WREN.luau
+  A src/client/App/Ships/Geometry/PC_SKERRY.luau
+  A src/client/App/Ships/MeshLibrary.luau
+  A src/client/App/Ships/Palette.luau
+  A src/client/App/Ships/SelectionGlow.luau
+  A src/client/App/Ships/ShipAssets.luau
+  M src/client/App/Ships/ShipRenderer.luau
+  A src/client/App/Ships/StateAdapter.luau
+  A src/client/App/Ships/VisualPolicy.luau
+  A src/client/App/VFX/Rig.luau
+  A src/tests/studio/render/FleetReview.luau
+  A src/tests/unit/render/ShipGraphics.spec.luau
+
+Ownership check: lune run tools/check_ownership 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c --as c4 exited 1. Only c1, c2 and c3 are accepted. python ../c4owners.py 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c used the P-003 longest matching prefix rule with rename folding disabled. 37 changed paths, 0 violations as c4 (P-003, independent longest-prefix check).
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/compare/91990977c5afc89462d7ab8dbbd12fddf401219a...8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+Branch verified remotely: https://github.com/CRYPT-hack/roblox-game-/tree/c4/G-03
+Checks run (exact commands, in order):
+  1. git diff --name-status 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+  2. git diff --check 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+  3. lune run tools/check_ownership 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c --as c4
+  4. python ../c4owners.py 91990977c5afc89462d7ab8dbbd12fddf401219a 8a8e5efd00e37204d184cbecaaf25ee93e5d891c
+  5. stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+  6. selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render src/tests/studio/render
+  7. lune run tools/test
+  8. rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+  9. lune run lab/visual/check_visual
+  10. python ../client_check.py G-03
+  11. python assets/visual/Ships/pack.py --check
+  12. node ../c4validation/verify.js
+Results (expected vs actual, one line per check):
+  - 1. Expected only task files | actual 37 paths listed above | PASS
+  - 2. Expected clean whitespace | actual no whitespace defects | PASS
+  - 3. Expected C4 recognized by ownership CLI | actual tool rejects --as c4 before evaluating paths | BLOCKED
+  - 4. Expected all edited files owned by C4 | actual 37 changed paths, 0 violations as c4 (P-003, independent longest-prefix check) | PASS
+  - 5. Expected canonical format | actual no diff | PASS
+  - 6. Expected no lint issues | actual 0 errors, 0 warnings, 0 parse errors | PASS
+  - 7. Expected all specs and purity checks green | actual 49 cases, 15 spec files, 0 failed, 0 purity violations | PASS
+  - 8. Expected VisualLab builds | actual Built project to VisualLab.rbxl | PASS
+  - 9. Expected client and chart run 60 simulated seconds | actual 60 s passed, injected F8 samples 3601 and 15 | PASS
+  - 10. Expected extended mock exercises lighting and available rigs | actual lighting checked, 6 ship classes and all LODs | PASS
+  - 11. Expected generated geometry matches P-003 inputs | actual source and derived data matched | PASS
+  - 12. Expected 12 valid GLBs with UVs | actual 12 files, 0 errors and 0 warnings | PASS
+Logs (relevant excerpts only, ≤ 40 lines):
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+PASS src/tests/unit/render/ShipGraphics.spec.luau all 22 mounts fall back to P-003 rest angles and no damage
+PASS src/tests/unit/render/ShipGraphics.spec.luau arc wrapping, invalid aims and faction paint
+PASS src/tests/unit/render/ShipGraphics.spec.luau distance bands resist threshold chatter
+PASS src/tests/unit/render/ShipGraphics.spec.luau optional hp and fires remain separate from ship pose
+15 spec files, 0 failed, 0 purity violations
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+C4 lighting present, bloom gated, tilt-shift off
+PASS mock fleet 6 classes 22 mounts 36 muzzles 14880 triangles, all 3 LODs and both palettes
+
+Studio / runtime evidence:
+  - Ran in Studio: no. All runtime behavior is UNVERIFIED.
+  - Recording(s): none supplied.
+  - Screenshots: none supplied.
+  - Two-client observations (networking tasks): n/a.
+  - Profiler output (performance tasks): no device, memory or profiler results. F8 values in the simulated log are injected test inputs.
+Manual Studio procedure for anything not run (numbered steps + expected observation per step):
+1. Open TideWatch-C4-VisualLab.rbxl and press Play. Inspect Workspace.ClientShips.M08.AX_LANTERN and C02.AX_COURIER at close range by switching ships with keys 2 and 1. Expect Source Embedded once mesh creation completes, Imported with templates, or Proxy on denial. Expect an invisible keel reference and visible nonphysical geometry. Bow points along local -Z. Verify WakeStern, BowSpray and FunnelSmoke.
+2. In a separate Play session paste all of FleetReview.luau into the client Command Bar. Observe six class pairs for eight seconds each after loading. Expect matching hull sizes, blue cyan and red orange markers, rested blue mounts and offset red mounts in their arcs. Check CG_BASTION.Mounts.A.A_Base.A_Barrels.Muzzle1 through Muzzle3. Check fixed VLS on FF_WREN. Confirm that the camera returns after the last pair. A Proxy result cannot verify model detail.
+3. To check permanent imports, follow assets/visual/Ships/IMPORT.md on a disposable copy. Import one GLB with unit Stud, hierarchy and original scene position preserved, no mesh merge. Parent the complete canonical model in ReplicatedStorage.Assets.ShipVisuals. Add the optional material templates and decal IDs there as documented. Restart and expect Source Imported, correct deck and hull tint and no doubled barrels.
+4. Select M08 and set workspace:SetAttribute("TidewatchHover","C02") on the client. Expect exactly two outlines. Select C02 and expect one. Clear the attribute, switch modes and cycle 20 times. Expect two reusable Highlight instances, no duplicate ship folders, and no stale wakes on swaps.
+5. Use ReviewViews.luau from G-04 to inspect the three zoom bands. Expect detail, reduced silhouette, then hull plus marker. Test an explicit TidewatchShipProxies boolean true before Play and expect the proxy path. Remove it afterward.
+6. After C1 confirms live fields, send an ordinary feed update with mount angles and hp and fires through the approved test feed. Expect the base to train at its yaw pivot, barrels to pitch at their trunnion, active zones to emit fire and smoke, and inactive zones to stop. Confirm C2 pose alone determines roll and trim.
+7. For the later performance gate use the same hardware, scene and manual graphics level in all three repeats. Warm for 10 seconds, press F8 to stop the startup window and F8 again to start an empty one. After 120 seconds press F8 to stop and save the line. Repeat for each level. Record device, GPU, level, tier, median, p95, p99, peak and a MicroProfiler dump for failures. In the future 12-ship storm scene with three large bursts expect p95 <=16.7 ms on High, <=25 ms on desktop Low, <=33.3 ms on weak-device Low. Require High burst peak <=50 ms and memory growth <50 MB over ten minutes. A 20–30 second hit, miss and sinking capture waits for the combat pass. The two-ship flat lab cannot certify these targets.
+
+Untested items: Studio geometry allocation, imported templates, PBR asset IDs, true zoom readability, camera transitions, live damage inputs, C2 bias application and hardware cost.
+Blockers (what, who can unblock, smallest next step): C1 must extend tools/check_ownership to accept c4. The creative director runs Studio and captures runtime evidence. Await C1 confirmation of optional mounts[id].yaw_deg and pitch_deg and fire bits 1 BOW, 2 MID, 4 STERN and 8 SUPER. These choices are provisional. The proposed v0.2.0 section 7 does not define these details.
+Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): Await C1 confirmation of optional mounts[id].yaw_deg and pitch_deg and fire bits 1 BOW, 2 MID, 4 STERN and 8 SUPER. These choices are provisional. The proposed v0.2.0 section 7 does not define these details. No changes to Contracts.
+Handoff notes for other sessions:
+Converted all 12 GLBs in prototypes/ships/glb from P-003 into the C4 import folder. Preserved vertex positions, indices and hierarchy. Added one UV channel, a 0.55 roughness and 0.20 metalness paint finish, and a 0.29 roughness deck. Five 512 px material and decal maps are included. The generator compares class dimensions and HP with the prototype ShipClassesV2 and checks yaw and trunnion positions against the manifest. The six class buffers are in VisualLab. No account upload occurred.
+SupportM maps to AX_LANTERN. Courier maps to AX_COURIER. M0 has only these two physical profiles. Full-size Studio imports in ReplicatedStorage.Assets.ShipVisuals take precedence over embedded geometry. The lab requests editable geometry when supported and uses nonphysical proxy shapes otherwise. The six-class test uses static display fixtures independent of physics. PC_SKERRY and AX_COURIER have no funnel mesh and use a stern vent. VLS has no barrel.
+Palette follows docs/13 section 3. Team markers use #3FD0FF or #FF7A2F unless shared stripeColors is supplied. The first camera frame gets full detail. Normal bands are 600 and 1500 studs, with outward switches at 640 and 1580, inward at 560 and 1420. Medium updates retained mounts at 10 Hz. Far rigs have only a hull and team marker. Two Highlights cover selection and hover. Until C3 sends selection explicitly, the settled M0 camera lock identifies the selected ship. A transition can temporarily lose its outline.
+StateAdapter reads optional hp, fires, roll_bias_deg and pitch_bias_deg. Biases are handed to C2 on a private planar copy. C2's current flat pose ignores them. The 0.1.0 defaults keep rest yaw, no damage and configured colors. The pitch for pre-tilted missile boxes is already baked into their mesh. No contract edits or simulated hit decisions.
+Khronos glTF validator found 0 errors and 0 warnings in each file. Headless mocked geometry verified 14,880 triangles for one full set of six classes, 22 mounts and 36 muzzle attachments, both palettes and three LODs. No claim of Studio import or rendering is made.
+C3 can call ShipRenderer.setSelected(id) and setHovered(id). C1 supplies future class config. C2 supplies HULL_58, HULL_96, HULL_118 and HULL_172 before those four ship classes can move with authoritative profiles. FleetReview can inspect them now.
+The review ZIP includes separate logs and verification helpers. The four C4 branches form a linear series on main at 206d634. No merge or approval was performed.
+Next task I would take (do not start until the planner says so): G-04 continued in the same approved round. Stopped at G-04. G-05 requires "G: GO" after review.
+=== END REPORT ===

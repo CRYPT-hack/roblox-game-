@@ -1,0 +1,218 @@
+[.] $ git rev-parse c1/M0-C1-06
+26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0
+[exit 0]
+
+[.] $ git rev-parse c2/M0-C2-01
+01d0394a40d771040afd0139893857ff2657b98e
+[exit 0]
+
+[.] $ git rev-parse HEAD
+cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+[exit 0]
+
+[.] $ lune --version
+lune 0.11.2
+[exit 0]
+
+[.] $ selene --version
+selene 0.33.0
+[exit 0]
+
+[.] $ stylua --version
+stylua 2.7.0
+[exit 0]
+
+[.] $ rojo --version
+Rojo 7.8.1
+[exit 0]
+
+[.] $ git diff --check 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+[exit 0]
+
+[.] $ git diff --name-status 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 cf6937a901e63d50ebd5b4277b8df08e2f2097a3
+A	lab/physics/check_course.luau
+A	lab/physics/client/Overhead.client.luau
+A	lab/physics/physics.project.json
+A	lab/physics/server/PhysicsLab.server.luau
+A	src/shared/Ocean/Dependencies.luau
+A	src/shared/Ocean/WaveField.luau
+A	src/shared/Ocean/WeatherWaves.luau
+A	src/shared/ShipPhysics/Autopilot.luau
+A	src/shared/ShipPhysics/HullProfiles.luau
+A	src/shared/ShipPhysics/Seakeeping.luau
+A	src/shared/ShipPhysics/ShipDynamics.luau
+A	src/tests/unit/physics/bench_wavefield.luau
+A	src/tests/unit/physics/ocean.spec.luau
+A	src/tests/unit/physics/ship.spec.luau
+[exit 0]
+
+[.] $ lune run tools/test
+PASS src/shared purity (21 files)
+length 7499.978, edge gaps Gull 605.579, Kessel 1724.004 studs
+PASS src/tests/unit/core/config.spec.luau Lee geometry
+length 6428.600, edge gaps Gull 250.000, Kessel 300.000 studs
+PASS src/tests/unit/core/config.spec.luau Narrows geometry
+PASS src/tests/unit/core/config.spec.luau class speeds and hull scale
+PASS src/tests/unit/core/config.spec.luau storm and cadence
+PASS src/tests/unit/core/contracts.spec.luau compatible patch only
+PASS src/tests/unit/core/contracts.spec.luau fixtures and wire names
+PASS src/tests/unit/core/contracts.spec.luau stud scale and compass
+PASS src/tests/unit/core/net_feed.spec.luau 10 Hz analytic motion and interpolation
+PASS src/tests/unit/core/net_feed.spec.luau 150 ms echo, copied route and result signals
+PASS src/tests/unit/core/net_feed.spec.luau hold, resume, clear and reject unavailable speed
+PASS src/tests/unit/core/net_feed.spec.luau shortest arc, stale frames, gap and two absences
+PASS src/tests/unit/core/net_feed.spec.luau weather, Lee turn and arrival through 300 s
+PASS src/tests/unit/core/sim_clock.spec.luau fixed ticks at epoch boundaries
+PASS src/tests/unit/core/sim_clock.spec.luau snapshot identity preserves all four ships
+PASS src/tests/unit/core/sim_orders.spec.luau reject malformed orders (27 cases)
+PASS src/tests/unit/core/sim_orders.spec.luau worked orders and optional extensions
+PASS src/tests/unit/core/sim_routes.spec.luau Lee midpoint and bounded progress
+PASS src/tests/unit/core/sim_routes.spec.luau segments respect Gull Rock and Kessel Isle
+PASS src/tests/unit/physics/ocean.spec.luau 1000 random samples repeat bit for bit
+PASS src/tests/unit/physics/ocean.spec.luau bad input returns the configured level and increments once per call
+PASS src/tests/unit/physics/ocean.spec.luau flat sea and weather stub
+PASS src/tests/unit/physics/ocean.spec.luau grid matches scalar samples in row-major order
+measured test sine period 8.002567965 s
+PASS src/tests/unit/physics/ocean.spec.luau sine travels west with an eight second period
+PASS src/tests/unit/physics/ship.spec.luau 1000 repeatable steps without input mutation
+LEE W 126.55 s, Port 259.10 s, remaining 149.055 studs, peak yaw 3.000 deg/s
+PASS src/tests/unit/physics/ship.spec.luau M08 finishes Lee before the strait closes
+PASS src/tests/unit/physics/ship.spec.luau contract 0.1.0 function arities
+PASS src/tests/unit/physics/ship.spec.luau hull scale, inverse lengths and sample offsets
+WARN TideWatch reset unstable pose
+PASS src/tests/unit/physics/ship.spec.luau level poses and recovery
+PASS src/tests/unit/physics/ship.spec.luau north wrap, speed settings, arrival and idle
+8 spec files, 0 failed, 0 purity violations
+[exit 0]
+
+[.] $ selene src/shared/Ocean src/shared/ShipPhysics
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+
+[.] $ selene src/tests/unit/physics lab/physics
+Results:
+0 errors
+0 warnings
+0 parse errors
+[exit 0]
+
+[.] $ stylua --check src/shared/Ocean src/shared/ShipPhysics src/tests/unit/physics lab/physics
+[exit 0]
+
+[.] $ luau-analyze src/shared/Ocean src/shared/ShipPhysics src/tests/unit/physics
+[exit 0]
+
+[.] $ lune run src/tests/unit/physics/bench_wavefield
+heightAt | 1000000 calls | 3 components | 0.751126 s | 751.13 ns/call | checksum 133707.458890657
+[exit 0]
+
+[.] $ lune run src/tests/unit/physics/bench_wavefield
+heightAt | 1000000 calls | 3 components | 0.972879 s | 972.88 ns/call | checksum 133707.458890657
+[exit 0]
+
+[.] $ lune run src/tests/unit/physics/bench_wavefield
+heightAt | 1000000 calls | 3 components | 0.770548 s | 770.55 ns/call | checksum 133707.458890657
+[exit 0]
+
+[.] $ lune run src/tests/unit/physics/bench_wavefield
+heightAt | 1000000 calls | 3 components | 0.763974 s | 763.97 ns/call | checksum 133707.458890657
+[exit 0]
+
+[.] $ lune run src/tests/unit/physics/bench_wavefield
+heightAt | 1000000 calls | 3 components | 0.767531 s | 767.53 ns/call | checksum 133707.458890657
+[exit 0]
+
+Median 767.53 ns/call, range 751.13 to 972.88 ns/call. Identical checksum 133707.458890657.
+[.] $ rojo build lab/physics/physics.project.json -o build/PhysicsLab.rbxl
+Building project 'PhysicsLab'
+Built project to PhysicsLab.rbxl
+[exit 0]
+
+[.] $ lune run lab/physics/check_course
+TideWatch PhysicsLab | TestCourse | 17 buoys
+Start_W          -120.000      0.000
+Start_E           120.000      0.000
+Straight_0          0.000      0.000
+Straight_500        0.000   -500.000
+Straight_1000       0.000  -1000.000
+Straight_1500       0.000  -1500.000
+Straight_2000       0.000  -2000.000
+Turn_1            229.610  -3154.328
+Turn_2            554.328  -2829.610
+Turn_3            554.328  -2370.390
+Turn_4            229.610  -2045.672
+Turn_5           -229.610  -2045.672
+Turn_6           -554.328  -2370.390
+Turn_7           -554.328  -2829.610
+Turn_8           -229.610  -3154.328
+Stop_W           -120.000  -3500.000
+Stop_E            120.000  -3500.000
+PASS lab data model | 23 scripts compiled | 17 distinct buoy positions | no terrain
+[exit 0]
+
+[../naval-command-plan] $ lune run tools/check_ownership 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 01d0394a40d771040afd0139893857ff2657b98e --as c2
+OK c2 src/shared/Ocean/Dependencies.luau
+OK c2 src/shared/Ocean/WaveField.luau
+OK c2 src/shared/Ocean/WeatherWaves.luau
+OK c2 src/shared/ShipPhysics/Autopilot.luau
+OK c2 src/shared/ShipPhysics/HullProfiles.luau
+OK c2 src/shared/ShipPhysics/Seakeeping.luau
+OK c2 src/shared/ShipPhysics/ShipDynamics.luau
+OK c2 src/tests/unit/physics/ocean.spec.luau
+OK c2 src/tests/unit/physics/ship.spec.luau
+9 changed paths, 0 violations as c2
+[exit 0]
+
+[../naval-command-plan] $ lune run tools/check_ownership 01d0394a40d771040afd0139893857ff2657b98e cf6937a901e63d50ebd5b4277b8df08e2f2097a3 --as c2
+OK c2 lab/physics/check_course.luau
+OK c2 lab/physics/client/Overhead.client.luau
+OK c2 lab/physics/physics.project.json
+OK c2 lab/physics/server/PhysicsLab.server.luau
+OK c2 src/tests/unit/physics/bench_wavefield.luau
+5 changed paths, 0 violations as c2
+[exit 0]
+
+[../naval-command-plan] $ lune run tools/check_ownership 26ccbb1f94ac5e545b9a75d6044eedbb2bddf8e0 cf6937a901e63d50ebd5b4277b8df08e2f2097a3 --as c2
+OK c2 lab/physics/check_course.luau
+OK c2 lab/physics/client/Overhead.client.luau
+OK c2 lab/physics/physics.project.json
+OK c2 lab/physics/server/PhysicsLab.server.luau
+OK c2 src/shared/Ocean/Dependencies.luau
+OK c2 src/shared/Ocean/WaveField.luau
+OK c2 src/shared/Ocean/WeatherWaves.luau
+OK c2 src/shared/ShipPhysics/Autopilot.luau
+OK c2 src/shared/ShipPhysics/HullProfiles.luau
+OK c2 src/shared/ShipPhysics/Seakeeping.luau
+OK c2 src/shared/ShipPhysics/ShipDynamics.luau
+OK c2 src/tests/unit/physics/bench_wavefield.luau
+OK c2 src/tests/unit/physics/ocean.spec.luau
+OK c2 src/tests/unit/physics/ship.spec.luau
+14 changed paths, 0 violations as c2
+[exit 0]
+
+[.] $ git ls-files *.rbxl
+[exit 0]
+
+[.] $ git status --porcelain
+[exit 0]
+
+[.] $ git push -u origin c2/M0-C2-02
+remote:
+remote: Create a pull request for 'c2/M0-C2-02' on GitHub by visiting:
+remote:      https://github.com/CRYPT-hack/roblox-game-/pull/new/c2/M0-C2-02
+remote:
+To https://github.com/CRYPT-hack/roblox-game-.git
+ * [new branch]      c2/M0-C2-02 -> c2/M0-C2-02
+branch 'c2/M0-C2-02' set up to track 'origin/c2/M0-C2-02'.
+[exit 0]
+
+[.] $ git ls-remote origin refs/heads/c2/M0-C2-01 refs/heads/c2/M0-C2-02
+01d0394a40d771040afd0139893857ff2657b98e	refs/heads/c2/M0-C2-01
+cf6937a901e63d50ebd5b4277b8df08e2f2097a3	refs/heads/c2/M0-C2-02
+[exit 0]
+
+Both remote C2 branch tips matched local commits.
+PhysicsLab.rbxl 17982 bytes, SHA-256 5dc9856c6e6fd41ba77fd769cbfefaf7d18319c5d94e570c6a11ba10239503b4

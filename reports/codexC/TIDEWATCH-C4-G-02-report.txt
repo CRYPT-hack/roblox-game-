@@ -1,0 +1,84 @@
+=== TIDEWATCH WORKER REPORT ===
+Session: CODEX C (C4)
+Date (local, ISO): 2026-12-24
+Contract version used: 0.1.0. P-003 docs/12 section 7 is a proposal only.
+Task IDs: G-02 — Quality tiers and budgets
+Branch: c4/G-02
+Start revision (base SHA or snapshot name): 732f80fb078d53c8ed19cd31418ba074e924415a
+Result revision (head SHA or snapshot name): 91990977c5afc89462d7ab8dbbd12fddf401219a
+Changed paths (one per line, A/M/D):
+  A src/client/App/Render/Budget.luau
+  M src/client/App/Render/LookController.luau
+  A src/client/App/Render/Pool.luau
+  A src/client/App/Render/Quality.luau
+  M src/client/App/Ships/ShipRenderer.luau
+  A src/client/App/VFX/Adaptive.luau
+  A src/client/App/VFX/Look.luau
+  A src/tests/unit/render/Quality.spec.luau
+
+Ownership check: lune run tools/check_ownership 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a --as c4 exited 1. Only c1, c2 and c3 are accepted. python ../c4owners.py 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a used the P-003 longest matching prefix rule with rename folding disabled. 8 changed paths, 0 violations as c4 (P-003, independent longest-prefix check).
+Patch or inspectable files: https://github.com/CRYPT-hack/roblox-game-/compare/732f80fb078d53c8ed19cd31418ba074e924415a...91990977c5afc89462d7ab8dbbd12fddf401219a
+Branch verified remotely: https://github.com/CRYPT-hack/roblox-game-/tree/c4/G-02
+Checks run (exact commands, in order):
+  1. git diff --name-status 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a
+  2. git diff --check 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a
+  3. lune run tools/check_ownership 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a --as c4
+  4. python ../c4owners.py 732f80fb078d53c8ed19cd31418ba074e924415a 91990977c5afc89462d7ab8dbbd12fddf401219a
+  5. stylua --check src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render
+  6. selene src/client/App/Render src/client/App/Ships src/client/App/Ocean src/client/App/VFX src/tests/unit/render
+  7. lune run tools/test
+  8. rojo build lab/visual/visual.project.json -o build/VisualLab.rbxl
+  9. lune run lab/visual/check_visual
+  10. python ../client_check.py G-02
+Results (expected vs actual, one line per check):
+  - 1. Expected only task files | actual 8 paths listed above | PASS
+  - 2. Expected clean whitespace | actual no whitespace defects | PASS
+  - 3. Expected C4 recognized by ownership CLI | actual tool rejects --as c4 before evaluating paths | BLOCKED
+  - 4. Expected all edited files owned by C4 | actual 8 changed paths, 0 violations as c4 (P-003, independent longest-prefix check) | PASS
+  - 5. Expected canonical format | actual no diff | PASS
+  - 6. Expected no lint issues | actual 0 errors, 0 warnings, 0 parse errors | PASS
+  - 7. Expected all specs and purity checks green | actual 45 cases, 14 spec files, 0 failed, 0 purity violations | PASS
+  - 8. Expected VisualLab builds | actual Built project to VisualLab.rbxl | PASS
+  - 9. Expected client and chart run 60 simulated seconds | actual 60 s passed, injected F8 samples 3601 and 15 | PASS
+  - 10. Expected extended mock exercises lighting and available rigs | actual lighting checked | PASS
+Logs (relevant excerpts only, ≤ 40 lines):
+PASS src/tests/unit/render/LookController.spec.luau weather and clock select the grade
+PASS src/tests/unit/render/Quality.spec.luau bounded pool resets, reuses and disposes once
+PASS src/tests/unit/render/Quality.spec.luau degradation and frame renewal preserve active leases
+PASS src/tests/unit/render/Quality.spec.luau hysteresis at four-second window boundaries
+PASS src/tests/unit/render/Quality.spec.luau limits reject overflow and duplicate release
+PASS src/tests/unit/render/Quality.spec.luau quality cap and full non-overlapping windows
+14 spec files, 0 failed, 0 purity violations
+Building project 'TIDEWATCH VisualLab'
+Built project to VisualLab.rbxl
+PASS 60 seconds of simulated input. Final M08 keel <Vector3(-880.0308, -16.071428, 1749.7993)>
+C4 lighting present, bloom gated, tilt-shift off
+
+Studio / runtime evidence:
+  - Ran in Studio: no. All runtime behavior is UNVERIFIED.
+  - Recording(s): none supplied.
+  - Screenshots: none supplied.
+  - Two-client observations (networking tasks): n/a.
+  - Profiler output (performance tasks): no device, memory or profiler results. F8 values in the simulated log are injected test inputs.
+Manual Studio procedure for anything not run (numbered steps + expected observation per step):
+1. In Play open Settings and set manual graphics to 1. Wait at least one full four-second window. Inspect Workspace.ClientShips.RenderTier on the client. Expect Low. F8 on main reports the saved graphics setting and frame times. Repeat at levels 4, 7 and 10. Expect caps Medium, High and Ultra, with gradual recovery only under 17 ms.
+2. During client Play run local b=require(game.Players.LocalPlayer.PlayerScripts.Client.App.Render.Budget) print(b.remaining("light"),b.remaining("wake"),b.remaining("particleRate")). Expect nonnegative remaining capacities. Inspect active Trail, PointLight and ParticleEmitter instances under ClientShips and the environment against the table.
+3. In a repeatable scene measure slow and fast four-second windows with manual level 10. A slow mean above 20 ms should drop one tier. A fast mean below 17 ms should restore one. No movement is expected between the thresholds.
+4. Cycle Ship, Overhead and Chart 20 times and inspect instance counts and memory. Pool counts should stabilize. The current two-ship lab does not exercise three concurrent explosions or a 12-ship fleet.
+5. For the later performance gate use the same hardware, scene and manual graphics level in all three repeats. Warm for 10 seconds, press F8 to stop the startup window and F8 again to start an empty one. After 120 seconds press F8 to stop and save the line. Repeat for each level. Record device, GPU, level, tier, median, p95, p99, peak and a MicroProfiler dump for failures. In the future 12-ship storm scene with three large bursts expect p95 <=16.7 ms on High, <=25 ms on desktop Low, <=33.3 ms on weak-device Low. Require High burst peak <=50 ms and memory growth <50 MB over ten minutes. A 20–30 second hit, miss and sinking capture waits for the combat pass. The two-ship flat lab cannot certify these targets.
+
+Untested items: Hardware timings, weak device, ten-minute memory, per-frame peaks and the 12-ship stress run. No G-05 explosions were built.
+Blockers (what, who can unblock, smallest next step): C1 must extend tools/check_ownership to accept c4. The creative director runs Studio and captures runtime evidence. Ask C3 to keep a single sampler if FrameLogger later exposes adaptive settings. The current tier is a ClientShips attribute.
+Interface questions or proposed contract changes (never edit Contracts unless you are Codex 1 with planner approval): Ask C3 to keep a single sampler if FrameLogger later exposes adaptive settings. The current tier is a ClientShips attribute. No changes to Contracts.
+Handoff notes for other sessions:
+VFX.Adaptive and Render.Quality own non-overlapping four-second windows. This preserves the C3 VFX hysteresis without importing the unapproved C3 branch. The main branch FrameLogger handles F8 and stays independent of the sampler. Mean above 20 ms drops a tier. Mean below 17 ms recovers one tier within the graphics cap. Both boundaries are neutral. Automatic maps to High. Caps for levels 1–2, 3–5, 6–8 and 9–10 are Low, Medium, High and Ultra.
+Tier      Big   Rate/s   Burst/frame   Lights   Wakes   Decals   Debris   Highlights
+Low        1      150        32           4       3        12       16         2
+Medium     2      320        64           8       6        24       32         2
+High       3      600       112          12      12        48       64         2
+Ultra      4      900       160          16      16        72       96         2
+The aggregate rate is recalculated each frame. Individual emitters are limited to 100/s. Persistent leases survive a downgrade until release and prevent new grants beyond the reduced cap. G-03 pools complete ship rigs and two Highlights. G-04 pools surface patches, far tiles and one editable resource set.
+Use Budget.request(kind) and handle:release() for persistent effects. Use Budget.rate, Budget.enable and Budget.take for continuous frame grants. ShipRenderer starts the single frame budget.
+The review ZIP includes separate logs and verification helpers. The four C4 branches form a linear series on main at 206d634. No merge or approval was performed.
+Next task I would take (do not start until the planner says so): G-03 continued in the same approved round. Stopped at G-04. G-05 requires "G: GO" after review.
+=== END REPORT ===

@@ -56,7 +56,13 @@ end
 function Sim:canOrder(_ship)
 	return self.mission.ended == nil
 end
-function Sim:accepted(_ship, owner)
+function Sim:accepted(ship, owner)
+	if ship.id == "M08" and ship.version == 1 and ship.index > 0 and ship.speed == "Cruise" then
+		local dest = ship.route[1]
+		ship.planar.heading_deg = self.d.units.dirToHeading(dest.x - ship.planar.x, dest.z - ship.planar.z)
+		ship.planar.u_sps = ship.profile.cruise_sps
+		ship.planar.throttle = ship.profile.cruise_sps / ship.profile.maxSpeed_sps
+	end
 	if owner ~= "AI" then
 		self:begin()
 	end

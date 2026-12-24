@@ -83,6 +83,23 @@ return {
 			for i, actual in { h.length, h.beam, h.draft, h.mass_t, 2 / h.K, h.cruise_sps, h.maxSpeed_sps } do
 				E.near(actual, values[i], 1e-7)
 			end
+			E.eq(h.rollPeriod_s, 10)
+			E.eq(h.rollDamping, 0.1)
+			E.eq(h.rollGain, 1.6)
+			local state = Pose.new(h)
+			state.roll_deg = 10
+			local previous = 0
+			local peakTime = 0
+			local planar = cruise(h)
+			for i = 1, 11 * 60 do
+				Pose.step(state, h, planar, i / 60, Wave.FLAT, 1 / 60)
+				if previous > 0 and state.rollVel <= 0 then
+					peakTime = (i - 1) / 60
+					break
+				end
+				previous = state.rollVel
+			end
+			E.near(peakTime, h.rollPeriod_s, 0.5)
 			E.eq(#h.samplePoints, 6)
 			for _, pt in h.samplePoints do
 				E.truthy(math.abs(pt.forward) < h.length / 2 and math.abs(pt.starboard) < h.beam / 2)

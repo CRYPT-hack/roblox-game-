@@ -15,6 +15,18 @@ game:GetService("UserInputService").InputBegan:Connect(function(input, processed
 		then mission.routes.NARROWS
 		elseif input.KeyCode == Enum.KeyCode.F7 then mission.routes.LEE
 		else nil
+	if input.KeyCode == Enum.KeyCode.F4 then
+		seq += 1
+		remotes.Order:FireServer({
+			v = v,
+			orderId = tostring(game:GetService("Players").LocalPlayer.UserId) .. "-" .. tostring(seq),
+			shipId = "C02",
+			issuedAt = now(),
+			kind = "SetRoute",
+			speed = "Flank",
+			waypoints = { mission.zones.ALPHA.center },
+		})
+	end
 	if not route then
 		return
 	end
@@ -37,6 +49,13 @@ remotes.OrderResult.OnClientEvent:Connect(function(r)
 	if pending[r.orderId] then
 		print("[RouteTrace] result", r.code, now() - pending[r.orderId], r.routeVersion)
 		pending[r.orderId] = nil
+	end
+end)
+remotes.MissionEvent.OnClientEvent:Connect(function(msg)
+	if msg.kind == "MissionEnded" then
+		print("[Mission]", msg.data.result, msg.data.reason, msg.data.score.BLUE, msg.data.score.RED)
+	elseif msg.kind == "StraitClosing" then
+		print("[Closing]", msg.data.secondsLeft)
 	end
 end)
 local codec = require(storage.Shared.Sim.Snapshot)

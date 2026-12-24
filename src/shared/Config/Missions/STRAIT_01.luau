@@ -7,8 +7,8 @@ return table.freeze({
 	closesAt_s = 300,
 	spawns = {
 		M08 = { team = "BLUE", class = "SupportM", pos = fork, heading_deg = 0 },
-		-- M0 courier starts on the east side of its circle around Fork Buoy.
-		C02 = { team = "BLUE", class = "Courier", pos = { x = 1200, z = fork.z }, heading_deg = 180 },
+		-- The live courier departs north alongside M08. FakeStateFeed owns the M0 circle.
+		C02 = { team = "BLUE", class = "Courier", pos = { x = 1200, z = fork.z }, heading_deg = 0 },
 		R11 = { team = "RED", class = "Courier", pos = { x = 3800, z = 3200 }, heading_deg = 0 },
 		R14 = { team = "RED", class = "SupportM", pos = { x = 3800, z = 3200 }, heading_deg = 0 },
 	},

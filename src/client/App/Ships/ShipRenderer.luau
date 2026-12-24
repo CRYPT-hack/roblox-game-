@@ -1,3 +1,4 @@
+local LookController = require("../Render/LookController")
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local physics = shared:WaitForChild("ShipPhysics")
 local config = shared:WaitForChild("Config")
@@ -14,7 +15,7 @@ function ShipRenderer.new(store)
 	local folder = Instance.new("Folder")
 	folder.Name = "ClientShips"
 	folder.Parent = workspace
-	return setmetatable({ store = store, folder = folder, ships = {} }, ShipRenderer)
+	return setmetatable({ store = store, folder = folder, ships = {}, look = LookController.new() }, ShipRenderer)
 end
 
 function ShipRenderer:_create(id, hullId)
@@ -32,6 +33,10 @@ end
 
 function ShipRenderer:update(ids, planarTime, now, dt)
 	local weather = self.store:getWeather()
+	local camera = workspace.CurrentCamera
+	if self.look and camera then
+		self.look:update(weather, (camera.CFrame.Position - camera.Focus.Position).Magnitude, 3, dt)
+	end
 	if self.weather ~= weather then
 		self.waves = weatherWaves.paramsFor(weather, regions)
 		self.weather = weather
@@ -75,6 +80,9 @@ function ShipRenderer:update(ids, planarTime, now, dt)
 end
 
 function ShipRenderer:destroy()
+	if self.look then
+		self.look:destroy()
+	end
 	self.folder:Destroy()
 	table.clear(self.ships)
 end

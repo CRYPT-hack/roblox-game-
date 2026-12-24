@@ -1,4 +1,4 @@
-# 08 â€” Project tracker
+# 08 — Project tracker
 
 **Resume point for a fresh chat:** paste this file together with `README.md` and the latest worker reports.
 
@@ -7,7 +7,7 @@
 | Date | 2026-12-24 |
 | Plan revision | P-004 (final run, `docs/15`) |
 | Contract version | 0.1.0 live in I0, 0.2.0 approved for phase 3 |
-| Integrated revision | I0 merge `02f5b7cc857bae691f9909413f950a488ee45527` on main |
+| Integrated revision | I1 waves `e9e798f6037ecc84cbf91751f7d00c3426c963b9` on main |
 | Current milestone | Phase 1 — Ship at sea |
 | Next gate | Cross-lane phase 1 checks per docs/15 |
 | Reference desktop specs | *to record at the first S-run* |
@@ -17,9 +17,9 @@
 
 | Date | ID | Decision | Reason |
 |---|---|---|---|
-| 2026-12-14 | D-001 | Baseline ocean = procedural shared `WaveField`; native Terrain water is a comparison track only (M1-C2-05) | Terrain wave size runs 0â€“1 with no unit, wave params are reported as visual-only, and a 300-stud hull would not ride them |
+| 2026-12-14 | D-001 | Baseline ocean = procedural shared `WaveField`; native Terrain water is a comparison track only (M1-C2-05) | Terrain wave size runs 0–1 with no unit, wave params are reported as visual-only, and a 300-stud hull would not ride them |
 | 2026-12-14 | D-002 | Ships simulated by a fixed-step Luau integrator on the server (20 Hz); no Roblox rigid-body buoyancy on ships | Determinism, no double buoyancy, no network-ownership jitter, headless testability |
-| 2026-12-14 | D-003 | Server Authority model (`AuthorityMode = Server`) not adopted for M0â€“M4 | Ships are order-driven and slow; prediction and rollback add cost without benefit |
+| 2026-12-14 | D-003 | Server Authority model (`AuthorityMode = Server`) not adopted for M0–M4 | Ships are order-driven and slow; prediction and rollback add cost without benefit |
 | 2026-12-14 | D-004 | Shared clock = `workspace:GetServerTimeNow()`; ships rendered 0.2 s behind; seakeeping evaluated at t_now | Hull and visible water use the same t, so the waterline stays matched |
 | 2026-12-14 | D-005 | Git + Rojo; one lab place per session; only C1 builds the integrated place | One writer per place file |
 | 2026-12-24 | D-012 (proposed) | Keep "Before the Strait Closes" as Mission 1, a logistics/tutorial mission; combat missions get new storyboards after P-004 | Keeps Omni's CIN-01/02 usable under D-009 |
@@ -31,7 +31,7 @@
 | 2026-12-23 | D-011 | Ships ship as generated low-poly .glb meshes (hierarchy + pivots) first; PBR textures later | 20k triangle cap per mesh; only FBX/glTF keep hierarchy |
 | 2026-12-20 | D-007 | Team changed: lane C1 = ChatGPT Codex A, C2 = ChatGPT Codex B (separate chat), C3 = Gemini 4 Neon, new lane CIN = Gemini Omni owning `media/` | User assigned agents (TEAM_ROLES.md) |
 | 2026-12-20 | D-008 | In-game cutscenes are built in-engine by Gemini 4 Neon from Omni storyboards; no uploaded video in the game | Roblox video upload needs 13+ ID verification and costs 2,000 Robux per upload; in-engine keeps one look and no extra cost |
-| 2026-12-14 | D-006 | Mission clock starts at Begin or first order (briefing â‰¤ 20 s) | Indecision would otherwise make both routes miss the 300 s closure |
+| 2026-12-14 | D-006 | Mission clock starts at Begin or first order (briefing ≤ 20 s) | Indecision would otherwise make both routes miss the 300 s closure |
 
 ## Final run
 
@@ -40,7 +40,7 @@
 | M0 C1, C2, C3 and G-01…04 | All | PASS headless | Integrated through I0. Runtime UNVERIFIED. |
 | M0-C1-07 | C1 | PASS headless | Approved source `c382849`, see integration/INTEGRATION_LOG.md. The older C3 placeholder check is assigned to C3 in phase 1. |
 | M1-C1-01…06 | C1 | IN PROGRESS | Server authority, interpolation, routing and Studio probes. |
-| M1-C2-02 | C2 | PASS at d63dce7 | Refresh against current main and verify. |
+| M1-C2-02 | C2 | PASS at d63dce7 | Merged after refresh. See reports/codex1/review-M1-C2-02.txt. |
 | M1-C2-04 | C2 | NEEDS FIXES | D-014 requires beam-on P-02 and 3 s / 0.70 heave and pitch. |
 | M1-C3-01 and -06 | C3 | READY | RTS camera, VisualLab check and editing. |
 
@@ -49,41 +49,42 @@
 | Date | Source | Merge SHA | Verification |
 |---|---|---|---|
 | 2026-12-24 | integration/I0 `c382849eb529cf266e0174d43e6a315aba2192e5` | `02f5b7cc857bae691f9909413f950a488ee45527` | 57 cases, 17 specs, no failures or purity violations, lint and four builds clean. Studio UNVERIFIED. |
+| 2026-12-24 | c2/M1-C2-02 `d63dce7` via `a198363` | `e9e798f6037ecc84cbf91751f7d00c3426c963b9` | 61 cases passed. M1-C2-04 and legacy VFX remain outside main. See reports/codex1/review-*.txt. |
 
 ### Original assignments
 
 | Task | Owner | Status | Evidence | Depends on | Interface | Integrated rev | Next action |
 |---|---|---|---|---|---|---|---|
-| CIN-01 Shot lists: intro, sting, win, loss | CIN (Gemini Omni) | READY | â€” | docs/10 | â€” | â€” | Start any time |
-| CIN-02 Teaser trailer beat sheet | CIN | READY | â€” | docs/10 | â€” | â€” | |
-| CIN-03 Mood clips M1â€“M6 | CIN | READY | â€” | CIN-01 | â€” | â€” | Look targets for C3 |
+| CIN-01 Shot lists: intro, sting, win, loss | CIN (Gemini Omni) | READY | — | docs/10 | — | — | Start any time |
+| CIN-02 Teaser trailer beat sheet | CIN | READY | — | docs/10 | — | — | |
+| CIN-03 Mood clips M1–M6 | CIN | READY | — | CIN-01 | — | — | Look targets for C3 |
 
 
 ### Status after the 23 Dec review
 
 | Task | Owner | Status | Next action |
 |---|---|---|---|
-| M0-C1-01â€¦06 | Codex A | PASS (headless) | Commit M0 report |
+| M0-C1-01…06 | Codex A | PASS (headless) | Commit M0 report |
 | M0-C1-07 I0 | Codex A | NOT DONE | Run on `main` after P-003 is pushed |
 | M0-C2-01/02 | Codex B | PASS (headless) | Commit M0 report |
 | M0-C3-01/02/03 | Gemini 4 Neon | PASS (headless); follow-up branches unmerged | Codex A merges `c3/M0-C3-01`, `c3/M0-C3-03` in I0 |
-| VFX branch `c3/M1-C3-01-vfx` | â†’ Codex C | NEEDS FIXES (review items 4â€“8) | Codex C takes it over as G-01 input |
+| VFX branch `c3/M1-C3-01-vfx` | → Codex C | NEEDS FIXES (review items 4–8) | Codex C takes it over as G-01 input |
 | Combat modules (prototypes/combat) | Codex B | READY | Port into `src/shared/Combat`, keep tests green |
-| Contract 0.2.0 combat messages | Codex A | READY after review | Implement from docs/12 Â§7 |
+| Contract 0.2.0 combat messages | Codex A | READY after review | Implement from docs/12 §7 |
 | Ship meshes (prototypes/ships) | Codex C | READY | Import .glb into VisualLab, report |
-| Graphics G-01â€¦G-04 | Codex C | READY | Start from docs/14 |
+| Graphics G-01…G-04 | Codex C | READY | Start from docs/14 |
 | Military story bible | Claude | TODO (P-004) | Needs your faction decisions |
 | CIN-01 shot lists | Gemini Omni | PASS (A5 end pose corrected by director) | Gemini 4 Neon builds from `media/storyboards/CIN-01_shots_v1.json` in M2-C3-06 |
 | CIN-02 teaser plan | Gemini Omni | PASS | Gameplay capture after M2 |
-| CIN-03 clips (11 Ã— 10 s) | Gemini Omni | WAITING (upload) | User drops files in Downloads\\tidewatch-clips; Claude reviews and publishes to Release `media-clips-v1` |
-| Codex C G-01..G-03 | Codex C | PASS headless | â€” |
+| CIN-03 clips (11 × 10 s) | Gemini Omni | WAITING (upload) | User drops files in Downloads\\tidewatch-clips; Claude reviews and publishes to Release `media-clips-v1` |
+| Codex C G-01..G-03 | Codex C | PASS headless | — |
 | Codex C G-04 + G-04-1 | Codex C | PASS headless at `4b195f9` (17 specs); runtime UNVERIFIED | G-05 waits for the Studio look and storm-speed runs |
 | M1-C2-02 waves | Codex B | PASS headless at `d63dce7` | Merge in I1 |
 | M1-C2-04 seakeeping | Codex B | NEEDS FIXES (retune heave and pitch, D-014) | Then M1-C2-03 and HULLS-V2 |
 | Integration I0 | Codex A | PASS headless at `c382849`; Studio run UNVERIFIED | Merge to main, then I1 with Codex B's branches |
 | Hull profiles for new classes | Codex B | READY | Branch `c2/HULLS-V2` |
 
-Status values: READY Â· IN PROGRESS Â· IN REVIEW Â· PASS Â· NEEDS FIXES Â· BLOCKED Â· UNVERIFIED Â· WAITING.
+Status values: READY · IN PROGRESS · IN REVIEW · PASS · NEEDS FIXES · BLOCKED · UNVERIFIED · WAITING.
 
 ## Open questions (none block M0)
 
